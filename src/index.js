@@ -1,14 +1,27 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import App from './App';
 import reportWebVitals from './reportWebVitals';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import login from "./pages/login";
-import feed from "./pages/feed";
-import uploads from "./pages/uploads";
-import profile from "./pages/profile";
-import messages from "./pages/messages";
+import Login from "./pages/login";
+import Feed from "./pages/feed";
+import Uploads from "./pages/uploads";
+import Profile from "./pages/profile";
+import Messages from "./pages/messages";
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Login />} /> {/* Login som startside */}
+        <Route path="/feed" element={<Feed />} />
+        <Route path="/uploads" element={<Uploads />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/messages" element={<Messages />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
@@ -17,7 +30,4 @@ root.render(
   </React.StrictMode>
 );
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals();

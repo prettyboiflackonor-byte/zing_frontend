@@ -1,10 +1,9 @@
+import React from "react";
 
-<h1>HEI</h1>
+function Login() {
+  return (
+    <h2>Hei, dette er en test</h2>
+  );
+}
 
-
-
-
-
-
-
-export default login;
+export default Login;
