@@ -3,6 +3,12 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import login from "./pages/login";
+import feed from "./pages/feed";
+import uploads from "./pages/uploads";
+import profile from "./pages/profile";
+import messages from "./pages/messages";
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
