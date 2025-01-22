@@ -2,7 +2,7 @@ import React from "react";
 
 function Login() {
   return (
-    <h2>Hei, dette er en test</h2>
+      <h2>Hei, dette er en test</h2>
   );
 }
 

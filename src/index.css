@@ -1,13 +1,57 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Style the top navigation bar */
+.TopBar {
+  display: flex;         /* Flexbox for alignment */
+  align-items: center;   /* Vertically center content */
+  justify-content: space-between; /* Adjusts spacing between elements */
+  padding: 10px 20px;    /* Padding for spacing */
+  background-color: #190F40;
+  color: white;
+  text-align: center;
+  height: 80px;          /* Adjust height as needed */
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Style the logo */
+.logo {
+  width: 50px;
+  height: auto;
+  margin-right: 20px;  /* Space between logo and title */
+}
+
+/* Ensure h1 fits properly */
+.TopBar h1 {
+  margin: 0;
+  font-size: 2.5rem;   /* Adjust font size if needed */
+}
+
+/* Remove default list styling */
+ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Style for the sidebar navigation */
+li {
+  width: 150px;
+  height: 100px;
+  background-color: #190F40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Style for navigation links */
+nav ul li a {
+  color: rgb(0, 0, 0);
+  font-size: 2rem;
+  font-weight: bold;
+  text-decoration: none;
+  background-color: #7155D9;
+  width: 100%;
+  text-align: center;
+}
+
+/* Logo specific styling */
+img {
+  background-color: #7155D9;
 }
