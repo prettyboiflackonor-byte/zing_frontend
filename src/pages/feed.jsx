@@ -8,16 +8,19 @@ function Feed() {
   const posts = [
     {
       id: 1,
+      caption: "My favorite meme",
       imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYNXz236wKkd-Amt3Aj-n3SOJ9lXPpQ6saEA&s",
       comments: ["Sheldon", "So funny!"],
     },
     {
       id: 2,
-      imageUrl: "https://platform.polygon.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/22789967/Pokemon_Legends__Arceus_Artwork_3.jpg?quality=90&strip=all&crop=5%2C0%2C90%2C100&w=2400",
-      comments: ["Beautiful view!", "Amazing shot!"],
+      caption: "I felt this one",
+      imageUrl: "https://miro.medium.com/v2/resize:fit:1400/1*Yb2W5n4-ZyQZ8ggggHGCZA.png",
+      comments: ["LOL!!", "So true!"],
     },
     {
         id:3,
+        caption: "Making a superdupertrouperlong caption for testing purposes",
         imageUrl: "https://global.discourse-cdn.com/codecademy/original/5X/3/c/8/5/3c85feecb4eb52a4d69ef0891cfbc495a1da7174.png",
         comments: ["I love memes", "So relatable"],
     }
@@ -49,6 +52,9 @@ function Feed() {
           </div>
 
           <div className="image-card">
+            <div className="caption">
+              {post.caption}
+            </div>
             <img 
               src={post.imageUrl} 
               alt="Post"
