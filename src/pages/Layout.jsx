@@ -3,6 +3,7 @@ import { Outlet, Link } from "react-router-dom";
 import "./Layout.css";
 import logo from '../assets/Images/Zing_logo.png';
 
+
 function Layout() {
   return (
 

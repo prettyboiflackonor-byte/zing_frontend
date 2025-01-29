@@ -11,7 +11,9 @@
     justify-content: center; 
     background-color: #282851;
     color: white;
+
     height: 100px;
+
     padding: 0 20px;
     position: relative; 
   }
@@ -49,6 +51,7 @@
     justify-content: center;
   }
 
+
   ul {
     list-style-type: none;
     padding: 0;
@@ -60,6 +63,7 @@
     padding: 0;
   }
 
+
   li {
     width: 150px;
     height: 100px;
@@ -70,6 +74,7 @@
     margin-bottom: 20px;
   }
   
+
 
   nav ul li a {
     color: #ffffff;
@@ -86,15 +91,18 @@
   }
   
   
+
   .sidebar a:hover {
     background-color: #5c57a2;
   }
   
 
+
   .main {
     display: flex;
     flex: 1; 
   }
+
  
   .content {
     flex: 1; 
@@ -102,7 +110,4 @@
     overflow-y: auto;
     background-color: #919191; 
   }
-
-
-
   
