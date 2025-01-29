@@ -1,6 +1,7 @@
 import React from "react";
 import { Outlet, Link } from "react-router-dom";
 import logo from '../assets/Images/logo.png';
+import './Layout.css';
 
 function Layout() {
   return (

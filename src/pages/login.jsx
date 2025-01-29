@@ -40,7 +40,7 @@ const Login = () => {
                 <input type="radio" name="gender" value="female" /> Female
               </label>
               <label>
-                <input type="radio" name="gender" value="other" /> Retard
+                <input type="radio" name="gender" value="other" /> Other
               </label>
             </div>
 
