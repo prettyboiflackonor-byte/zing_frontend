@@ -1,7 +1,7 @@
 import React from "react";
 import { Outlet, Link } from "react-router-dom";
-import "./Layout.css";
-import logo from '../assets/Images/Zing_logo.png';
+import logo from '../assets/Images/logo.png';
+
 
 
 function Layout() {
