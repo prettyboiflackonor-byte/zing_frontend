@@ -1,63 +1,52 @@
-import React from "react";
+import React, { useState } from "react";
 
-function uploads(){
-    
+function Uploads() {
+  const [content, setContent] = useState([]);
+
+  const addImage = () => {
+    setContent((prevContent) => [
+      ...prevContent,
+      <img
+        key={`img-${prevContent.length}`}
+        src="https://via.placeholder.com/150"
+        alt="Placeholder Image"
+        style={{ marginBottom: "10px" }}
+      />,
+    ]);
+  };
+
+  const addText = () => {
+    setContent((prevContent) => [
+      ...prevContent,
+      <p key={`text-${prevContent.length}`}>
+        This is a new text paragraph.
+      </p>,
+    ]);
+  };
+
+  const upload = () => {
+    alert("Upload button clicked!");
+  };
+
+  return (
+    <div style={{ padding: "20px" }}>
+      <h1>Upload</h1>
+
+      {/* "Add Image"-knappen */}
+      <div id="buttons" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+        <button onClick={addImage}>Add Image</button>
+        <div id="extra-buttons" style={{ marginTop: "20px" }}>
+          <button onClick={addText}>Add Text</button>
+          <button onClick={upload}>Upload</button>
+        </div>
+      </div>
+
+      {/* Dynamisk innhold */}
+      <div id="content" style={{ marginTop: "20px" }}>
+        {content}
+      </div>
+    </div>
+  );
 }
 
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zing</title>
-  <style>
-    #buttons {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    #extra-buttons {
-      margin-top: 20px;
-    }
-  </style>
-</head>
-
-<body>
-  <h1>Upload</h1>
-
-  <!-- "Add Image"-knappen -->
-  <div id="buttons">
-    <button onclick="addImage()">Add Image</button>
-    <div id="extra-buttons">
-      <button onclick="addText()">Add Text</button>
-      <button onclick="upload()">Upload</button>
-    </div>
-  </div>
-
-  <div id="content"></div>
-
-  <script>
-    function addImage() {
-      const img = document.createElement('img');
-      img.src = 'https://via.placeholder.com/150';
-      img.alt = 'Placeholder Image';
-      document.getElementById('content').appendChild(img);
-    }
-
-    function addText() {
-      const text = document.createElement('p');
-      text.textContent = 'This is a new text paragraph.';
-      document.getElementById('content').appendChild(text);
-    }
-
-    function upload() {
-      alert('Upload button clicked!');
-    }
-  </script>
-</body>
-
-</html>
-
-export default uploads;
+export default Uploads;

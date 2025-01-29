@@ -11,9 +11,7 @@
     justify-content: center; 
     background-color: #282851;
     color: white;
-
     height: 100px;
-
     padding: 0 20px;
     position: relative; 
   }
@@ -70,10 +68,12 @@
     display: flex;
   }
 
+
   .sidebar li {
     margin-bottom: 20px;
   }
   
+
 
 
   nav ul li a {
@@ -91,17 +91,16 @@
   }
   
   
-
   .sidebar a:hover {
     background-color: #5c57a2;
   }
   
 
-
   .main {
     display: flex;
     flex: 1; 
   }
+
 
  
   .content {
@@ -110,4 +109,5 @@
     overflow-y: auto;
     background-color: #919191; 
   }
+
   
