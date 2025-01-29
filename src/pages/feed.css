@@ -35,7 +35,7 @@
 .caption{
     font-size: 30px;
     margin: 15px;
-    text-align: center;
+    text-align: left;
     border-radius: 5px;
 }
 
@@ -92,6 +92,12 @@
     border: 1px solid #ccc;
     border-radius: 5px;
     font-size: 14px;
+    outline: none;
+}
+
+.comment-input input:focus {
+    border-color: #7155D9;
+    box-shadow: 0 0 5px rgba(113, 85, 217, 0.5);
 }
 
 .Profilepic {
@@ -109,8 +115,8 @@
 }
 
 .image {
-    max-width: 90%;
-    max-height: 90%;
+    max-width: 100%;
+    max-height: 100%;
     border-radius: 8px;
 }
 
