@@ -7,8 +7,8 @@ body {
   }
   
   .messages-page {
-    margin-left: 250px; /* Prevent overlap with sidebar */
-    padding: 20px;
+    margin-left:0px; /* Prevent overlap with sidebar */
+    padding: 10px;
   }
   
   .messages-header {
@@ -16,7 +16,7 @@ body {
   }
   
   .search-bar {
-    width: 100%;
+    width: 98%;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 5px;
