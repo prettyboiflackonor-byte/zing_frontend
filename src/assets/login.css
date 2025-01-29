@@ -1,0 +1,109 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    background: #7155d9;
+    color: white;
+    font-size: 30px;
+}
+
+img {
+    height: 50px; 
+}
+
+.login-elements {
+    display: flex;
+    gap: 10px; /* Mellomrom mellom feltene og knappen */
+}
+
+input, button {
+    height: 40px;
+    font-size: 18px;
+    padding: 0 10px;
+}
+
+/* Main content area */
+.main-content {
+    display: flex;
+    justify-content: center; /* Sentraliserer innholdet horisontalt */
+    align-items: center; /* Sentraliserer innholdet vertikalt */
+    height: 100vh; /* Full hÃ¸yde pÃ¥ skjermen */
+    margin: 0;
+}
+
+/* Bilde container (nÃ¥ pÃ¥ venstre side) */
+.image-container {
+    width: 40%; /* Bestemmer bredden pÃ¥ bilde-containeren */
+    display: flex;
+    justify-content: center;
+    margin-right: 20px; /* Legger til litt avstand mellom bilde og skjema */
+}
+
+/* Registreringsform (nÃ¥ pÃ¥ hÃ¸yre side) */
+.registration-form {
+    width: 50%; /* Bestemmer bredden pÃ¥ registreringsboksene */
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Stil pÃ¥ inputfeltene og knappene */
+.registration-form input, .registration-form button {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+button {
+    background-color: #4169e1;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #314b8c;
+}
+
+.tegning {
+    width: 100%;
+    height: auto;
+}
+
+/*
+.regtext{
+    position: relative;
+    bottom: 245px;
+    left: 242px;
+
+}
+
+*/ 
+
+
+/* Radioknappene */
+.gender-selection {
+    margin-top: 10px; /* Litt avstand over radioknappene */
+    font-size: 16px; /* Holder samme fontstÃ¸rrelse som resten */
+    color: #333;
+    display: flex;
+    align-items: center; /* Justerer radioknappene pÃ¥ Ã©n linje */
+    gap: 10px; /* Gir avstand mellom knappene */
+}
+
+.gender-selection label {
+    display: flex;
+    align-items: center;
+    gap: 5px; /* Avstand mellom knapp og tekst */
+}
