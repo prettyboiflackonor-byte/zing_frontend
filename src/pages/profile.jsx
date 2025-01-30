@@ -2,15 +2,30 @@ import React from "react";
 import "../assets/profile.css";
 import avatar from '../assets/Images/profile-picture.png';
 import banner from '../assets/Images/banner.png';
-import doge from '../assets/Images/doge.jpg';
+import ProfilePosts from "../components/ProfilePosts.jsx";
 
 function Profile() {
+    // 🔹 Eksempel-data for brukerens innlegg (erstatt med API-data senere)
+    const userPosts = [
+        {
+            id: 1,
+            caption: "Enjoying a beautiful sunset! 🌅",
+            imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Anatomy_of_a_Sunset-2.jpg/1200px-Anatomy_of_a_Sunset-2.jpg",
+        },
+        {
+            id: 2,
+            caption: "Loving this cute dog!",
+            imageUrl: "https://upload.wikimedia.org/wikipedia/en/5/5f/Original_Doge_meme.jpg",
+        }
+    ];
+
+
     return (
         <div className="profile-page">
             {/* Profil-banner */}
             <div className="profile-banner">
                 <img 
-                    src={banner}
+                    src="https://thumbs.dreamstime.com/b/greenland-arctic-nature-landscape-icebergs-ilulissat-icefjord-panoramic-banner-photo-scenery-ice-iceberg-157682440.jpg"
                     alt="Profile Banner" 
                     className="profile-banner-img" 
                 />
@@ -21,35 +36,23 @@ function Profile() {
                 <div className="profile-left">
                     <div className="profile-avatar">
                         <img 
-                            src={avatar} 
+                            src="https://www.meme-arsenal.com/memes/6406325102b1546e5ef8192c2ef4bda1.jpg" 
                             alt="Profile Avatar" 
                             className="profile-avatar-img" 
                         />
-                        </div>
-                    <h1>Profile Name</h1>
+                    </div>
+                    <h1>John Doe</h1>
                 </div>
                 <div className="profile-right">
-                    <p>Bio: This is my bio</p>
-                    <p>Friends: 0</p>
+                    <p>Bio: I love coffee</p>
+                    <p>Friends: 20</p>
                 </div>
             </div>
 
-            {/* Post-seksjon */}
+            {/* 🔹 Bruk ProfilePosts for innlegg */}
             <div className="profile-posts">
                 <h2>This user's posts</h2>
-                <div className="post">
-                    <img 
-                        src={doge} 
-                        alt="Post" 
-                        className="post-img" 
-                    />
-                    <div className="post-details">
-                        <h3>Comments:</h3>  
-                            <p>User: Doggo</p>
-                            <p>User: Doge</p>
-                        <input type="text" placeholder="Comment..." className="comment-box" />
-                    </div>
-                </div>
+                <ProfilePosts posts={userPosts} /> {/* 👈 Dynamisk visning av innlegg */}
             </div>
         </div>
     );

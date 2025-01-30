@@ -1,21 +1,20 @@
 /* Profilside generelt */
 .profile-page {
-    display: flex; /* Viktig for å justere layouten */
-    flex-direction: column;
-    margin-left: 200px; /* Tilpass til bredden av side-menyen */
+    max-width: 900px;       /* Begrens bredde */
+    margin: 0 auto;         /* Sentraliser innhold */
     padding: 20px;
     background-color: #f4f4f4;
-    min-height: calc(100vh - 60px); /* Tilpass til høyden av headeren */
+    min-height: calc(100vh - 60px); /* Justert for header */
 }
 
 /* Banner */
 .profile-banner {
-    position: relative; /* Sørger for at banneret står alene */
+    position: relative;
     width: 100%;
-    height: 200px; /* Juster høyden til ønsket */
+    height: 200px;
     background-color: #d9e1e8;
     border-radius: 10px;
-    margin-bottom: 20px; /* Legger mellomrom før profil-info */
+    margin-bottom: 20px;
 }
 
 .profile-banner-img {
@@ -25,36 +24,34 @@
     border-radius: 10px;
 }
 
-/* Profil-info seksjonen */
+/* Profil-info seksjon */
 .profile-info {
     display: flex;
-    flex-direction: row;
     align-items: center;
     justify-content: space-between;
     background-color: #fff;
     border-radius: 10px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     padding: 20px;
-    margin-bottom: 20px; /* Mellomrom før innleggene */
+    margin-bottom: 20px;
 }
 
+/* Profil-avatar */
 .profile-avatar {
     width: 120px;
     height: 120px;
     border-radius: 50%;
-    border: 3px solid #fff; /* Hvit ramme rundt profilbildet */
-    margin-bottom: 10px;
+    border: 3px solid #fff;
 }
 
-/* Profil-avatar bilde */
 .profile-avatar-img {
-    width: 100%; /* Tilpasser bildet til avatarens størrelse */
+    width: 100%;
     height: 100%;
-    object-fit: cover; /* Sørger for at bildet fyller hele avatarområdet uten å forvrenge */
-    border-radius: 50%; /* Sørger for at bildet matcher formen på avataren */
+    object-fit: cover;
+    border-radius: 50%;
 }
 
-/* Venstre seksjon av profil-info */
+/* Venstre og høyre seksjon i profil-info */
 .profile-left {
     display: flex;
     flex-direction: column;
@@ -62,60 +59,55 @@
     text-align: center;
 }
 
-/* Høyre seksjon av profil-info */
 .profile-right {
     text-align: left;
 }
 
-/* Post-seksjon */
+/* Midlertidig: Tilpass post-seksjonens stil for profilsiden */
 .profile-posts {
     background-color: #fff;
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    margin-top: 20px;
+    margin: 20px auto;
+    max-width: 600px;
 }
 
+/* Midlertidig: Overskrift på post-seksjonen */
 .profile-posts h2 {
-    background-color: #7155D9;
+    font-size: 20px;
+    font-weight: bold;
     color: #fff;
+    background-color: #7155D9;
     padding: 10px;
-    margin: -20px -20px 20px;
     border-radius: 10px 10px 0 0;
     text-align: center;
 }
 
-/* Juster post-strukturen */
+/* Midlertidig: Post-layout tilpasset profilsiden */
 .post {
-    display: flex;
-    align-items: flex-start;
-    padding: 10px;
-    border-bottom: 1px solid #ccc;
+    display: block;
+    background-color: #fff;
+    color: #000;
+    padding: 15px 20px;  /* Litt mindre padding */
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    overflow: hidden;
 }
 
-.post:last-child {
-    border-bottom: none;
-}
-
-/* Gjør bildet større */
-.post-img {
-    width: 400px; /* Øk bredden */
-    height: auto; /* Behold proporsjonene */
-    margin-right: 20px;
-    border-radius: 5px;
-    object-fit: cover; /* Sørger for at bildet fyller området */
-}
-
-/* Tekst og detaljer tar mindre plass */
-.post-details {
-    flex: 1;
+/* Midlertidig: Tekstformat for innlegg */
+.post h3 {
+    font-size: 18px;
+    font-weight: bold;
     margin-bottom: 10px;
+    color: #333;
 }
 
-.comment-box {
+/* Midlertidig: Justering av bildestørrelse */
+.post img {
     width: 100%;
-    padding: 5px;
-    margin-top: 10px;
-    border: 1px solid #ccc;
-    border-radius: 3px;
+    height: auto;        /* Fjern høydebegrensning */
+    border-radius: 8px;
 }
