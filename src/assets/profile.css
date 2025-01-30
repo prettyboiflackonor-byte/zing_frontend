@@ -1,5 +1,5 @@
 /* Profilside generelt */
-.profile-page {
+#profile .profile-page {
     display: flex; /* Viktig for å justere layouten */
     flex-direction: column;
     margin-left: 200px; /* Tilpass til bredden av side-menyen */
@@ -9,7 +9,7 @@
 }
 
 /* Banner */
-.profile-banner {
+#profile .profile-banner {
     position: relative; /* Sørger for at banneret står alene */
     width: 100%;
     height: 200px; /* Juster høyden til ønsket */
@@ -18,7 +18,7 @@
     margin-bottom: 20px; /* Legger mellomrom før profil-info */
 }
 
-.profile-banner-img {
+#profile .profile-banner-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -26,7 +26,7 @@
 }
 
 /* Profil-info seksjonen */
-.profile-info {
+#profile .profile-info {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -38,7 +38,7 @@
     margin-bottom: 20px; /* Mellomrom før innleggene */
 }
 
-.profile-avatar {
+#profile .profile-avatar {
     width: 120px;
     height: 120px;
     border-radius: 50%;
@@ -47,7 +47,7 @@
 }
 
 /* Profil-avatar bilde */
-.profile-avatar-img {
+#profile .profile-avatar-img {
     width: 100%; /* Tilpasser bildet til avatarens størrelse */
     height: 100%;
     object-fit: cover; /* Sørger for at bildet fyller hele avatarområdet uten å forvrenge */
@@ -55,7 +55,7 @@
 }
 
 /* Venstre seksjon av profil-info */
-.profile-left {
+#profile .profile-left {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -63,12 +63,12 @@
 }
 
 /* Høyre seksjon av profil-info */
-.profile-right {
+#profile .profile-right {
     text-align: left;
 }
 
 /* Post-seksjon */
-.profile-posts {
+#profile .profile-posts {
     background-color: #fff;
     padding: 20px;
     border-radius: 10px;
@@ -76,7 +76,7 @@
     margin-top: 20px;
 }
 
-.profile-posts h2 {
+#profile .profile-posts h2 {
     background-color: #7155D9;
     color: #fff;
     padding: 10px;
@@ -86,19 +86,19 @@
 }
 
 /* Juster post-strukturen */
-.post {
+#profile .post {
     display: flex;
     align-items: flex-start;
     padding: 10px;
     border-bottom: 1px solid #ccc;
 }
 
-.post:last-child {
+#profile .post:last-child {
     border-bottom: none;
 }
 
 /* Gjør bildet større */
-.post-img {
+#profile .post-img {
     width: 400px; /* Øk bredden */
     height: auto; /* Behold proporsjonene */
     margin-right: 20px;
@@ -107,12 +107,12 @@
 }
 
 /* Tekst og detaljer tar mindre plass */
-.post-details {
+#profile .post-details {
     flex: 1;
     margin-bottom: 10px;
 }
 
-.comment-box {
+#profile .comment-box {
     width: 100%;
     padding: 5px;
     margin-top: 10px;

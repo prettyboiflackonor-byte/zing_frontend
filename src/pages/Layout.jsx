@@ -6,7 +6,7 @@ import './Layout.css';
 function Layout() {
   return (
 
-    <div className="layout">
+    <div id="layout">
     {/* Topbar */}
       <div className="topbar">
         <div className="logo">
