@@ -21,7 +21,7 @@ function Profile() {
 
 
     return (
-        <div className="profile-page">
+        <div id="profile">
             {/* Profil-banner */}
             <div className="profile-banner">
                 <img 

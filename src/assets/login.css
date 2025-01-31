@@ -1,10 +1,10 @@
-body, html {
+#login body, html {
     margin: 0;
     padding: 0;
     height: 100%;
 }
 
-.header {
+#login .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -14,23 +14,23 @@ body, html {
     font-size: 30px;
 }
 
-img {
+#login img {
     height: 50px; 
 }
 
-.login-elements {
+#login .login-elements {
     display: flex;
     gap: 10px; /* Mellomrom mellom feltene og knappen */
 }
 
-input, button {
+#login input, button {
     height: 40px;
     font-size: 18px;
     padding: 0 10px;
 }
 
 /* Main content area */
-.main-content {
+#login .main-content {
     display: flex;
     justify-content: center; /* Sentraliserer innholdet horisontalt */
     align-items: center; /* Sentraliserer innholdet vertikalt */
@@ -39,7 +39,7 @@ input, button {
 }
 
 /* Bilde container (nÃ¥ pÃ¥ venstre side) */
-.image-container {
+#login .image-container {
     width: 40%; /* Bestemmer bredden pÃ¥ bilde-containeren */
     display: flex;
     justify-content: center;
@@ -47,7 +47,7 @@ input, button {
 }
 
 /* Registreringsform (nÃ¥ pÃ¥ hÃ¸yre side) */
-.registration-form {
+#login .registration-form {
     width: 50%; /* Bestemmer bredden pÃ¥ registreringsboksene */
     background: white;
     padding: 20px;
@@ -56,7 +56,7 @@ input, button {
 }
 
 /* Stil pÃ¥ inputfeltene og knappene */
-.registration-form input, .registration-form button {
+#login .registration-form input, .registration-form button {
     width: 100%;
     padding: 12px;
     margin: 10px 0;
@@ -65,18 +65,18 @@ input, button {
     font-size: 16px;
 }
 
-button {
+#login button {
     background-color: #4169e1;
     color: white;
     font-weight: bold;
     cursor: pointer;
 }
 
-button:hover {
+#login button:hover {
     background-color: #314b8c;
 }
 
-.tegning {
+#login .tegning {
     width: 100%;
     height: auto;
 }
@@ -93,7 +93,7 @@ button:hover {
 
 
 /* Radioknappene */
-.gender-selection {
+#login .gender-selection {
     margin-top: 10px; /* Litt avstand over radioknappene */
     font-size: 16px; /* Holder samme fontstÃ¸rrelse som resten */
     color: #333;
@@ -102,7 +102,7 @@ button:hover {
     gap: 10px; /* Gir avstand mellom knappene */
 }
 
-.gender-selection label {
+#login .gender-selection label {
     display: flex;
     align-items: center;
     gap: 5px; /* Avstand mellom knapp og tekst */

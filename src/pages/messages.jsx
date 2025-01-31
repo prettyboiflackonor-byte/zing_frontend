@@ -32,7 +32,7 @@ const Messages = () => {
   );
 
   return (
-    <div className="messages-page">
+    <div id="messages">
       <div className="messages-header">
         <input
           type="text"

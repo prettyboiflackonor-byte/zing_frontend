@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import './feed.css';
+import styles from './feed.css';
 
 function Feed() {
   //Use state
@@ -65,7 +65,7 @@ function Feed() {
 
 
   return (
-    <div className="feed-container">
+    <div id="feed">
       {posts.map((post) => (
         <div key={post.id} className="post">
           <div className="feed-sidebar">
