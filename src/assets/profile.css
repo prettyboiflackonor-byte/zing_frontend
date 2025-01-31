@@ -5,17 +5,17 @@
     margin-left: 200px; /* Tilpass til bredden av side-menyen */
     padding: 20px;
     background-color: #f4f4f4;
-    min-height: calc(100vh - 60px); /* Tilpass til høyden av headeren */
+    min-height: calc(100vh - 60px); /* Justert for header */
 }
 
 /* Banner */
 #profile .profile-banner {
     position: relative; /* Sørger for at banneret står alene */
     width: 100%;
-    height: 200px; /* Juster høyden til ønsket */
+    height: 200px;
     background-color: #d9e1e8;
     border-radius: 10px;
-    margin-bottom: 20px; /* Legger mellomrom før profil-info */
+    margin-bottom: 20px;
 }
 
 #profile .profile-banner-img {
@@ -28,30 +28,29 @@
 /* Profil-info seksjonen */
 #profile .profile-info {
     display: flex;
-    flex-direction: row;
     align-items: center;
     justify-content: space-between;
     background-color: #fff;
     border-radius: 10px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     padding: 20px;
-    margin-bottom: 20px; /* Mellomrom før innleggene */
+    margin-bottom: 20px;
 }
 
 #profile .profile-avatar {
     width: 120px;
     height: 120px;
     border-radius: 50%;
-    border: 3px solid #fff; /* Hvit ramme rundt profilbildet */
-    margin-bottom: 10px;
+    border: 3px solid #fff;
 }
+
 
 /* Profil-avatar bilde */
 #profile .profile-avatar-img {
     width: 100%; /* Tilpasser bildet til avatarens størrelse */
     height: 100%;
-    object-fit: cover; /* Sørger for at bildet fyller hele avatarområdet uten å forvrenge */
-    border-radius: 50%; /* Sørger for at bildet matcher formen på avataren */
+    object-fit: cover;
+    border-radius: 50%;
 }
 
 /* Venstre seksjon av profil-info */
@@ -61,6 +60,7 @@
     align-items: center;
     text-align: center;
 }
+
 
 /* Høyre seksjon av profil-info */
 #profile .profile-right {
@@ -73,17 +73,20 @@
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    margin-top: 20px;
+    margin: 20px auto;
+    max-width: 600px;
 }
+
 
 #profile .profile-posts h2 {
     background-color: #7155D9;
     color: #fff;
+    background-color: #7155D9;
     padding: 10px;
-    margin: -20px -20px 20px;
     border-radius: 10px 10px 0 0;
     text-align: center;
 }
+
 
 /* Juster post-strukturen */
 #profile .post {
@@ -110,12 +113,11 @@
 #profile .post-details {
     flex: 1;
     margin-bottom: 10px;
+    color: #333;
 }
 
 #profile .comment-box {
     width: 100%;
-    padding: 5px;
-    margin-top: 10px;
-    border: 1px solid #ccc;
-    border-radius: 3px;
+    height: auto;        /* Fjern høydebegrensning */
+    border-radius: 8px;
 }
