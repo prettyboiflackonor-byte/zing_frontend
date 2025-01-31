@@ -17,7 +17,7 @@ const Login = () => {
       <main className="main-content">
         {/* Bilde container (nå til venstre) */}
         <div className="image-container">
-        <img className="tegning" src={require('../assets/Images/1.jpg')} alt="Random bilde for nå" />
+        <img className="tegning" src="https://www.govloop.com/wp-content/uploads/2015/02/email-social-sync.png" alt="Random bilde for nå" />
         </div>
         {/* Registreringsform (nå på høyre side) */}
         <div className="registration-form">

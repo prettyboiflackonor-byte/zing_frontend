@@ -1,24 +1,59 @@
-import React from "react";
+import React, { useState } from "react";
 import "../assets/profile.css";
-import avatar from '../assets/Images/profile-picture.png';
-import banner from '../assets/Images/banner.png';
-import ProfilePosts from "../components/ProfilePosts.jsx";
+import './post.css';
+import Post from "../components/Post";
 
 function Profile() {
+    // Use state
+    const [likedPosts, setLikedPosts] = useState({});
+    const [comments, setComments] = useState({});
+    const [newComments, setNewComments] = useState({});
+
     // 🔹 Eksempel-data for brukerens innlegg (erstatt med API-data senere)
-    const userPosts = [
+    const posts = [
         {
             id: 1,
             caption: "Enjoying a beautiful sunset! 🌅",
             imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Anatomy_of_a_Sunset-2.jpg/1200px-Anatomy_of_a_Sunset-2.jpg",
+            comments: [],
         },
         {
             id: 2,
             caption: "Loving this cute dog!",
             imageUrl: "https://upload.wikimedia.org/wikipedia/en/5/5f/Original_Doge_meme.jpg",
+            comments: [],
         }
     ];
 
+    // Function to change liked state of a post
+    const toggleLike = (postId) => {
+        setLikedPosts((prev) => ({
+            ...prev,
+            [postId]: !prev[postId]
+        }));
+    };
+
+    // Handles change in the comment field (sets "newComments" to whatever has been typed in the comment field)
+    const handleCommentChange = (postId, value) => {
+        setNewComments((prev) => ({
+            ...prev,
+            [postId]: value
+        }));
+    };
+
+    // Add the comment from the comment field (if the comment is valid and the user presses enter then the comment is added to the list)
+    const handleAddComment = (postId, event) => {
+        if (event.key === "Enter" && newComments[postId]?.trim() !== "") {
+            setComments((prev) => ({
+                ...prev,
+                [postId]: [...(prev[postId] || []), newComments[postId].trim()]
+            }));
+            setNewComments((prev) => ({
+                ...prev,
+                [postId]: "" // empties the input field
+            }));
+        }
+    };
 
     return (
         <div id="profile">
@@ -49,11 +84,16 @@ function Profile() {
                 </div>
             </div>
 
-            {/* 🔹 Bruk ProfilePosts for innlegg */}
-            <div className="profile-posts">
-                <h2>This user's posts</h2>
-                <ProfilePosts posts={userPosts} /> {/* 👈 Dynamisk visning av innlegg */}
-            </div>
+            {/* Profil-innlegg */}
+            <Post
+                posts={posts}
+                likedPosts={likedPosts}
+                comments={comments}
+                newComments={newComments}
+                toggleLike={toggleLike}
+                handleCommentChange={handleCommentChange}
+                handleAddComment={handleAddComment}
+            />
         </div>
     );
 }
