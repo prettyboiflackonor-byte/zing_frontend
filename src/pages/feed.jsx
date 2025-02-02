@@ -3,12 +3,12 @@ import './post.css';
 import Post from "../components/Post";
 
 function Feed() {
-  //Use state
+
   const [likedPosts, setLikedPosts] = useState({});
   const [comments, setComments] = useState({});
   const [newComments, setNewComments] = useState({});
 
-  // Sample post data
+ 
   const posts = [
     {
       id: 1,
@@ -32,7 +32,7 @@ function Feed() {
 
   ];
 
-    // Function to change liked state of a post
+  
   const toggleLike = (postId) => {
     setLikedPosts((prev) => ({
       ...prev,
@@ -40,7 +40,7 @@ function Feed() {
     }));
   };
 
-  // Handles change in the comment field (sets "newComments" to whatever has been typed in the comment field)
+ 
   const handleCommentChange = (postId, value) => {
     setNewComments((prev) => ({
       ...prev,
@@ -49,7 +49,7 @@ function Feed() {
   };
 
 
-  // Add the comment from the comment field (if the comment is valid and the user presses enter then the comment is added to the list)
+ 
   const handleAddComment = (postId, event) => {
     if (event.key === "Enter" && newComments[postId]?.trim() !== "") {
       setComments((prev) => ({
@@ -58,7 +58,7 @@ function Feed() {
       }));
       setNewComments((prev) => ({
         ...prev,
-        [postId]: "" // empties the input field
+        [postId]: "" 
       }));
     }
   };
