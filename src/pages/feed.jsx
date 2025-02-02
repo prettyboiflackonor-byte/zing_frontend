@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import './post.css';
 import Post from "../components/Post";
 
+
 function Feed() {
   //Use state
   const [likedPosts, setLikedPosts] = useState({});

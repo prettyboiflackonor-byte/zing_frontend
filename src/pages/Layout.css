@@ -8,11 +8,12 @@
   display: flex;
   align-items: center;
   justify-content: center; 
-  background-color: #282851;
-  color: white;
+  background-image: linear-gradient(to right, black 10%, purple 30%, white 100%);   
+  color: white; 
   height: 100px;
   padding: 0 20px;
   position: relative; 
+  flex-shrink: 0;
 }
 
 #layout .topbar .logo {
@@ -25,46 +26,47 @@
 #layout .topbar .logo img {
   height: 40px;
   margin-right: 10px;
-  background-color: #7155D9;
   padding: 10px 10px;
 }
 
 #layout .topbar .title {
   font-size: 1.5rem;
   font-weight: bold;
-  background-color: #7155D9;
   padding: 7px 10px;
   border-radius: 5px;
 }
 
 #layout .sidebar {
   display: flex;
+  flex-direction: column; /* Stack items vertically */
   width: 250px; 
-  background-color: #282851; 
-  padding: 20px;
+  background-image: linear-gradient(black, purple, white);
+  padding: 20px 0; /* Remove side padding */
   box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
-  justify-content: center;
 }
 
 #layout ul {
   list-style-type: none;
   padding: 0;
   margin: 0;
+  width: 100%; /* Ensure the ul takes full width */
 }
 
 #layout .sidebar ul {
   list-style: none;
   padding: 0;
+  width: 100%; /* Ensure full width */
 }
 
 #layout li {
-  width: 150px;
   height: 100px;
   display: flex;
+  width: 100%; /* Make sure li takes full width */
 }
 
 #layout .sidebar li {
   margin-bottom: 20px;
+  width: 100%; /* Make sure li takes full width */
 }
 
 #layout nav ul li a {
@@ -72,17 +74,16 @@
   font-size: 2rem;
   font-weight: bold;
   text-decoration: none;
-  background-color: #7155D9;
-  display: block;
-  width: 100%;
-  height: 50%;
+  display: flex; /* Flex for centering */
+  justify-content: center;
+  align-items: center;
+  width: 100%; /* Ensure the link stretches full width */
+  height: 100%; /* Ensure full height */
   text-align: center;
-  padding: 20px;
-  border-radius: 5px;
 }
 
 #layout .sidebar a:hover {
-  background-color: #5c57a2;
+  background-color: #7c1d89;
 }
 
 #layout .main {
