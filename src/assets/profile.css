@@ -1,0 +1,68 @@
+/* Profilside generelt */
+#profile .profile-page {
+    display: flex; /* Viktig for å justere layouten */
+    flex-direction: column;
+    margin-left: 200px; /* Tilpass til bredden av side-menyen */
+    padding: 20px;
+    background-color: #f4f4f4;
+    min-height: calc(100vh - 60px); /* Justert for header */
+}
+
+/* Banner */
+#profile .profile-banner {
+    position: relative; /* Sørger for at banneret står alene */
+    width: 100%;
+    height: 200px;
+    background-color: #d9e1e8;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+#profile .profile-banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Profil-info seksjonen */
+#profile .profile-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+#profile .profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+}
+
+
+/* Profil-avatar bilde */
+#profile .profile-avatar-img {
+    width: 100%; /* Tilpasser bildet til avatarens størrelse */
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Venstre seksjon av profil-info */
+#profile .profile-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+
+/* Høyre seksjon av profil-info */
+#profile .profile-right {
+    text-align: left;
+}
