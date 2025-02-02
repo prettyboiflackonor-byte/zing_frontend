@@ -1,52 +1,98 @@
-
-
-#upload .upload-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 400px;
-    flex-shrink:0;
-
-  }
-  
-  #upload .upload-box { /* Add image */
-    width: 60%;
-    height: 400px; 
-    background-color: #ddd;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #333;
-    border: 2px dashed #aaa;
-    margin-bottom: 20px;
-    cursor: pointer;
-    
+#upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
-  
-#upload .bottom-boxes {
-    display: flex;
-    gap: 20px;
-  }
-  
-  #upload .small-box { /*tektsboks*/
-    width: 150px;
-    height: 50px;
-    background-color: #282851;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-    font-weight: bold;
-    border-radius: 5px;
-    cursor: pointer;
-  }
-  
-  #upload .small-box:hover {
-    background-color: #5c57a2;
-  }
 
+.add-button {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 100px 200px;
+  background-color: #282851;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+}
+
+.add-button:hover {
+  background-color: #5c57a2;
+}
+
+
+#extra-buttons {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.extra-button {
+  padding: 10px 15px;
+  background-color: #282851;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+}
+
+.extra-button:hover {
+  background-color: #5c57a2;
+}
+
+/* Upload Box */
+#upload .upload-box {
+  width: 60%;
+  height: 40px;
+  background-color: #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+  border: 2px dashed #aaa;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+/* Uploaded Image Styling */
+.uploaded-image {
+  margin-bottom: 10px;
+  max-width: 100%;
+  height: auto;
+  cursor: pointer;
+}
+
+/* Text Input */
+.text-input {
+  width: 100%;
+  height: 100px;
+  margin-top: 10px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+}
+
+/* Content Container */
+#content {
+  width: 100%;
+  text-align: center;
+}
+
+/* Published Message */
+.published-message {
+  color: green;
+  margin-top: 20px;
+  font-size: 1.5rem;
+  font-weight: bold;
+}

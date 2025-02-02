@@ -52,6 +52,10 @@
 }
 
 #layout .sidebar ul {
+  position: sticky;
+    top: 0; 
+    padding: 10px;
+    z-index: 100;
   list-style: none;
   padding: 0;
   width: 100%; 
@@ -61,12 +65,10 @@
   height: 100px;
   display: flex;
   width: 100%; 
-}
-
-#layout .sidebar li {
   margin-bottom: 20px;
   width: 100%; 
 }
+
 
 #layout nav ul li a {
   color: #ffffff;
