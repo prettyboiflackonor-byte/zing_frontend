@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import styles from './feed.css';
+import './feed.css';
 
 function Feed() {
   //Use state
