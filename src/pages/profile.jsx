@@ -9,7 +9,7 @@ function Profile() {
     const [comments, setComments] = useState({});
     const [newComments, setNewComments] = useState({});
 
-    // 🔹 Eksempel-data for brukerens innlegg (erstatt med API-data senere)
+    
     const posts = [
         {
             id: 1,
