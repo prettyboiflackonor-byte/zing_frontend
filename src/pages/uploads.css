@@ -6,7 +6,7 @@
 }
 
 
-.add-button {
+#upload .add-button {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -21,7 +21,7 @@
   text-align: center;
 }
 
-.add-button:hover {
+#upload .add-button:hover {
   background-color: #5c57a2;
 }
 
@@ -32,7 +32,7 @@
   gap: 10px;
 }
 
-.extra-button {
+#extra-buttons .extra-button {
   padding: 10px 15px;
   background-color: #282851;
   color: white;
@@ -44,11 +44,11 @@
   text-align: center;
 }
 
-.extra-button:hover {
+#extra-buttons .extra-button:hover {
   background-color: #5c57a2;
 }
 
-/* Upload Box */
+
 #upload .upload-box {
   width: 60%;
   height: 40px;
@@ -64,7 +64,7 @@
   cursor: pointer;
 }
 
-/* Uploaded Image Styling */
+
 .uploaded-image {
   margin-bottom: 10px;
   max-width: 100%;
@@ -72,7 +72,7 @@
   cursor: pointer;
 }
 
-/* Text Input */
+
 .text-input {
   width: 100%;
   height: 100px;
@@ -83,13 +83,13 @@
   border-radius: 5px;
 }
 
-/* Content Container */
+
 #content {
   width: 100%;
   text-align: center;
 }
 
-/* Published Message */
+
 .published-message {
   color: green;
   margin-top: 20px;
