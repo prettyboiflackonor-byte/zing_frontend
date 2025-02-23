@@ -1,4 +1,10 @@
+@font-face {
+  font-family: 'Radio Canada';
+  src: url('../Radio_Canada/Font.ttf');
+}
+
 #layout {
+  font-family: 'Radio Canada';
   display: flex;
   flex-direction: column; 
   height: 100vh;
@@ -8,12 +14,15 @@
   display: flex;
   align-items: center;
   justify-content: center; 
-  background-image: linear-gradient(to right, rgb(20, 0, 19) 15%, purple 30%, white 110%);   
-  color: white; 
+  background-color: #ffb451;
+  color: black; 
+
   height: 100px;
   padding: 0 20px;
   position: relative; 
   flex-shrink: 0;
+  box-shadow: 0px 0 10px rgba(0, 0, 0, 0.5);
+  
 }
 
 #layout .topbar .logo {
@@ -30,17 +39,16 @@
 
 #layout .topbar .title {
   font-size: 1.5rem;
-  font-weight: bold;
   padding: 7px 10px;
   border-radius: 5px;
 }
 
 #layout .sidebar {
   display: flex;
-  flex-direction: column; 
-  width: 250px; 
-  background-image: linear-gradient(rgb(20, 0, 19) 10%, purple 30%, white 110%);
-  padding: 20px 0;
+  flex-direction: column; /* Stack items vertically */
+  width: 10%; 
+  background-color: #8080807b;
+  padding: 20px 0; /* Remove side padding */
   box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
 }
 
@@ -48,7 +56,6 @@
   list-style-type: none;
   padding: 0;
   margin: 0;
-  width: 100%; 
 }
 
 #layout .sidebar ul {
@@ -58,22 +65,22 @@
     z-index: 100;
   list-style: none;
   padding: 0;
-  width: 100%; 
 }
 
 #layout li {
   height: 100px;
   display: flex;
   width: 100%; 
+
+#layout .sidebar li {
   margin-bottom: 20px;
-  width: 100%; 
+
 }
 
 
 #layout nav ul li a {
-  color: #ffffff;
+  color: black;
   font-size: 2rem;
-  font-weight: bold;
   text-decoration: none;
   display: flex; 
   justify-content: center;
