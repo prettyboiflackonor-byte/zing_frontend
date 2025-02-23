@@ -71,6 +71,7 @@
   height: 100px;
   display: flex;
   width: 100%; 
+}
 
 #layout .sidebar li {
   margin-bottom: 20px;
