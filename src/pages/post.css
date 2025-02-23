@@ -17,11 +17,12 @@
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    border-style: solid;
+    border-color: rgba(0, 0, 0, 0.386);
 }
 
 
 #post .feed-sidebar {
-    background-color: #7155D9;
     padding: 20px;
     text-align: center;
     display: flex;
@@ -41,7 +42,7 @@
 
 
 #post .comment-section {
-    background-color: #b9b9b9;
+    background-color: #c1c1c1bc;
     padding: 20px;
     display: flex;
     flex-direction: column;
@@ -51,6 +52,8 @@
     flex: 1;
     max-width: 200px;
     border-radius: 10px;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, 0.386);
 }
 
 #post .comments {
@@ -96,8 +99,8 @@
 }
 
 #post .comment-input input:focus {
-    border-color: #7155D9;
-    box-shadow: 0 0 5px rgba(113, 85, 217, 0.5);
+    border-color: #ffb451;
+    box-shadow: 0 0 5px rgba(239, 176, 4, 0.5);
 }
 
 #post .Profilepic {
@@ -112,6 +115,8 @@
     background-color: #c1c1c1bc;
     border-radius: 5px;
     padding: 15px;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, 0.386);
 }
 
 #post .image {
