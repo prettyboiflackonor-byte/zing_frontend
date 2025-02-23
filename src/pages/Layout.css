@@ -16,6 +16,7 @@
   justify-content: center; 
   background-color: #ffb451;
   color: black; 
+
   height: 100px;
   padding: 0 20px;
   position: relative; 
@@ -26,13 +27,12 @@
 
 #layout .topbar .logo {
   position: absolute;
-  left: 0px; /* Pushes logo to the far left */
+  left: 0px; 
   display: flex;
-  align-items: center;
 }
 
 #layout .topbar .logo img {
-  height: 40px;
+  height: 60px;
   margin-right: 10px;
   padding: 10px 10px;
 }
@@ -59,6 +59,10 @@
 }
 
 #layout .sidebar ul {
+  position: sticky;
+    top: 0; 
+    padding: 10px;
+    z-index: 100;
   list-style: none;
   padding: 0;
 }
@@ -67,17 +71,18 @@
   height: 100px;
   display: flex;
   width: 100%; 
-}
 
 #layout .sidebar li {
   margin-bottom: 20px;
+
 }
+
 
 #layout nav ul li a {
   color: black;
   font-size: 2rem;
   text-decoration: none;
-  display: flex; /* Flex for centering */
+  display: flex; 
   justify-content: center;
   align-items: center;
   width: 100%; 
