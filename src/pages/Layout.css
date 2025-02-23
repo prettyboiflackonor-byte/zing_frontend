@@ -4,7 +4,7 @@
 }
 
 #layout {
-   font-family: 'Radio Canada';
+  font-family: 'Radio Canada';
   display: flex;
   flex-direction: column; 
   height: 100vh;

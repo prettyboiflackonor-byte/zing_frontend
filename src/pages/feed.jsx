@@ -1,5 +1,7 @@
 import React, { useState } from "react";
-import './feed.css';
+import './post.css';
+import Post from "../components/Post";
+
 
 function Feed() {
   //Use state
@@ -22,10 +24,10 @@ function Feed() {
       comments: [],
     },
     {
-        id:3,
-        caption: "Making a superdupertrouperlong caption for testing purposes",
-        imageUrl: "https://global.discourse-cdn.com/codecademy/original/5X/3/c/8/5/3c85feecb4eb52a4d69ef0891cfbc495a1da7174.png",
-        comments: [],
+      id:3,
+      caption: "Making a superdupertrouperlong caption for testing purposes",
+      imageUrl: "https://global.discourse-cdn.com/codecademy/original/5X/3/c/8/5/3c85feecb4eb52a4d69ef0891cfbc495a1da7174.png",
+      comments: [],
     }
 
 
@@ -62,58 +64,19 @@ function Feed() {
     }
   };
 
-
-
   return (
-    <div id="feed">
-      {posts.map((post) => (
-        <div key={post.id} className="post">
-          <div className="feed-sidebar">
-            <img 
-              src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" 
-              alt="Profile-pic"
-              className="Profilepic"
-            />
-            <button className="like-button" onClick={() => toggleLike(post.id)}>
-              {likedPosts[post.id] ? "❤️" : "🤍"}
-            </button>
-          </div>
-
-          <div className="image-card">
-            <div className="caption">{post.caption}</div>
-            <img src={post.imageUrl} alt="Post" className="image" />
-          </div>
-
-          <div className="comment-section">
-            <div className="comments">
-              {(comments[post.id] || []).map((comment, index) => (
-                <div key={index} className="comment-item">
-                  <img 
-                    src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" 
-                    alt="User profile" 
-                    className="comment-profile-pic"
-                  />
-                  <div className="comment-text">{comment}</div>
-                </div>
-              ))}
-            </div>
-
-            <div className="comment-input">
-              <input
-                type="text"
-                placeholder="Comment..."
-                value={newComments[post.id] || ""}
-                onChange={(e) => handleCommentChange(post.id, e.target.value)}
-                onKeyDown={(e) => handleAddComment(post.id, e)}
-              />
-            </div>
-          </div>
-        </div>
-      ))}
+    <div id="post">
+      <Post
+        posts={posts}
+        likedPosts={likedPosts}
+        comments={comments}
+        newComments={newComments}
+        toggleLike={toggleLike}
+        handleCommentChange={handleCommentChange}
+        handleAddComment={handleAddComment}
+      />
     </div>
   );
 }
 
 export default Feed;
-
-
