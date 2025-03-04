@@ -1,74 +1,60 @@
 import React, { useState } from "react";
-import './post.css';
+import "./post.css";
 import Post from "../components/Post";
 
-
 function Feed() {
-
-  const [likedPosts, setLikedPosts] = useState({});
+  const [likeCounts, setLikeCounts] = useState({});
   const [comments, setComments] = useState({});
   const [newComments, setNewComments] = useState({});
 
- 
   const posts = [
     {
       id: 1,
-      caption: "My favorite meme",
-      imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYNXz236wKkd-Amt3Aj-n3SOJ9lXPpQ6saEA&s",
-      comments: [],
+      caption:"Dette er innholdet i posten. Her kan brukere dele sine tanker og oppdateringer.",
+      imageUrl:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYNXz236wKkd-Amt3Aj-n3SOJ9lXPpQ6saEA&s",
     },
     {
       id: 2,
-      caption: "I felt this one",
-      imageUrl: "https://miro.medium.com/v2/resize:fit:1400/1*Yb2W5n4-ZyQZ8ggggHGCZA.png",
-      comments: [],
+      caption:"En annen post med forskjellige tanker og oppdateringer. Modern design!",
+      imageUrl:
+        "https://miro.medium.com/v2/resize:fit:1400/1*Yb2W5n4-ZyQZ8ggggHGCZA.png",
     },
-    {
-      id:3,
-      caption: "Making a superdupertrouperlong caption for testing purposes",
-      imageUrl: "https://global.discourse-cdn.com/codecademy/original/5X/3/c/8/5/3c85feecb4eb52a4d69ef0891cfbc495a1da7174.png",
-      comments: [],
-    }
-
-
   ];
 
-  
   const toggleLike = (postId) => {
-    setLikedPosts((prev) => ({
+    setLikeCounts((prev) => ({
       ...prev,
-      [postId]: !prev[postId]
+      [postId]: (prev[postId] || 0) + 1, // Increment like count
     }));
   };
 
- 
   const handleCommentChange = (postId, value) => {
     setNewComments((prev) => ({
       ...prev,
-      [postId]: value
+      [postId]: value,
     }));
   };
 
-
- 
   const handleAddComment = (postId, event) => {
     if (event.key === "Enter" && newComments[postId]?.trim() !== "") {
       setComments((prev) => ({
         ...prev,
-        [postId]: [...(prev[postId] || []), newComments[postId].trim()]
+        [postId]: [...(prev[postId] || []), newComments[postId].trim()],
       }));
       setNewComments((prev) => ({
         ...prev,
-        [postId]: "" 
+        [postId]: "",
       }));
     }
   };
 
   return (
-    <div id="post">
+    <div className="feed-container">
+      {/* Posts Section */}
       <Post
         posts={posts}
-        likedPosts={likedPosts}
+        likeCounts={likeCounts}
         comments={comments}
         newComments={newComments}
         toggleLike={toggleLike}

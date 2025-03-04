@@ -3,161 +3,64 @@
   src: url('../Radio_Canada/Font.ttf');
 }
 
-*{
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-#layout {
-  margin: 0;
-  font-family: 'Radio Canada';
-  display: flex;
-  flex-direction: row;  
-  height: 100vh;
-  overflow: hidden;    
-}
-
 #layout .topbar {
-  display: flex;
-  align-items: center;
-  justify-content: center; 
-  background-color: #ffb451;
-  color: black;
-  height: 100px;
-  padding: 0 20px;
-  position: fixed;    /* ✅ Keep topbar fixed at the top */
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 200;       /* ✅ Ensure it's above other elements */
-  box-shadow: 0px 0 10px rgba(0, 0, 0, 0.5);
-}
-
-#layout .topbar .logo {
-  position: absolute;
-  left: 40px; 
-  display: flex;
-}
-
-#layout .topbar .logo img {
-  height: 100px;
-  margin-right: 10px;
-  padding: 10px 10px;
-}
-
-#layout .topbar .title {
-  font-size: 1.5rem;
-  padding: 7px 10px;
-  border-radius: 5px;
-}
-
-
-/*****************************************************************/
-
-
-#layout .sidebar {
-  display: flex;
-  flex-direction: column;
-  width: 10%;
-  background-color: #8080807b;
-  padding: 0;
-  position: sticky;  /* ✅ Sidebar sticks but respects topbar */
-  top: 100px;        /* ✅ Sidebar starts below the topbar */
-  height: calc(100vh - 100px);  /* ✅ Sidebar fits the viewport */
-  overflow-y: auto;  /* ✅ Allow scrolling inside sidebar if needed */
-  z-index: 100;
-}
-
-#layout .sidebar ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  width: 100%;
-}
-
-#layout .sidebar ul li {
-  height: 100px;
-  display: flex;
-  width: 100%;
-}
-
-#layout .sidebar ul {
+  background-color: #fff;
+  border-bottom: 1px solid #eaeaea;
+  padding: 10px 20px;
   position: sticky;
-  top: 100; 
-  z-index: 100;
-  list-style: none;
-  padding: 0;
-}
-
-#layout li {
-  height: 100px;
-  display: flex;
-  width: 100%; 
-}
-
-#layout .sidebar li {
-  margin-bottom: 0px;
-}
-
-
-#layout nav ul li a {
-  color: black;
-  font-size: 1rem;
-  text-decoration: none;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-  text-align: center;
-}
-
-#layout .sidebar a:hover {
-  background-color: #919191;
-}
-
-#layout .main {
-  display: flex;
-  flex: 1;
-  margin-top: 100px;  
-}
-
-#layout .content {
-  flex: 1;
-  padding: 10px;
-  overflow-y: auto;
-  background-color: #ffffff;
-}
-
-/*********************************************************** */
-
-#layout .nav-icon {
-  width: 20px;  /* Juster størrelsen på ikonene */
-  height: 20px;
-  margin-right: 10px;  
-  vertical-align: middle;
-}
-
-#layout .sidebar ul {
-  list-style: none;
-  padding: 0;
-}
-
-#layout .sidebar ul li {
-  display: flex;
-  align-items: center;  
-}
-
-#layout .sidebar ul li a {
+  top: 0;
+  z-index: 1000;
   display: flex;
   align-items: center;
-  text-decoration: none;
-  color: black;  
+  justify-content: space-between; /* Space items evenly */
+  height: 70px;
+}
+
+#layout .logo img {
+  height: 50px;
+  margin-left: 10px;
 }
 
 #layout .ZingSearch {
-  border-radius: 5px;
-  height: 30%;
-  width: 35%; 
+  flex: 1;
+  max-width: 400px;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  outline: none;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+#layout .ZingSearch:focus {
+  border-color: #ffb451;
+  box-shadow: 0 0 5px rgba(177, 119, 1, 0.5);
+}
+
+#layout .navbar {
+  display: flex;
+  gap: 20px;
+  list-style-type: none;
+  margin-right: 20px;
+}
+
+#layout .navbar li {
+  display: inline-block;
+}
+
+#layout .navbar a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+#layout .navbar a:hover {
+  color: #ffb451;
 }
