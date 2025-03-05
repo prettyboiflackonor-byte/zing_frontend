@@ -7,7 +7,7 @@ function Post({ posts, likeCounts, comments, newComments, toggleLike, handleComm
 
             <div className="create-post">
                     <h3>Lag innlegg</h3>
-                    <textarea placeholder="Hva tenker du?"></textarea>
+                    <textarea placeholder="Share your thoughts..."></textarea>
                     <div className="post-actions">
                       <input type="file" accept="image" />
                       <button className="post-btn">Post</button>

@@ -20,6 +20,10 @@ function Feed() {
       imageUrl:
         "https://miro.medium.com/v2/resize:fit:1400/1*Yb2W5n4-ZyQZ8ggggHGCZA.png",
     },
+    {
+      id: 3,
+      caption:"En post uten et bilde...",
+    },
   ];
 
   const toggleLike = (postId) => {
