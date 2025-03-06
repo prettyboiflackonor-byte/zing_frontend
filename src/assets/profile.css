@@ -10,7 +10,6 @@
 
 /* Banner */
 #profile .profile-banner {
-    position: relative; /* Sørger for at banneret står alene */
     width: 100%;
     height: 200px;
     background-color: #d9e1e8;
@@ -56,13 +55,17 @@
 /* Venstre seksjon av profil-info */
 #profile .profile-left {
     display: flex;
-    flex-direction: column;
+    flex-direction: horizontal;
     align-items: center;
     text-align: center;
+    gap: 10px;
 }
 
 
 /* Høyre seksjon av profil-info */
 #profile .profile-right {
     text-align: left;
+    background-color: #f4f4f4;
+    padding: 30px;
+    border-radius: 10px;
 }

@@ -77,7 +77,7 @@ function Profile() {
                 </div>
                 <div className="profile-right">
                     <p>Bio: I love coffee</p>
-                    <p>Friends: 20</p>
+                    <p>Friends: 0</p>
                 </div>
             </div>
             <div className='feed-container'>

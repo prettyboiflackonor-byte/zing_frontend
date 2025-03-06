@@ -19,7 +19,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between; 
-  height: 70px;
+  max-height: 70px;
 }
 
 #layout .logo img {
@@ -47,8 +47,7 @@
 }
 
 #layout .navbar {
-  display: flex;
-  gap: 10px;
+  display: flex;  
   list-style-type: none;
   margin-right: 20px;
 }
@@ -58,11 +57,13 @@
 }
 
 #layout .navbar a {
+  position: relative;
   text-decoration: none;
   color: #333;
   font-weight: 500;
   transition: color 0.3s ease;
-  padding: 20px;
+  padding: 15px;
+  font-size: 15px;
 }
 
 #layout .navbar a:hover {

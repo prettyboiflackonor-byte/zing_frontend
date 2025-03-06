@@ -23,6 +23,7 @@ function Feed() {
     {
       id: 3,
       caption:"En post uten et bilde...",
+      imageUrl:"",
     },
   ];
 
