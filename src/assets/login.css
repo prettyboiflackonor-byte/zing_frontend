@@ -1,109 +1,181 @@
-#login body, html {
-    margin: 0;
-    padding: 0;
-    height: 100%;
+#login body,
+html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: #aab8c2;
 }
 
 #login .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 20px;
-    background: #7155d9;
-    color: white;
-    font-size: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background: #ffbe69;
+  color: white;
+  font-size: 30px;
 }
 
 #login img {
-    height: 50px; 
+  height: 50px;
 }
 
 #login .login-elements {
-    display: flex;
-    gap: 10px; /* Mellomrom mellom feltene og knappen */
+  display: flex;
+  gap: 10px;
 }
 
-#login input, button {
-    height: 40px;
-    font-size: 18px;
-    padding: 0 10px;
+#login input,
+button {
+  height: 40px;
+  font-size: 18px;
+  padding: 0 10px;
 }
 
-/* Main content area */
+/* Hovedområde */
 #login .main-content {
-    display: flex;
-    justify-content: center; /* Sentraliserer innholdet horisontalt */
-    align-items: center; /* Sentraliserer innholdet vertikalt */
-    height: 100vh; /* Full hÃ¸yde pÃ¥ skjermen */
-    margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
 }
 
-/* Bilde container (nÃ¥ pÃ¥ venstre side) */
-#login .image-container {
-    width: 40%; /* Bestemmer bredden pÃ¥ bilde-containeren */
-    display: flex;
-    justify-content: center;
-    margin-right: 20px; /* Legger til litt avstand mellom bilde og skjema */
+/* Wrapper for begge boksene */
+#login .form-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* viktig: ikke stretch */
+  gap: 20px;
+  width: 100%;
+  padding: 40px;
+  box-sizing: border-box;
 }
 
-/* Registreringsform (nÃ¥ pÃ¥ hÃ¸yre side) */
+/* SIGNUP-form – til venstre */
+#login .signup-form {
+  width: 50%;
+  background: white;
+  padding: 20px;
+  padding-top: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-self: center; /* ← Ny linje: sentrer boksen vertikalt */
+  box-sizing: border-box;
+}
+
+/* REGISTRATION-form – til høyre */
 #login .registration-form {
-    width: 50%; /* Bestemmer bredden pÃ¥ registreringsboksene */
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 50%;
+  min-height: 420px;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
 }
 
-/* Stil pÃ¥ inputfeltene og knappene */
-#login .registration-form input, .registration-form button {
-    width: 100%;
-    padding: 12px;
-    margin: 10px 0;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 16px;
+/* Felles stil for inputs og knapper */
+#login .signup-form input,
+#login .signup-form button,
+#login .registration-form input,
+#login .registration-form button {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
 }
 
+/* Knapper */
 #login button {
-    background-color: #4169e1;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
+  background-color: #ffb451;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
 }
 
 #login button:hover {
-    background-color: #314b8c;
+  background-color: #ffe6c4;
 }
 
-#login .tegning {
-    width: 100%;
-    height: auto;
-}
-
-/*
-.regtext{
-    position: relative;
-    bottom: 245px;
-    left: 242px;
-
-}
-
-*/ 
-
-
-/* Radioknappene */
+/* Radioknapper */
 #login .gender-selection {
-    margin-top: 10px; /* Litt avstand over radioknappene */
-    font-size: 16px; /* Holder samme fontstÃ¸rrelse som resten */
-    color: #333;
-    display: flex;
-    align-items: center; /* Justerer radioknappene pÃ¥ Ã©n linje */
-    gap: 10px; /* Gir avstand mellom knappene */
+  margin-top: 10px;
+  font-size: 16px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 #login .gender-selection label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Info-tekst til venstre */
+#login .info {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-left: 40px;
+  padding-bottom: 300px;
+}
+
+#login .info h1 {
+  font-size: 42px;
+  font-weight: 800;
+  margin-top: 75px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+#login .info h2 {
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+#login .info h3 {
+  font-size: 18px;
+  font-weight: 400;
+  text-align: center;
+}
+
+/* selve deleren */ 
+#login .divider {
     display: flex;
     align-items: center;
-    gap: 5px; /* Avstand mellom knapp og tekst */
-}
+    justify-content: center;
+    padding: 0 10px;
+    font-weight: bold;
+    color: #888;
+    font-size: 16px;
+    position: relative;
+    margin-top: 250px;
+    color: #333;
+  }
+
+  #login {
+    background-image: url('./BC.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+  }
+
+  
