@@ -1,7 +1,7 @@
 package com.zingapp.backend.service;
 
-import com.example.Messages.model.Message;
-import com.example.Messages.repository.MessageRepository;
+import com.zingapp.backend.model.Message;
+import com.zingapp.backend.repository.MessageRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;

@@ -36,9 +36,53 @@ public class Message {
         this.receiver = receiver;
     }
 
+    // Getters
+    public Long getId() {
+        return id;
+    }
+
+    public Long getConversationId() {
+        return conversationId;
+    }
+
+    public String getContent() {
+        return content;
+    }
+
+    public LocalDateTime getTimestamp() {
+        return timestamp;
+    }
+
+    public User getSender() {
+        return sender;
+    }
+
+    public User getReceiver() {
+        return receiver;
+    }
+
+    // Setters
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setConversationId(Long conversationId) {
+        this.conversationId = conversationId;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
+    }
+
     public void setTimestamp(LocalDateTime timestamp) {
         this.timestamp = timestamp;
     }
 
+    public void setSender(User sender) {
+        this.sender = sender;
+    }
 
+    public void setReceiver(User receiver) {
+        this.receiver = receiver;
+    }
 }

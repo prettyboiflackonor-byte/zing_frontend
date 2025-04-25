@@ -1,8 +1,8 @@
 package com.zingapp.backend.controller;
 
-import com.example.Messages.dto.MessageDTO;
-import com.example.Messages.model.Message;
-import com.example.Messages.service.MessageService;
+import com.zingapp.backend.dto.MessageDTO;
+import com.zingapp.backend.model.Message;
+import com.zingapp.backend.service.MessageService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
