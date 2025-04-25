@@ -1,4 +1,4 @@
-package com.example.feed_backend.model;
+package com.zingapp.backend.model;
 
 
 import jakarta.persistence.Entity;

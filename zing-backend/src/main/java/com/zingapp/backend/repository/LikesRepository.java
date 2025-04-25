@@ -1,10 +1,10 @@
-package com.example.feed_backend.repository;
+package com.zingapp.backend.repository;
 
-import com.example.feed_backend.model.Likes;
+import com.zingapp.backend.model.Likes;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-import com.example.feed_backend.model.Post;
-import com.example.feed_backend.model.User;
+import com.zingapp.backend.model.Post;
+import com.zingapp.backend.model.User;
 
 
 import java.util.List;

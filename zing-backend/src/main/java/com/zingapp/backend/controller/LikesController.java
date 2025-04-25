@@ -1,10 +1,10 @@
-package com.example.feed_backend.Controller;
+package com.zingapp.backend.controller;
 
-import com.example.feed_backend.DTO.LikeDTO;
-import com.example.feed_backend.model.Likes;
-import com.example.feed_backend.model.Post;
-import com.example.feed_backend.model.User;
-import com.example.feed_backend.service.LikesService;
+import com.zingapp.backend.dto.LikeDTO;
+import com.zingapp.backend.model.Likes;
+import com.zingapp.backend.model.Post;
+import com.zingapp.backend.model.User;
+import com.zingapp.backend.service.LikesService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

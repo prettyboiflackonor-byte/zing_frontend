@@ -1,7 +1,7 @@
 package com.zingapp.backend.service;
 
-import com.example.login.model.User;
-import com.example.login.repository.UserRepository;
+import com.zingapp.backend.model.User;
+import com.zingapp.backend.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
