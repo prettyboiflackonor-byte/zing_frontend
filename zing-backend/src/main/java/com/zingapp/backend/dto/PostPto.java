@@ -2,7 +2,7 @@ package com.zingapp.backend.dto;
 
 import java.time.LocalDateTime;
 
-public class PostPto {
+public class PostDTO {
     private String imageid;
     private String caption;
     private LocalDateTime date;
