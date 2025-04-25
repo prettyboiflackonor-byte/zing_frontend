@@ -1,6 +1,6 @@
 package com.zingapp.backend.dto;
 
-import com.zingapp.profile.model.profile;
+import com.zingapp.backend.model.Profile;
 
 public class ProfileResponseDTO {
 
@@ -12,7 +12,7 @@ public class ProfileResponseDTO {
     private String lastName;
     private String email;
 
-    public ProfileResponseDTO(profile profile) {
+    public ProfileResponseDTO(Profile profile) {
         this.bio = profile.getBio();
         this.profilePicUrl = profile.getProfilePicUrl();
         this.bannerUrl = profile.getBannerUrl();

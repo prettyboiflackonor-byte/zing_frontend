@@ -3,7 +3,7 @@ package com.zingapp.backend.model;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "user_profiles")
+@Table(name = "profiles")
 public class Profile {
 
     @Id

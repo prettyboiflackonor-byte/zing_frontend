@@ -1,8 +1,8 @@
 package com.zingapp.backend.controller;
 
-import com.zingapp.profile.dto.profileResponseDTO;
-import com.zingapp.profile.model.profile;
-import com.zingapp.profile.service.profileService;
+import com.zingapp.backend.dto.ProfileResponseDTO;
+import com.zingapp.backend.model.Profile;
+import com.zingapp.backend.service.ProfileService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,26 +13,26 @@ import java.util.List;
 @RequestMapping("/api/profiles")
 public class ProfileController {
 
-    private final profileService profileService;
-
+    private final ProfileService profileService;
+    
     @Autowired
-    public ProfileController(profileService profileService) {
+    public ProfileController(ProfileService profileService) {
         this.profileService = profileService;
     }
 
-    private profileResponseDTO mapToDto(Profile profile) {
-        return new profileResponseDTO(profile);
+    private ProfileResponseDTO mapToDto(Profile profile) {
+        return new ProfileResponseDTO(profile);
     }
 
     // Get all profiles
     @GetMapping
-    public ResponseEntity<List<profile>> getAllProfiles() {
+    public ResponseEntity<List<Profile>> getAllProfiles() {
         return ResponseEntity.ok(profileService.getAllProfiles());
     }
 
     // Find user Profile by id
     @GetMapping("/{id}")
-    public ResponseEntity<profileResponseDTO> getProfileById(@PathVariable Long id) {
+    public ResponseEntity<ProfileResponseDTO> getProfileById(@PathVariable Long id) {
         return profileService.getProfileById(id)
                 .map(profile -> ResponseEntity.ok(mapToDto(profile)))
                 .orElse(ResponseEntity.notFound().build());
@@ -40,19 +40,19 @@ public class ProfileController {
 
     // Update bio
     @PutMapping("/{id}/bio")
-    public ResponseEntity<profile> updateBio(@PathVariable Long id, @RequestBody String newBio) {
+    public ResponseEntity<Profile> updateBio(@PathVariable Long id, @RequestBody String newBio) {
         return ResponseEntity.ok(profileService.updateBio(id, newBio));
     }
 
     // Update the Profile picture
     @PutMapping("/{id}/profile-image")
-    public ResponseEntity<profile> updateProfileImage(@PathVariable Long id, @RequestBody String imageUrl) {
+    public ResponseEntity<Profile> updateProfileImage(@PathVariable Long id, @RequestBody String imageUrl) {
         return ResponseEntity.ok(profileService.updateProfileImage(id, imageUrl));
     }
 
     // Update the banner
     @PutMapping("/{id}/banner")
-    public ResponseEntity<profile> updateBanner(@PathVariable Long id, @RequestBody String bannerUrl) {
+    public ResponseEntity<Profile> updateBanner(@PathVariable Long id, @RequestBody String bannerUrl) {
         return ResponseEntity.ok(profileService.updateBanner(id, bannerUrl));
     }
 
