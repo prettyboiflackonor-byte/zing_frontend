@@ -1,8 +1,8 @@
 package com.zingapp.backend.controller;
 
-import backendferdig.uploadbackendferdig.dto.postdto;
-import backendferdig.uploadbackendferdig.model.post;
-import backendferdig.uploadbackendferdig.service.postservice;
+import com.zingapp.backend.dto.PostDTO;
+import com.zingapp.backend.model.Post;
+import com.zingapp.backend.service.PostService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,24 +13,24 @@ import java.util.List;
 @CrossOrigin(origins = "*")
 public class PostController {
 
-    private final postservice postService;
+    private final PostService postService;
 
-    public PostController(postservice postService) {
+    public PostController(PostService postService) {
         this.postService = postService;
     }
 
     @PostMapping
-    public ResponseEntity<post> createPost(@RequestBody postdto dto) {
+    public ResponseEntity<Post> createPost(@RequestBody PostDTO dto) {
         return ResponseEntity.ok(postService.createPost(dto));
     }
 
     @GetMapping
-    public ResponseEntity<List<post>> getAllPosts() {
+    public ResponseEntity<List<Post>> getAllPosts() {
         return ResponseEntity.ok(postService.getAllPosts());
     }
 
     @GetMapping("/user/{userID}")
-    public ResponseEntity<List<post>> getPostsByUserID(@PathVariable Long userID) {
+    public ResponseEntity<List<Post>> getPostsByUserID(@PathVariable Long userID) {
         return ResponseEntity.ok(postService.getPostsByUserID(userID));
     }
 }

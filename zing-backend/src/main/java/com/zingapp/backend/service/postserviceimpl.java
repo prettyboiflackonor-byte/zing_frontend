@@ -1,39 +1,39 @@
 package com.zingapp.backend.service;
 
-import backendferdig.uploadbackendferdig.dto.postdto;
-import backendferdig.uploadbackendferdig.model.post;
-import backendferdig.uploadbackendferdig.repository.postrepository;
+import com.zingapp.backend.dto.PostDTO;
+import com.zingapp.backend.model.Post;
+import com.zingapp.backend.repository.PostRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class postserviceimpl implements postservice {
+public class PostServiceImpl implements PostService {
 
-    private final postrepository postRepository;
+    private final PostRepository postRepository;
 
-    public postserviceimpl(postrepository postRepository) {
+    public PostServiceImpl(PostRepository postRepository) {
         this.postRepository = postRepository;
     }
 
     @Override
-    public post createPost(postdto dto) {
-        post p = new post();
-        p.setImageid(dto.getImageid());
-        p.setCaption(dto.getCaption());
-        p.setDate(dto.getDate());
-        p.setUserid(dto.getUserid());
+    public Post createPost(PostDTO dto) {
+        Post post = new Post();
+        post.setImageid(dto.getImageid());
+        post.setCaption(dto.getCaption());
+        post.setDate(dto.getDate());
+        post.setUserid(dto.getUserid());
 
-        return postRepository.save(p);
+        return postRepository.save(post);
     }
 
     @Override
-    public List<post> getAllPosts() {
+    public List<Post> getAllPosts() {
         return postRepository.findAll();
     }
 
     @Override
-    public List<post> getPostsByUserID(Long userID) {
+    public List<Post> getPostsByUserID(Long userID) {
         return postRepository.findByUserid(userID);
     }
 }

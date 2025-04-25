@@ -1,12 +1,12 @@
 package com.zingapp.backend.service;
 
-import backendferdig.uploadbackendferdig.dto.postdto;
-import backendferdig.uploadbackendferdig.model.post;
+import com.zingapp.backend.dto.PostDTO;
+import com.zingapp.backend.model.Post;
 
 import java.util.List;
 
-public interface postservice {
-    post createPost(postdto dto);
-    List<post> getAllPosts();
-    List<post> getPostsByUserID(Long userID);
+public interface PostService {
+    Post createPost(PostDTO dto);
+    List<Post> getAllPosts();
+    List<Post> getPostsByUserID(Long userID);
 }
