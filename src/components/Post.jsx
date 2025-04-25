@@ -1,4 +1,5 @@
 import React from 'react';
+import axios from 'axios';
 import '../pages/post.css'; // Bruk feed-styling
 
 function Post({ posts, likedPosts, comments, newComments, toggleLike, handleCommentChange, handleAddComment }) {

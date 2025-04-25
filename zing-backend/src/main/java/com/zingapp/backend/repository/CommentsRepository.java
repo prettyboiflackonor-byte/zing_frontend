@@ -1,4 +1,4 @@
-package com.zingapp.backend.repository;
+package com.example.feed_backend.repository;
 
 import com.example.feed_backend.model.Comments;
 import org.springframework.data.jpa.repository.JpaRepository;

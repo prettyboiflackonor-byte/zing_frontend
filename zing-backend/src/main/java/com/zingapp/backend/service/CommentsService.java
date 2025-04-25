@@ -1,4 +1,4 @@
-package com.zingapp.backend.service;
+package com.example.feed_backend.service;
 
 import com.example.feed_backend.model.Comments;
 import com.example.feed_backend.repository.CommentsRepository;

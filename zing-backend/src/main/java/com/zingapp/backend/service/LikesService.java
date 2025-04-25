@@ -1,4 +1,4 @@
-package com.zingapp.backend.service;
+package com.example.feed_backend.service;
 
 import com.example.feed_backend.model.Likes;
 import com.example.feed_backend.repository.LikesRepository;
@@ -14,6 +14,7 @@ public class LikesService {
     private LikesRepository likesRepository;
 
     public Likes likePost(Likes like) {
+        // Only save if not already liked by this user on this post
         if (!likesRepository.existsByPostAndUser(
                 like.getPost(),
                 like.getUser()
@@ -21,10 +22,9 @@ public class LikesService {
             return likesRepository.save(like);
         }
 
+        // Already liked — return the existing "like" object (or you could return null)
         return like;
     }
-
-
 
     public List<Likes> getLikesByPost(Long postId) {
         return likesRepository.findByPostId(postId);

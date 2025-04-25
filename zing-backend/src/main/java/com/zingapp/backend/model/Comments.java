@@ -1,4 +1,4 @@
-package com.zingapp.backend.model;
+package com.example.feed_backend.model;
 
 import jakarta.persistence.*;
 import lombok.*;
