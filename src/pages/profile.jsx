@@ -1,39 +1,36 @@
 import React, { useState } from "react";
 import "../assets/profile.css";
-import './post.css';
+import "./post.css";
 import Post from "../components/Post";
 
 function Profile() {
     // Use state
-    const [likedPosts, setLikedPosts] = useState({});
+    const [likeCounts, setLikeCounts] = useState({}); // Track number of likes
     const [comments, setComments] = useState({});
     const [newComments, setNewComments] = useState({});
 
-    
     const posts = [
         {
             id: 1,
             caption: "Enjoying a beautiful sunset! 🌅",
             imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Anatomy_of_a_Sunset-2.jpg/1200px-Anatomy_of_a_Sunset-2.jpg",
-            comments: [],
         },
         {
             id: 2,
             caption: "Loving this cute dog!",
             imageUrl: "https://upload.wikimedia.org/wikipedia/en/5/5f/Original_Doge_meme.jpg",
-            comments: [],
         }
     ];
 
-    // Function to change liked state of a post
+    // Function to increment like count
     const toggleLike = (postId) => {
-        setLikedPosts((prev) => ({
+        setLikeCounts((prev) => ({
             ...prev,
-            [postId]: !prev[postId]
+            [postId]: (prev[postId] || 0) + 1, // Increase like count
         }));
     };
 
-    // Handles change in the comment field (sets "newComments" to whatever has been typed in the comment field)
+    // Handles change in the comment field
     const handleCommentChange = (postId, value) => {
         setNewComments((prev) => ({
             ...prev,
@@ -41,7 +38,7 @@ function Profile() {
         }));
     };
 
-    // Add the comment from the comment field (if the comment is valid and the user presses enter then the comment is added to the list)
+    // Add the comment from the comment field
     const handleAddComment = (postId, event) => {
         if (event.key === "Enter" && newComments[postId]?.trim() !== "") {
             setComments((prev) => ({
@@ -50,14 +47,14 @@ function Profile() {
             }));
             setNewComments((prev) => ({
                 ...prev,
-                [postId]: "" // empties the input field
+                [postId]: "" // Empty the input field after submitting
             }));
         }
     };
 
     return (
         <div id="profile">
-            {/* Profil-banner */}
+            {/* Profile Banner */}
             <div className="profile-banner">
                 <img 
                     src="https://thumbs.dreamstime.com/b/greenland-arctic-nature-landscape-icebergs-ilulissat-icefjord-panoramic-banner-photo-scenery-ice-iceberg-157682440.jpg"
@@ -66,7 +63,7 @@ function Profile() {
                 />
             </div>
 
-            {/* Profil-info */}
+            {/* Profile Info */}
             <div className="profile-info">
                 <div className="profile-left">
                     <div className="profile-avatar">
@@ -80,20 +77,21 @@ function Profile() {
                 </div>
                 <div className="profile-right">
                     <p>Bio: I love coffee</p>
-                    <p>Friends: 20</p>
+                    <p>Friends: 0</p>
                 </div>
             </div>
-
-            {/* Profil-innlegg */}
+            <div className='feed-container'>
+            {/* Profile Posts */}
             <Post
                 posts={posts}
-                likedPosts={likedPosts}
+                likeCounts={likeCounts} // Pass likeCounts instead of likedPosts
                 comments={comments}
                 newComments={newComments}
                 toggleLike={toggleLike}
                 handleCommentChange={handleCommentChange}
                 handleAddComment={handleAddComment}
             />
+            </div>
         </div>
     );
 }

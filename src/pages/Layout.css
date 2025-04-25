@@ -1,98 +1,71 @@
-#layout {
-  display: flex;
-  flex-direction: column; 
-  height: 100vh;
+@font-face {
+  font-family: 'Radio Canada';
+  src: url('../Radio_Canada/Font.ttf');
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Radio Canada';
 }
 
 #layout .topbar {
+  background-color: #fff;
+  border-bottom: 1px solid #eaeaea;
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
   display: flex;
   align-items: center;
-  justify-content: center; 
-  background-color: #282851;
-  color: white;
-  height: 100px;
-  padding: 0 20px;
-  position: relative; 
+  justify-content: space-between; 
+  max-height: 70px;
 }
 
-#layout .topbar .logo {
+#layout .logo img {
+  height: 50px;
+  margin-left: 10px;
+}
+
+#layout .ZingSearch {
   position: absolute;
-  left: 0px; /* Pushes logo to the far left */
-  display: flex;
-  align-items: center;
+  left: 50%;
+  max-width: 500px;
+  padding: 8px 20px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  outline: none;
+  transition: all 0.3s ease;
+  text-align: left;
+  transform: translateX(-50%);
+  width: 40%; 
 }
 
-#layout .topbar .logo img {
-  height: 40px;
-  margin-right: 10px;
-  background-color: #7155D9;
-  padding: 10px 10px;
+#layout .ZingSearch:focus {
+  border-color: #ffb451;
+  box-shadow: 0 0 5px rgba(177, 119, 1, 0.5);
 }
 
-#layout .topbar .title {
-  font-size: 1.5rem;
-  font-weight: bold;
-  background-color: #7155D9;
-  padding: 7px 10px;
-  border-radius: 5px;
-}
-
-#layout .sidebar {
-  display: flex;
-  width: 250px; 
-  background-color: #282851; 
-  padding: 20px;
-  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
-  justify-content: center;
-}
-
-#layout ul {
+#layout .navbar {
+  display: flex;  
   list-style-type: none;
-  padding: 0;
-  margin: 0;
+  margin-right: 20px;
 }
 
-#layout .sidebar ul {
-  list-style: none;
-  padding: 0;
+#layout .navbar li {
+  display: inline-block;
 }
 
-#layout li {
-  width: 150px;
-  height: 100px;
-  display: flex;
-}
-
-#layout .sidebar li {
-  margin-bottom: 20px;
-}
-
-#layout nav ul li a {
-  color: #ffffff;
-  font-size: 2rem;
-  font-weight: bold;
+#layout .navbar a {
+  position: relative;
   text-decoration: none;
-  background-color: #7155D9;
-  display: block;
-  width: 100%;
-  height: 50%;
-  text-align: center;
-  padding: 20px;
-  border-radius: 5px;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  padding: 15px;
+  font-size: 15px;
 }
 
-#layout .sidebar a:hover {
-  background-color: #5c57a2;
-}
-
-#layout .main {
-  display: flex;
-  flex: 1; 
-}
-
-#layout .content {
-  flex: 1; 
-  padding: 20px;
-  overflow-y: auto;
-  background-color: #919191; 
+#layout .navbar a:hover {
+  color: #ffb451;
 }

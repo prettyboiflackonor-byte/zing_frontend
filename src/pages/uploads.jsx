@@ -1,50 +1,78 @@
 import React, { useState } from "react";
+import "./uploads.css";
 
 function Uploads() {
   const [content, setContent] = useState([]);
+  const [text, setText] = useState(""); 
+  const [showTextBox, setShowTextBox] = useState(false); 
+  const [published, setPublished] = useState(false); 
 
   const addImage = () => {
-    setContent((prevContent) => [
-      ...prevContent,
-      <img
-        key={`img-${prevContent.length}`}
-        src="https://via.placeholder.com/150"
-        alt="Placeholder Image"
-        style={{ marginBottom: "10px" }}
-      />,
-    ]);
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
+    input.onchange = (event) => {
+      const file = event.target.files[0];
+      if (file) {
+        const imageUrl = URL.createObjectURL(file);
+        setContent((prevContent) => [
+          ...prevContent,
+          <img
+            key={`img-${prevContent.length}`}
+            src={imageUrl}
+            alt="User Uploaded"
+            className="uploaded-image"
+          />,
+        ]);
+      }
+    };
+    input.click();
   };
 
   const addText = () => {
-    setContent((prevContent) => [
-      ...prevContent,
-      <p key={`text-${prevContent.length}`}>
-        This is a new text paragraph.
-      </p>,
-    ]);
+    setShowTextBox(true);
+  };
+
+  const handleTextChange = (event) => {
+    setText(event.target.value);
   };
 
   const upload = () => {
-    alert("Upload button clicked!");
+    if (text.trim() !== "" || content.length > 0) {
+      setPublished(true);
+    } else {
+      alert("Legg til tekst eller bilde før du kan publisere!");
+    }
   };
 
   return (
-    <div style={{ padding: "20px" }}>
+    <div id="upload">
       <h1>Upload</h1>
 
-      {/* "Add Image"-knappen */}
-      <div id="buttons" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-        <button onClick={addImage}>Add Image</button>
-        <div id="extra-buttons" style={{ marginTop: "20px" }}>
-          <button onClick={addText}>Add Text</button>
-          <button onClick={upload}>Upload</button>
-        </div>
+      {/* Buttons */}
+      <button className="add-button" onClick={addImage}>Add Image</button>
+      <div id="extra-buttons">
+        <button className="extra-button" onClick={addText}>Add Text</button>
+        <button className="extra-button" onClick={upload}>Upload</button>
       </div>
 
-      {/* Dynamisk innhold */}
-      <div id="content" style={{ marginTop: "20px" }}>
+      {/* Textarea for input */}
+      {showTextBox && (
+        <textarea
+          className="text-input"
+          placeholder="Write something..."
+          value={text}
+          onChange={handleTextChange}
+        />
+      )}
+
+      {/* Uploaded content */}
+      <div id="content">
         {content}
       </div>
+
+      {/* Published message */}
+      {published && <h2 className="published-message">Published</h2>}
     </div>
   );
 }

@@ -1,7 +1,6 @@
 /* General styles */
 
 #messages body {
-    font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -17,11 +16,17 @@
   }
   
   #messages .search-bar {
-    width: 98%;
+    outline: none;
+    width: 100%;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 5px;
     font-size: 16px;
+  }
+
+#messages .search-bar:focus {
+    border-color: #ffb451;
+    box-shadow: 0 0 5px rgba(177, 119, 1, 0.5);
   }
   
   #messages .message-list {
@@ -36,6 +41,13 @@
     border-radius: 8px;
     margin-bottom: 10px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+
+#messages .message-item:hover {
+    background-color: #f4f4f4;
+    border-color: #ffb451;
+    box-shadow: 0 0 5px rgba(177, 119, 1, 0.5);
+
   }
   
   #messages .message-content h3 {
