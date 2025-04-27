@@ -19,10 +19,10 @@ public class PostServiceImpl implements PostService {
     @Override
     public Post createPost(PostDTO dto) {
         Post post = new Post();
-        post.setImageid(dto.getImageid());
+        post.setImageId(dto.getImageid());
         post.setCaption(dto.getCaption());
         post.setDate(dto.getDate());
-        post.setUserid(dto.getUserid());
+        post.setUserId(dto.getUserid());
 
         return postRepository.save(post);
     }

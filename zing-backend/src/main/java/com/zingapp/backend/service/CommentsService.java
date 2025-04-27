@@ -1,7 +1,7 @@
-package com.example.feed_backend.service;
+package com.zingapp.backend.service;
 
-import com.example.feed_backend.model.Comments;
-import com.example.feed_backend.repository.CommentsRepository;
+import com.zingapp.backend.model.Comments;
+import com.zingapp.backend.repository.CommentsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

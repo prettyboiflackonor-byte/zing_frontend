@@ -1,4 +1,4 @@
-package com.example.feed_backend.DTO;
+package com.zingapp.backend.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
