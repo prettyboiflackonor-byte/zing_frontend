@@ -11,17 +11,17 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PostDTO {
-    private String imageid;
+    private String imageId;
     private String caption;
     private LocalDateTime date;
-    private Long userid;
+    private Long userId;
 
-    public String getImageid() {
-        return imageid;
+    public String getImageId() {
+        return imageId;
     }
 
-    public void setImageid(String imageid) {
-        this.imageid = imageid;
+    public void setImageId(String imageId) {
+        this.imageId = imageId;
     }
 
     public String getCaption() {
@@ -40,11 +40,11 @@ public class PostDTO {
         this.date = date;
     }
 
-    public Long getUserid() {
-        return userid;
+    public Long getUserId() {
+        return userId;
     }
 
-    public void setUserid(Long userid) {
-        this.userid = userid;
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 }

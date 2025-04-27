@@ -19,10 +19,10 @@ public class PostServiceImpl implements PostService {
     @Override
     public Post createPost(PostDTO dto) {
         Post post = new Post();
-        post.setImageId(dto.getImageid());
+        post.setImageId(dto.getImageId());
         post.setCaption(dto.getCaption());
         post.setDate(dto.getDate());
-        post.setUserId(dto.getUserid());
+        post.setUserId(dto.getUserId());
 
         return postRepository.save(post);
     }
@@ -34,6 +34,6 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public List<Post> getPostsByUserID(Long userID) {
-        return postRepository.findByUserid(userID);
+        return postRepository.findByUserId(userID);
     }
 }
