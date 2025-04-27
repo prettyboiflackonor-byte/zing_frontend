@@ -1,7 +1,13 @@
 package com.zingapp.backend.dto;
 
 import com.zingapp.backend.model.Profile;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class ProfileResponseDTO {
 
     private String bio;
