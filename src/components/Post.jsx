@@ -45,7 +45,6 @@ function Post({ posts, likeCounts, comments, newComments, toggleLike, handleComm
                         <span className="like-count">{likeCounts[post.id] ?? 0} likes</span>
                     </div>
 
-                    {/* Comments Section */}
                     <div className="comment-section">
                         <div className="comments">
                             {(comments[post.id] || []).map((comment, index) => (
@@ -55,7 +54,7 @@ function Post({ posts, likeCounts, comments, newComments, toggleLike, handleComm
                                         alt="User profile" 
                                         className="comment-profile-pic"
                                     />
-                                    <div className="comment-text">{comment}</div>
+                                    <div className="comment-text">{comment.comment}</div> 
                                 </div>
                             ))}
                         </div>

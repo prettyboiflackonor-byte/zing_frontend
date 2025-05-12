@@ -33,4 +33,9 @@ public class LikesService {
     public void unlikePost(Long id) {
         likesRepository.deleteById(id);
     }
+
+    public Likes findByPostAndUser(Long postId, Long userId) {
+        return likesRepository.findByPostIdAndUserId(postId, userId);
+    }
+
 }

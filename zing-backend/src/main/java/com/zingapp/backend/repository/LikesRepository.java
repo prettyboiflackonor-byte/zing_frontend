@@ -14,4 +14,8 @@ public interface LikesRepository extends JpaRepository<Likes, Long> {
     List<Likes> findByPostId(Long postId);
     boolean existsByPostAndUser(Post post, User user);
 
+    Likes findByPostIdAndUserId(Long postId, Long userId);
+
 }
+
+

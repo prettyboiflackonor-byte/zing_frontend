@@ -10,7 +10,7 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping("/api/posts")
+@RequestMapping("/posts")
 @CrossOrigin(origins = "*")
 public class PostController {
 
