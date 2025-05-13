@@ -28,10 +28,6 @@ public class ProfileService {
         return profileRepository.findById(id);
     }
 
-    // Create Profile
-    public Profile saveProfile(Profile profile) {
-        return profileRepository.save(profile);
-    }
 
     // Update bio
     public Profile updateBio(Long id, String newBio) {
@@ -57,8 +53,4 @@ public class ProfileService {
         return profileRepository.save(profile);
     }
 
-    // Delete Profile
-    public void deleteProfile(Long id) {
-        profileRepository.deleteById(id);
-    }
 }

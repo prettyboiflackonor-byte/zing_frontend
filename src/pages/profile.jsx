@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 import "../assets/profile.css";
 import "./post.css";
 import Post from "../components/Post";
@@ -8,6 +9,7 @@ function Profile() {
     const [likeCounts, setLikeCounts] = useState({}); // Track number of likes
     const [comments, setComments] = useState({});
     const [newComments, setNewComments] = useState({});
+    const [profile, setProfile] = useState(null);
 
     const posts = [
         {
@@ -21,6 +23,12 @@ function Profile() {
             imageUrl: "https://upload.wikimedia.org/wikipedia/en/5/5f/Original_Doge_meme.jpg",
         }
     ];
+
+    useEffect(() => {
+        axios.get("http://localhost:8080/api/profiles/1")
+            .then(response => setProfile(response.data))
+            .catch(error => console.error("Feil ved henting av profil:", error));
+    }, []);
 
     // Function to increment like count
     const toggleLike = (postId) => {
@@ -54,44 +62,50 @@ function Profile() {
 
     return (
         <div id="profile">
-            {/* Profile Banner */}
-            <div className="profile-banner">
-                <img 
-                    src="https://thumbs.dreamstime.com/b/greenland-arctic-nature-landscape-icebergs-ilulissat-icefjord-panoramic-banner-photo-scenery-ice-iceberg-157682440.jpg"
-                    alt="Profile Banner" 
-                    className="profile-banner-img" 
-                />
-            </div>
-
-            {/* Profile Info */}
-            <div className="profile-info">
-                <div className="profile-left">
-                    <div className="profile-avatar">
-                        <img 
-                            src="https://www.meme-arsenal.com/memes/6406325102b1546e5ef8192c2ef4bda1.jpg" 
-                            alt="Profile Avatar" 
-                            className="profile-avatar-img" 
+            {profile ? (
+                <>
+                    {/* Profile Banner */}
+                    <div className="profile-banner">
+                        <img
+                            src={profile.bannerUrl}
+                            alt="Profile Banner"
+                            className="profile-banner-img"
                         />
                     </div>
-                    <h1>John Doe</h1>
-                </div>
-                <div className="profile-right">
-                    <p>Bio: I love coffee</p>
-                    <p>Friends: 0</p>
-                </div>
-            </div>
-            <div className='feed-container'>
-            {/* Profile Posts */}
-            <Post
-                posts={posts}
-                likeCounts={likeCounts} // Pass likeCounts instead of likedPosts
-                comments={comments}
-                newComments={newComments}
-                toggleLike={toggleLike}
-                handleCommentChange={handleCommentChange}
-                handleAddComment={handleAddComment}
-            />
-            </div>
+
+                    {/* Profile Info */}
+                    <div className="profile-info">
+                        <div className="profile-left">
+                            <div className="profile-avatar">
+                                <img
+                                    src={profile.profilePicUrl}
+                                    alt="Profile Avatar"
+                                    className="profile-avatar-img"
+                                />
+                            </div>
+                            <h1>{profile.firstName} {profile.lastName}</h1>
+                        </div>
+                        <div className="profile-right">
+                            <p>Bio: {profile.bio}</p>
+                            <p>Friends: {profile.friends}</p>
+                        </div>
+                    </div>
+
+                    <div className="feed-container">
+                        <Post
+                            posts={posts}
+                            likeCounts={likeCounts}
+                            comments={comments}
+                            newComments={newComments}
+                            toggleLike={toggleLike}
+                            handleCommentChange={handleCommentChange}
+                            handleAddComment={handleAddComment}
+                        />
+                    </div>
+                </>
+            ) : (
+                <p>Laster profil...</p>
+            )}
         </div>
     );
 }
