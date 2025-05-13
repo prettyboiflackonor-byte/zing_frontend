@@ -20,6 +20,9 @@ const Login = () => {
         email: loginEmail,
         password: loginPassword
       });
+
+        // ✅ Lagre innlogget bruker i localStorage
+      localStorage.setItem("loggedInUser", JSON.stringify(response.data));
   
       // Hvis login er OK, gå til feed
       console.log("Login OK:", response.data);

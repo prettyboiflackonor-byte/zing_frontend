@@ -1,6 +1,7 @@
 package com.zingapp.backend.controller;
 
 import com.zingapp.backend.model.User;
+import com.zingapp.backend.dto.UserDTO;
 import com.zingapp.backend.repository.UserRepository;
 import com.zingapp.backend.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,7 +39,11 @@ public class UserController {
 
         if (existingUser.isPresent() &&
                 existingUser.get().getPassword().equals(user.getPassword())) {
-            return new ResponseEntity<>(existingUser.get(), HttpStatus.OK);
+
+            User u = existingUser.get();
+            UserDTO dto = new UserDTO(u.getId(), u.getFirstName(), u.getLastName(), u.getEmail(), u.getGender());
+            return new ResponseEntity<>(dto, HttpStatus.OK);
+
         } else {
             return new ResponseEntity<>("Invalid credentials", HttpStatus.UNAUTHORIZED);
         }
