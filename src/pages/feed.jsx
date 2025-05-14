@@ -61,7 +61,13 @@ function Feed() {
   };
   
   const toggleLike = async (postId) => {
-    const userId = 1; // use your actual user
+
+    const storedUser = localStorage.getItem("loggedInUser");
+    const userId = storedUser ? JSON.parse(storedUser).id : null;
+    if (!userId) {
+      console.error("User not logged in");
+    };
+ 
   
     const alreadyLiked = likedPosts[postId];
   
@@ -99,9 +105,15 @@ function Feed() {
     }));
   };
 
-  // Add kommentar til backend og reloader comments for denne pOsten
+  // Add kommentar til backend og reloader comments for denne posten
   const handleAddComment = async (postId, event) => {
-    const userId = 1; // Replace with real user laterereerer
+
+   const storedUser = localStorage.getItem("loggedInUser");
+    const userId = storedUser ? JSON.parse(storedUser).id : null;
+    if (!userId) {
+      console.error("User not logged in");
+    };
+
     if (event.key === "Enter" && newComments[postId]?.trim() !== "") {
       try {
         await axios.post("http://localhost:8080/comments", {
