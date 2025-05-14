@@ -21,7 +21,7 @@ function Post({ posts, likeCounts, comments, newComments, toggleLike, handleComm
                     {/* Sidebar with Profile Picture */}
                     <div className="feed-sidebar">
                         <img
-                            src={post.profilePicUrl || "https://via.placeholder.com/150"} // fallback-bilde
+                            src={post.profilePicUrl || "https://www.nosm.ca/wp-content/uploads/2024/01/Photo-placeholder-1024x1024.jpg"} // fallback-bilde
                             alt="Profile-pic"
                             className="Profilepic"
                         />
@@ -50,7 +50,7 @@ function Post({ posts, likeCounts, comments, newComments, toggleLike, handleComm
                             {(comments[post.id] || []).map((comment, index) => (
                                 <div key={index} className="comment-item">
                                     <img
-                                        src={post.profilePicUrl || "https://via.placeholder.com/150"} // fallback-bilde
+                                        src={post.profilePicUrl || "https://www.nosm.ca/wp-content/uploads/2024/01/Photo-placeholder-1024x1024.jpg"} // fallback-bilde
                                         alt="Profile-pic"
                                         className="Profilepic"
                                     />
