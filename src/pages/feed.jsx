@@ -16,7 +16,7 @@ function Feed() {
   useEffect(() => {
     const fetchPosts = async () => {
       try {
-        const response = await axios.get("http://localhost:8080/posts");
+        const response = await axios.get("http://localhost:8080/posts/details");
         setPosts(response.data);
   
         response.data.forEach(post => {
