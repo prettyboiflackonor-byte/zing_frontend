@@ -23,4 +23,9 @@ public class Post {
     private String caption;
     private LocalDateTime date;
     private Long userId;
+
+
+    @OneToOne(mappedBy = "post", cascade = CascadeType.ALL)
+    private Image image;
+
 }

@@ -15,4 +15,5 @@ public class PostResponseDTO {
     private String firstName;
     private String lastName;
     private String profilePicUrl;
+    private String imageUrl;
 }
