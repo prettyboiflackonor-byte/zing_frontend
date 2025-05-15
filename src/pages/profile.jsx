@@ -97,7 +97,7 @@ function Profile() {
     useEffect(() => {
         if (!userId) return;
 
-        axios.get(`http://localhost:8080/api/posts/user/${userId}`)
+        axios.get(`http://localhost:8080/posts/user/${userId}`)
             .then(response => setPosts(response.data))
             .catch(error => console.error("Feil ved henting av innlegg:", error));
     }, [userId]);
@@ -139,7 +139,7 @@ function Profile() {
                     {/* Profile Banner */}
                     <div className="profile-banner" onClick={handleBannerClick}>
                         <img
-                            src={profile.bannerUrl} // MÅ ENDRES
+                            src={profile.bannerUrl ||  "/Banner-placeholder.png"} // MÅ ENDRES
                             alt="Profile Banner"
                             className="profile-banner-img"
                         />
@@ -157,7 +157,7 @@ function Profile() {
                         <div className="profile-left">
                             <div className="profile-avatar" onClick={handleAvatarClick}>
                                 <img
-                                    src={profile.profilePicUrl} // MÅ ENDRES
+                                    src={profile.profilePicUrl || "/ProfilePic-placeholder.jpg"} // MÅ ENDRES
                                     alt="Profile Avatar"
                                     className="profile-avatar-img"
                                 />
