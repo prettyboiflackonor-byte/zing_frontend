@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class ProfileResponseDTO {
+public class ProfileDTO {
 
     private String bio;
     private String profilePicUrl;
@@ -18,7 +18,7 @@ public class ProfileResponseDTO {
     private String lastName;
     private String email;
 
-    public ProfileResponseDTO(Profile profile) {
+    public ProfileDTO(Profile profile) {
         this.bio = profile.getBio();
         this.profilePicUrl = profile.getProfilePicUrl();
         this.bannerUrl = profile.getBannerUrl();

@@ -6,6 +6,8 @@ import com.zingapp.backend.model.Post;
 import com.zingapp.backend.model.User;
 import com.zingapp.backend.service.LikesService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,7 +21,7 @@ public class LikesController {
     private LikesService likesService;
 
     @PostMapping
-    public LikeDTO likePost(@RequestBody LikeDTO dto) {
+    public ResponseEntity<LikeDTO> likePost(@RequestBody LikeDTO dto) {
         Likes like = new Likes();
 
         Post post = new Post();
@@ -32,16 +34,18 @@ public class LikesController {
 
         Likes saved = likesService.likePost(like);
 
-        return new LikeDTO(
+        LikeDTO response = new LikeDTO(
                 saved.getId(),
                 saved.getPost().getId(),
                 saved.getUser().getId()
         );
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping("/post/{postId}")
-    public List<LikeDTO> getLikesByPost(@PathVariable Long postId) {
-        return likesService.getLikesByPost(postId)
+    public ResponseEntity<List<LikeDTO>> getLikesByPost(@PathVariable Long postId) {
+        List<LikeDTO> likes = likesService.getLikesByPost(postId)
                 .stream()
                 .map(like -> new LikeDTO(
                         like.getId(),
@@ -49,10 +53,25 @@ public class LikesController {
                         like.getUser().getId()
                 ))
                 .collect(Collectors.toList());
+
+
+        return ResponseEntity.ok(likes);
     }
 
-    @DeleteMapping("/{id}")
-    public void unlikePost(@PathVariable Long id) {
-        likesService.unlikePost(id);
+
+    @DeleteMapping("/post/{postId}/user/{userId}")
+    public ResponseEntity<Void> unlikePostByPostAndUser(@PathVariable Long postId, @PathVariable Long userId) {
+        Likes like = likesService.findByPostAndUser(postId, userId);
+        if (like != null) {
+            likesService.unlikePost(like.getId());
+            return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.notFound().build();
+        }
     }
+
+
+
+
 }
+
