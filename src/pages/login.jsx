@@ -20,8 +20,11 @@ const Login = () => {
         email: loginEmail,
         password: loginPassword
       });
+
+        //  Lagre innlogget bruker i localStorage
+      localStorage.setItem("loggedInUser", JSON.stringify(response.data));
   
-      // Hvis login er OK, gå til feed
+      // Hvis login er OK, gÃ¥ til feed
       console.log("Login OK:", response.data);
       navigate("/feed");
   
@@ -62,6 +65,8 @@ const Login = () => {
         gender,
       });
 
+      event.target.reset(); // resetter feltene
+
       console.log(" Registration successful:", response.data);
       alert("Registration successful!");
     } catch (error) {
@@ -74,40 +79,31 @@ const Login = () => {
     }
   };
 
-  return (
-    <div id="login">
-      <header className="header">
-        <img src={require("../assets/Images/logo.png")} alt="Zing Logo" />
-        <div className="login-elements">
-          <input
-            type="text"
-            placeholder="E-mail"
-            value={loginEmail}
-            onChange={(e) => setLoginEmail(e.target.value)}
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            value={loginPassword}
-            onChange={(e) => setLoginPassword(e.target.value)}
-          />
-          <button type="button" onClick={handleLogin}>
-            Log in
-          </button>
-        </div>
-      </header>
-
-      <main className="main-content">
-  <div className="form-wrapper">
-    <div className="signup-form">
-      <h2>Sign in</h2>
-      <form onSubmit={handleRegistration}>
-        <input type="email" name="email" placeholder="Email" />
-        <input type="password" name="password" placeholder="Password" />
-        <button type="submit">Sign in</button>
-      </form>
-    </div>
-
+return (
+  <div id="login">
+    <main className="main-content">
+      <div className="form-wrapper">
+        <div className="signup-form">
+          <h2>Sign in</h2>
+          <form>
+            <input
+              type="email"
+              placeholder="Email"
+              value={loginEmail}
+              onChange={(e) => setLoginEmail(e.target.value)}
+            />
+            <input
+              type="password"
+              placeholder="Password"
+              value={loginPassword}
+              onChange={(e) => setLoginPassword(e.target.value)}
+            />
+            <button type="button" onClick={handleLogin}>
+              Sign in
+            </button>
+          </form>
+        </div>   
+        
     <div className="divider">or</div>
 
     <div className="registration-form">

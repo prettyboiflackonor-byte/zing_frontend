@@ -6,8 +6,9 @@ import com.zingapp.backend.model.Post;
 import com.zingapp.backend.model.User;
 import com.zingapp.backend.service.CommentsService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -18,9 +19,8 @@ public class CommentsController {
     @Autowired
     private CommentsService commentsService;
 
-
     @PostMapping
-    public CommentDTO addComment(@RequestBody CommentDTO dto) {
+    public ResponseEntity<CommentDTO> addComment(@RequestBody CommentDTO dto) {
         Comments comment = new Comments();
         comment.setComment(dto.getComment());
 
@@ -34,13 +34,19 @@ public class CommentsController {
 
         Comments saved = commentsService.addComment(comment);
 
-        return new CommentDTO(saved.getId(), saved.getPost().getId(), saved.getUser().getId(), saved.getComment());
+        CommentDTO response = new CommentDTO(
+                saved.getId(),
+                saved.getPost().getId(),
+                saved.getUser().getId(),
+                saved.getComment()
+        );
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-
     @GetMapping("/post/{postId}")
-    public List<CommentDTO> getCommentsByPost(@PathVariable Long postId) {
-        return commentsService.getCommentsByPost(postId)
+    public ResponseEntity<List<CommentDTO>> getCommentsByPost(@PathVariable Long postId) {
+        List<CommentDTO> comments = commentsService.getCommentsByPost(postId)
                 .stream()
                 .map(c -> new CommentDTO(
                         c.getId(),
@@ -48,9 +54,13 @@ public class CommentsController {
                         c.getUser().getId(),
                         c.getComment()))
                 .collect(Collectors.toList());
+
+        return ResponseEntity.ok(comments);
     }
+
     @DeleteMapping("/{id}")
-    public void deleteComment(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteComment(@PathVariable Long id) {
         commentsService.deleteComment(id);
+        return ResponseEntity.noContent().build();
     }
 }

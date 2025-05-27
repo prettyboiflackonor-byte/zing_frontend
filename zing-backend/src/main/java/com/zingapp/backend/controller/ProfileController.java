@@ -1,6 +1,6 @@
 package com.zingapp.backend.controller;
 
-import com.zingapp.backend.dto.ProfileResponseDTO;
+import com.zingapp.backend.dto.ProfileDTO;
 import com.zingapp.backend.model.Profile;
 import com.zingapp.backend.service.ProfileService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,8 +20,8 @@ public class ProfileController {
         this.profileService = profileService;
     }
 
-    private ProfileResponseDTO mapToDto(Profile profile) {
-        return new ProfileResponseDTO(profile);
+    private ProfileDTO mapToDto(Profile profile) {
+        return new ProfileDTO(profile);
     }
 
     // Get all profiles
@@ -32,7 +32,7 @@ public class ProfileController {
 
     // Find user Profile by id
     @GetMapping("/{id}")
-    public ResponseEntity<ProfileResponseDTO> getProfileById(@PathVariable Long id) {
+    public ResponseEntity<ProfileDTO> getProfileById(@PathVariable Long id) {
         return profileService.getProfileById(id)
                 .map(profile -> ResponseEntity.ok(mapToDto(profile)))
                 .orElse(ResponseEntity.notFound().build());
@@ -54,12 +54,5 @@ public class ProfileController {
     @PutMapping("/{id}/banner")
     public ResponseEntity<Profile> updateBanner(@PathVariable Long id, @RequestBody String bannerUrl) {
         return ResponseEntity.ok(profileService.updateBanner(id, bannerUrl));
-    }
-
-    // Delete a Profile
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteProfile(@PathVariable Long id) {
-        profileService.deleteProfile(id);
-        return ResponseEntity.noContent().build();
     }
 }
