@@ -46,13 +46,13 @@ public class ProfileController {
 
     // Update the Profile picture
     @PutMapping("/{id}/profile-image")
-    public ResponseEntity<Profile> updateProfileImage(@PathVariable Long id, @RequestBody String imageUrl) {
+    public ResponseEntity<Profile> updateProfileImage(@PathVariable Long id, @RequestBody Long imageUrl) {
         return ResponseEntity.ok(profileService.updateProfileImage(id, imageUrl));
     }
 
     // Update the banner
     @PutMapping("/{id}/banner")
-    public ResponseEntity<Profile> updateBanner(@PathVariable Long id, @RequestBody String bannerUrl) {
+    public ResponseEntity<Profile> updateBanner(@PathVariable Long id, @RequestBody Long bannerUrl) {
         return ResponseEntity.ok(profileService.updateBanner(id, bannerUrl));
     }
 }

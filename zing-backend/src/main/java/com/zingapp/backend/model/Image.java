@@ -24,7 +24,5 @@ public class Image {
 
     private LocalDateTime uploadedAt;
 
-    @OneToOne
-    @JoinColumn(name = "post_id", referencedColumnName = "id")
-    private Post post;
+
 }

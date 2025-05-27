@@ -49,17 +49,20 @@ public class PostController {
 
     @PostMapping
     public ResponseEntity<Post> createPost(@RequestBody PostDTO dto) {
-        return ResponseEntity.ok(postService.createPost(dto));
+        Post savedPost= postService.createPost(dto);
+        return ResponseEntity.ok(savedPost);
     }
 
-    @GetMapping
-    public ResponseEntity<List<Post>> getAllPosts() {
-        return ResponseEntity.ok(postService.getAllPosts());
+    @GetMapping("/post/details")
+    public ResponseEntity<List<PostResponseDTO>> getAllPostDetails() {
+        List<PostResponseDTO> posts = postService.getAllPosts();
+        return ResponseEntity.ok(posts);
     }
 
-    @GetMapping("/user/{userID}")
-    public ResponseEntity<List<Post>> getPostsByUserID(@PathVariable Long userID) {
-        return ResponseEntity.ok(postService.getPostsByUserID(userID));
+    @GetMapping("/details/user/{userId}")
+    public ResponseEntity<List<PostResponseDTO>> getUserPosts(@PathVariable Long userId) {
+        List<PostResponseDTO> posts = postService.getPostsByUserID(userId);
+        return ResponseEntity.ok(posts);
     }
 
 
@@ -69,18 +72,19 @@ public class PostController {
         return posts.stream().map(post -> {
             User user = userRepository.findById(post.getUserId()).orElse(null);
             Profile profile = profileRepository.findById(post.getUserId()).orElse(null);
-            Image image = imageRepository.findByPost(post).orElse(null);
+
 
             return new PostResponseDTO(
                     post.getId(),
                     post.getCaption(),
-                    post.getImageId(),
+                    post.getImage() != null ? post.getImage().getId() : null,
                     post.getDate(),
                     user != null ? user.getFirstName() : "Ukjent",
                     user != null ? user.getLastName() : "",
-                    profile != null ? profile.getProfilePicUrl() : null,
-                    image != null ? image.getUrl() : null
+                    profile != null && profile.getProfileImage() != null ? profile.getProfileImage().getUrl() : null,
+                    post.getImage() != null ? post.getImage().getUrl() : null
             );
+
         }).collect(Collectors.toList());
     }
 

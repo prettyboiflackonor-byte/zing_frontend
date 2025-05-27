@@ -18,14 +18,13 @@ public class Post {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    private String imageId;
     private String caption;
     private LocalDateTime date;
     private Long userId;
 
-
-    @OneToOne(mappedBy = "post", cascade = CascadeType.ALL)
+    @OneToOne
+    @JoinColumn(name = "image_id")
     private Image image;
+
 
 }
