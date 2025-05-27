@@ -38,7 +38,9 @@ public class CommentsController {
                 saved.getId(),
                 saved.getPost().getId(),
                 saved.getUser().getId(),
-                saved.getComment()
+                saved.getComment(),
+                saved.getUser().getFirstName(),
+                saved.getUser().getLastName()
         );
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
@@ -52,7 +54,10 @@ public class CommentsController {
                         c.getId(),
                         c.getPost().getId(),
                         c.getUser().getId(),
-                        c.getComment()))
+                        c.getComment(),
+                        c.getUser().getFirstName(),
+                        c.getUser().getLastName()
+                ))
                 .collect(Collectors.toList());
 
         return ResponseEntity.ok(comments);

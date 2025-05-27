@@ -1,17 +1,21 @@
 package com.zingapp.backend.model;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "profiles")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Profile {
 
     @Id
     private Long id;
 
     private String bio;
-    private String profilePicUrl;
-    private String bannerUrl;
     private int friends;
 
     @OneToOne
@@ -19,56 +23,18 @@ public class Profile {
     @JoinColumn(name = "id")
     private User user;
 
-    // Constructor
-    public Profile() {}
+    @OneToOne
+    @JoinColumn(name = "profile_image_id")
+    private Image profileImage;
 
-    public Profile(String bio, String profilePicUrl, String bannerUrl, int friends) {
+    @OneToOne
+    @JoinColumn(name = "banner_image_id")
+    private Image bannerImage;
+
+    public Profile(String bio, Image profileImage, Image bannerImage, int friends) {
         this.bio = bio;
-        this.profilePicUrl = profilePicUrl;
-        this.bannerUrl = bannerUrl;
+        this.profileImage = profileImage;
+        this.bannerImage = bannerImage;
         this.friends = friends;
-    }
-
-    // Getters and setters
-    public Long getId() {
-        return id;
-    }
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getBio() {
-        return bio;
-    }
-    public void setBio(String bio) {
-        this.bio = bio;
-    }
-
-    public String getProfilePicUrl() {
-        return profilePicUrl;
-    }
-    public void setProfilePicUrl(String profilePicUrl) {
-        this.profilePicUrl = profilePicUrl;
-    }
-
-    public String getBannerUrl() {
-        return bannerUrl;
-    }
-    public void setBannerUrl(String bannerUrl) {
-        this.bannerUrl = bannerUrl;
-    }
-
-    public int getFriends() {
-        return friends;
-    }
-    public void setFriends(int friends) {
-        this.friends = friends;
-    }
-
-    public User getUser() {
-        return user;
-    }
-    public void setUser(User user) {
-        this.user = user;
     }
 }

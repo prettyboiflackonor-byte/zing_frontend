@@ -1,54 +1,97 @@
-import React from 'react';
-import useUploads from '../pages/uploads';
-import '../pages/post.css'; // Bruk feed-styling
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
+import '../pages/post.css';
 
-function Post({ posts, likeCounts, comments, newComments, toggleLike, handleCommentChange, handleAddComment }) {
-  const { addImage, addText, handleTextChange, upload, text, showTextBox, published } = useUploads();
+function Post({ posts }) {
+  const [likeCounts, setLikeCounts] = useState({});
+  const [likedPosts, setLikedPosts] = useState({});
+  const [comments, setComments] = useState({});
+  const [newComments, setNewComments] = useState({});
+
+  const storedUser = localStorage.getItem("loggedInUser");
+  const userId = storedUser ? JSON.parse(storedUser).id : null;
+
+  useEffect(() => {
+    posts.forEach(post => {
+      fetchCommentsForPost(post.id);
+      fetchLikeCount(post.id);
+    });
+  }, [posts]);
+
+  const fetchCommentsForPost = async (postId) => {
+    try {
+      const response = await axios.get(`http://localhost:8080/comments/post/${postId}`);
+      setComments(prev => ({ ...prev, [postId]: response.data }));
+    } catch (error) {
+      console.error("Feil ved henting av kommentarer:", error);
+    }
+  };
+
+  const fetchLikeCount = async (postId) => {
+    try {
+      const response = await axios.get(`http://localhost:8080/likes/post/${postId}`);
+      setLikeCounts(prev => ({ ...prev, [postId]: response.data.length }));
+    } catch (err) {
+      console.error("Feil ved henting av likes:", err);
+    }
+  };
+
+  const toggleLike = async (postId) => {
+    if (!userId) return;
+
+    const alreadyLiked = likedPosts[postId];
+    try {
+      if (alreadyLiked) {
+        await axios.delete(`http://localhost:8080/likes/post/${postId}/user/${userId}`);
+      } else {
+        await axios.post("http://localhost:8080/likes", { postId, userId });
+      }
+
+      setLikedPosts(prev => ({ ...prev, [postId]: !prev[postId] }));
+      fetchLikeCount(postId);
+    } catch (err) {
+      console.error("Feil ved like-toggle:", err);
+    }
+  };
+
+  const handleCommentChange = (postId, value) => {
+    setNewComments(prev => ({ ...prev, [postId]: value }));
+  };
+
+  const handleAddComment = async (postId, event) => {
+    if (event.key === "Enter" && newComments[postId]?.trim() !== "") {
+      try {
+        await axios.post("http://localhost:8080/comments", {
+          postId,
+          userId,
+          comment: newComments[postId].trim()
+        });
+        fetchCommentsForPost(postId);
+        setNewComments(prev => ({ ...prev, [postId]: "" }));
+      } catch (err) {
+        console.error("Feil ved sending av kommentar:", err);
+      }
+    }
+  };
 
   return (
     <div id="post">
-      <div className="create-post">
-        <h3>Lag innlegg</h3>
-        <textarea
-          placeholder="Legg ut en Zing..."
-          value={text}
-          onChange={handleTextChange}
-        />
-        <div className="post-actions">
-          <input type="file" accept="image/*" onClick={addImage} />
-          <button className="post-btn" onClick={upload}>Post</button>
-        </div>
-        {showTextBox && <textarea placeholder="Write something..." />}
-        {published && <h2 style={{ color: "green", marginTop: "20px" }}>Published</h2>}
-      </div>
       {posts.map((post) => (
         <div key={post.id} className="post">
-          {/* Sidebar with Profile Picture */}
           <div className="feed-sidebar">
-            <img
-              src="https://www.meme-arsenal.com/memes/6406325102b1546e5ef8192c2ef4bda1.jpg"
-              alt="Profile-pic"
-              className="Profilepic"
-            />
-            <h3>John doe</h3>
+            <img src={post.profilePicUrl || "/ProfilePic-placeholder.jpg"} alt="Profile-pic" className="Profilepic" />
+            <h3>{post.firstName} {post.lastName}</h3>
           </div>
 
-          {/* Image and Caption */}
           <div className="image-card">
             <div className="caption">{post.caption}</div>
-            {post.imageUrl && (
-              <img src={`http://localhost:8080${post.imageUrl}`} alt="Post" className="image" />
-            )}
+            <img src={post.imageUrl || post.imageId} alt="" className="post-image" />
           </div>
 
-          {/* Thin separator */}
           <div className="image-separator"></div>
 
-          {/* Like button and counter */}
           <div className="like-button-container">
-            <button className="like-button" onClick={() => toggleLike(post.id)}>
-              Like
-            </button>
+            <button className="like-button" onClick={() => toggleLike(post.id)}>Like</button>
             <span className="like-count">{likeCounts[post.id] ?? 0} likes</span>
           </div>
 
@@ -56,17 +99,13 @@ function Post({ posts, likeCounts, comments, newComments, toggleLike, handleComm
             <div className="comments">
               {(comments[post.id] || []).map((comment, index) => (
                 <div key={index} className="comment-item">
-                  <img
-                    src="https://www.meme-arsenal.com/memes/6406325102b1546e5ef8192c2ef4bda1.jpg"
-                    alt="User profile"
-                    className="comment-profile-pic"
-                  />
-                  <div className="comment-text">{comment.comment}</div>
+                  <img src={post.profilePicUrl || "/ProfilePic-placeholder.jpg"} alt="Profile-pic" className="Profilepic" />
+                  <h4>{comment.firstName} {comment.lastName}
+                    <div className="comment-text">{comment.comment}</div>
+                  </h4>
                 </div>
               ))}
             </div>
-
-            {/* Comment Input */}
             <div className="comment-input">
               <input
                 type="text"

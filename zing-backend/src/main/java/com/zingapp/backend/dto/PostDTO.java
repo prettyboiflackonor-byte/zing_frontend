@@ -11,11 +11,18 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PostDTO {
+    private Long imageId;
     private String caption;
     private LocalDateTime date;
     private Long userId;
-    private MultipartFile image;
 
+    public Long getImageId() {
+        return imageId;
+    }
+
+    public void setImageId(Long imageId) {
+        this.imageId = imageId;
+    }
     public String getCaption() {
         return caption;
     }
