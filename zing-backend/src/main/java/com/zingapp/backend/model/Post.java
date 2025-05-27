@@ -12,15 +12,14 @@ import java.time.LocalDateTime;
 @Data
 @Entity
 @Table(name = "posts")
-
 public class Post {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String imageId;
     private String caption;
+    private String imageUrl;
     private LocalDateTime date;
     private Long userId;
 }

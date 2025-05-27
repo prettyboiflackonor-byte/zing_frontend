@@ -5,6 +5,7 @@ import com.zingapp.backend.model.Post;
 import com.zingapp.backend.service.PostService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -20,8 +21,17 @@ public class PostController {
         this.postService = postService;
     }
 
-    @PostMapping
-    public ResponseEntity<Post> createPost(@RequestBody PostDTO dto) {
+    @PostMapping(consumes = {"multipart/form-data"})
+    public ResponseEntity<Post> createPost(
+            @RequestPart("caption") String caption,
+            @RequestPart("userId") Long userId,
+            @RequestPart(value = "image", required = false) MultipartFile image
+    ) {
+        PostDTO dto = new PostDTO();
+        dto.setCaption(caption);
+        dto.setUserId(userId);
+        dto.setImage(image);
+
         return ResponseEntity.ok(postService.createPost(dto));
     }
 
