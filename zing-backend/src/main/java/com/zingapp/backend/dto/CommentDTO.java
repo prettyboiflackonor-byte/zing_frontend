@@ -12,4 +12,6 @@ public class CommentDTO {
     private Long postId;
     private Long userId;
     private String comment;
+    private String firstName;
+    private String lastName;
 }

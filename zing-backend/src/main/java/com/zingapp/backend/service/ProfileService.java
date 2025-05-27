@@ -1,5 +1,7 @@
 package com.zingapp.backend.service;
 
+import com.zingapp.backend.model.Image;
+import com.zingapp.backend.repository.ImageRepository;
 import com.zingapp.backend.model.Profile;
 import com.zingapp.backend.repository.ProfileRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +19,8 @@ public class ProfileService {
     public ProfileService(ProfileRepository profileRepository) {
         this.profileRepository = profileRepository;
     }
+    private ImageRepository imageRepository;
+
 
     // Get all profiles in database
     public List<Profile> getAllProfiles() {
@@ -38,19 +42,31 @@ public class ProfileService {
     }
 
     // Update Profile picture
-    public Profile updateProfileImage(Long id, String imageUrl) {
+    public Profile updateProfileImage(Long id, Long imageId) {
         Profile profile = profileRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Profile not found"));
-        profile.setProfilePicUrl(imageUrl);
+
+        Image image = imageRepository.findById(imageId)
+                .orElseThrow(() -> new RuntimeException("Image not found"));
+
+        profile.setProfileImage(image);
         return profileRepository.save(profile);
     }
 
+
     // Update banner
-    public Profile updateBanner(Long id, String bannerUrl) {
+    public Profile updateBanner(Long id, Long imageId) {
         Profile profile = profileRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Profile not found"));
-        profile.setBannerUrl(bannerUrl);
+
+        Image image = imageRepository.findById(imageId)
+                .orElseThrow(() -> new RuntimeException("Image not found"));
+
+        profile.setBannerImage(image);
         return profileRepository.save(profile);
     }
+
+
+
 
 }

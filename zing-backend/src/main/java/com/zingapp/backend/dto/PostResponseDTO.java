@@ -10,9 +10,10 @@ import java.time.LocalDateTime;
 public class PostResponseDTO {
     private Long id;
     private String caption;
-    private String imageId;
+    private Long imageId;
     private LocalDateTime date;
     private String firstName;
     private String lastName;
     private String profilePicUrl;
+    private String imageUrl;
 }

@@ -20,10 +20,9 @@ public class ProfileDTO {
 
     public ProfileDTO(Profile profile) {
         this.bio = profile.getBio();
-        this.profilePicUrl = profile.getProfilePicUrl();
-        this.bannerUrl = profile.getBannerUrl();
+        this.profilePicUrl = profile.getProfileImage() != null ? profile.getProfileImage().getUrl() : null;
+        this.bannerUrl = profile.getBannerImage() != null ? profile.getBannerImage().getUrl() : null;
         this.friends = profile.getFriends();
-
         this.firstName = profile.getUser().getFirstName();
         this.lastName = profile.getUser().getLastName();
         this.email = profile.getUser().getEmail();
