@@ -1,5 +1,5 @@
 import React from "react";
-import { Outlet, Link } from "react-router-dom";
+import { Outlet, Link, useNavigate } from "react-router-dom";
 import logo from '../components/ZingLogo_smol2.jpg';
 import home from '../pages/home.png';
 import logout from'../pages/logout.png';
@@ -9,6 +9,13 @@ import './Layout.css';
 
 function Layout() {
   const user = JSON.parse(localStorage.getItem("loggedInUser"));
+  const navigate = useNavigate();
+
+  //logg ut funkjsonen 
+  const handleLogout = () => {
+    localStorage.removeItem("loggedInUser");
+    navigate("/login")
+  };
 
   return (
     <div id="layout">
@@ -32,7 +39,16 @@ function Layout() {
               {user ? `${user.firstName} ` : "Profil"}
             </Link>
           </li>
-          <li><Link to="/login">Logg ut</Link></li>
+          <li>
+            <a
+            href="/login"
+            onClick={() => {
+              localStorage.removeItem("loggedInUser");
+            }}
+          >
+            Logg ut
+            </a>
+          </li>
         </ul>
       </div>
 
