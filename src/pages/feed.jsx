@@ -1,155 +1,89 @@
-import React, { useState, useEffect } from "react"; 
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 import './post.css';
 import Post from "../components/Post";
 
 function Feed() {
-  const [posts, setPosts] = useState([]); // Posts from backend
-  const [likeCounts, setLikeCounts] = useState({});
-// Likes 
-  const [comments, setComments] = useState({}); 
-  const [newComments, setNewComments] = useState({}); 
-  const [likedPosts, setLikedPosts] = useState({}); 
-  
+  const [posts, setPosts] = useState([]);
+  const [caption, setCaption] = useState("");
+  const [imageFile, setImageFile] = useState(null);
 
-  //  Fetch posts when component mounts
+  const storedUser = localStorage.getItem("loggedInUser");
+  const userId = storedUser ? JSON.parse(storedUser).id : null;
+
   useEffect(() => {
-    const fetchPosts = async () => {
-      try {
-        const response = await axios.get("http://localhost:8080/posts/details");
-        setPosts(response.data);
-  
-        response.data.forEach(post => {
-          fetchCommentsForPost(post.id);
-          fetchLikeCount(post.id);
-        });
-
-      } catch (error) {
-        console.error("Error fetching posts:", error);
-      }
-      
-    };
-
     fetchPosts();
   }, []);
 
-  // Fetch comments for a specific post
-  const fetchCommentsForPost = async (postId) => {
+  const fetchPosts = async () => {
     try {
-      const response = await axios.get(`http://localhost:8080/comments/post/${postId}`);
-      setComments(prev => ({
-        ...prev,
-        [postId]: response.data // response.data should be an array of CommentDTOs
-      }));
+      const response = await axios.get("http://localhost:8080/posts/details");
+      setPosts(response.data);
     } catch (error) {
-      console.error(`Error fetching comments for post ${postId}:`, error);
+      console.error("Error fetching posts:", error);
     }
   };
 
+  const handlePostSubmit = async () => {
+    if (!caption.trim() && !imageFile) return;
 
-  // Likes
-  const fetchLikeCount = async (postId) => {
     try {
-      const response = await axios.get(`http://localhost:8080/likes/post/${postId}`);
-      setLikeCounts(prev => ({
-        ...prev,
-        [postId]: response.data.length // count the likes
-      }));
-    } catch (err) {
-      console.error("Failed to fetch like count:", err);
-    }
-  };
-  
-  const toggleLike = async (postId) => {
+      let imageId = null;
 
-    const storedUser = localStorage.getItem("loggedInUser");
-    const userId = storedUser ? JSON.parse(storedUser).id : null;
-    if (!userId) {
-      console.error("User not logged in");
-    };
- 
-  
-    const alreadyLiked = likedPosts[postId];
-  
-    try {
-      if (alreadyLiked) {
-        await axios.delete(`http://localhost:8080/likes/post/${postId}/user/${userId}`);
-      } else {
-        await axios.post("http://localhost:8080/likes", {
-          postId: postId,
-          userId: userId
-        });
-      }
-  
-      // Flip like status
-      setLikedPosts(prev => ({
-        ...prev,
-        [postId]: !prev[postId]
-      }));
-  
-      //  Refresh like count after toggle
-      fetchLikeCount(postId);
-  
-    } catch (err) {
-      console.error("Failed to toggle like:", err);
-    }
-  };
-  
-  
+      // 1. Last opp bilde hvis fil finnes
+      if (imageFile) {
+        const formData = new FormData();
+        formData.append("file", imageFile);
 
-  //  Update input field for new comment
-  const handleCommentChange = (postId, value) => {
-    setNewComments((prev) => ({
-      ...prev,
-      [postId]: value,
-    }));
-  };
-
-  // Add kommentar til backend og reloader comments for denne posten
-  const handleAddComment = async (postId, event) => {
-
-   const storedUser = localStorage.getItem("loggedInUser");
-    const userId = storedUser ? JSON.parse(storedUser).id : null;
-    if (!userId) {
-      console.error("User not logged in");
-    };
-
-    if (event.key === "Enter" && newComments[postId]?.trim() !== "") {
-      try {
-        await axios.post("http://localhost:8080/comments", {
-          postId: postId,
-          userId: userId,
-          comment: newComments[postId].trim()
+        const imageUploadRes = await axios.post("http://localhost:8080/images/upload", formData, {
+          headers: { "Content-Type": "multipart/form-data" },
         });
 
-        
-        fetchCommentsForPost(postId);
-
-        // Clear the comment input field for det ser good ut
-        setNewComments((prev) => ({
-          ...prev,
-          [postId]: ""
-        }));
-      } catch (err) {
-        console.error("Failed to add comment:", err);
+        imageId = imageUploadRes.data.id;
       }
+
+      // 2. Lag nytt innlegg
+      await axios.post("http://localhost:8080/posts", {
+        caption: caption.trim(),
+        date: new Date().toISOString(),
+        userId: userId,
+        imageId: imageId,
+      });
+
+      // 3. Nullstill skjema og hent nye posts
+      setCaption("");
+      setImageFile(null);
+      fetchPosts();
+    } catch (err) {
+      console.error("Feil ved opplasting av post:", err);
     }
   };
 
   return (
     <div className="feed-container">
-      <Post
-        posts={posts}
-        likedPosts={likedPosts}
-        likeCounts={likeCounts}
-        comments={comments}  
-        newComments={newComments}
-        toggleLike={toggleLike}
-        handleCommentChange={handleCommentChange}
-        handleAddComment={handleAddComment}
-      />
+
+      <div className="create-post">
+        <h3>Lag innlegg</h3>
+        <textarea
+          placeholder="Legg ut en Zing..."
+          value={caption}
+          onChange={(e) => setCaption(e.target.value)}
+        />
+        <div className="post-actions">
+          <input
+            type="file"
+            accept="image/*"
+            onChange={(e) => setImageFile(e.target.files[0])}
+          />
+          <button className="post-btn" onClick={handlePostSubmit}>
+            Post
+          </button>
+        </div>
+      </div>
+
+      <Post posts={posts} />
     </div>
   );
-};
+}
 
 export default Feed;
