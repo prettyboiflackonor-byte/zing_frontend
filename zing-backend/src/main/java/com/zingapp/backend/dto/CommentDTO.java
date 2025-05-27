@@ -1,0 +1,15 @@
+package com.zingapp.backend.dto;
+
+import lombok.*;
+
+@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class CommentDTO {
+    private Long id;
+    private Long postId;
+    private Long userId;
+    private String comment;
+}

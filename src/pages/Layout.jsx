@@ -24,8 +24,9 @@ function Layout() {
 
         <ul className="navbar">
           <li><Link to="/feed">Hjem</Link></li>
+          <li><Link to="/messages">Meldinger</Link></li>
           <li><Link to="/profile">Profil</Link></li>
-          <li><Link to="/settings">Innstillinger</Link></li>
+          <li><Link to="/login">Logg ut</Link></li>
         </ul>
       </div>
 

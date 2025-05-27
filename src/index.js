@@ -24,6 +24,7 @@ function App() {
 
         {/* Login Page */}
         <Route path="/login" element={<Login />} />
+        <Route path="/" element={<Login />} />
       </Routes>
     </Router>
   );

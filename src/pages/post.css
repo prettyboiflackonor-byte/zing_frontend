@@ -1,3 +1,8 @@
+
+#post {
+    width: 40%;
+}
+
 .feed-container {
     display: flex;
     flex-direction: column;
@@ -7,16 +12,15 @@
     padding: 20px 0;
 }
 
-/* Post Creation Box */
+
 .create-post {
     background: white;
     padding: 20px;
     border-radius: 10px;
     width: 100%;
-    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+    box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.1);
     margin-bottom: 20px;
 }
-
 
 
 .create-post h3 {
@@ -65,22 +69,18 @@
     background-color: #ff9922;
 }
 
-/* Post Layout */
-#post {
-    width: 60%;
-}
 
 .post {
     background: white;
     padding: 15px;
     border-radius: 10px;
     margin-bottom: 15px;
-    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+    box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.1);
     display: flex;
     flex-direction: column;
 }
 
-/* User Info and Profile Picture */
+
 .feed-sidebar {
     display: flex;
     align-items: center;
@@ -88,13 +88,13 @@
 }
 
 .Profilepic {
-    width: 35px;
-    height: 35px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     margin-right: 10px;
 }
 
-/* Image and Caption */
+
 .image-card {
     display: flex;
     flex-direction: column;
@@ -112,14 +112,14 @@
     object-fit: contain; /* Ensures images maintain aspect ratio and fit inside the box */
 }
 
-.image-separator {
+.image-separator { /*Line to separate the image and the comments*/
     width: 100%;
-    height: 1px;  /* Thin line */
-    background-color: #ddd; /* Light gray */
-    margin: 10px 0; /* Space between image and like button */
+    height: 1px;  
+    background-color: #ddd; 
+    margin: 10px 0; 
 }
 
-/* Like Button */
+
 .post .like-button {
     background-color: #ffb451;
     color: #fff;
@@ -142,14 +142,13 @@
     background-color: #ff9922;
 }
 
-/* Comments Section */
 .comment-section {
     margin-top: 10px;
 }
 
 .comments {
-    max-height: 200px; /* Set a maximum height for the comments section */
-    overflow-y: auto; /* Enable vertical scrolling */
+    max-height: 200px; 
+    overflow-y: auto; 
 }
 
 .comment-item {
@@ -188,4 +187,3 @@
   box-shadow: 0 0 5px rgba(177, 119, 1, 0.5);
   outline:none;
 }
-
