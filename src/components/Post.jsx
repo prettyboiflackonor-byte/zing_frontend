@@ -31,7 +31,7 @@ function Post({ posts, likeCounts, comments, newComments, toggleLike, handleComm
                     {/* Image and Caption */}
                     <div className="image-card">
                         <div className="caption">{post.caption}</div>
-                        <img src={post.imageUrl} alt="" className="image" />
+                        <img src={post.imageUrl || post.imageId}  alt="" className="post-image" />
                     </div>
 
                     {/* Thin separator */}
@@ -54,7 +54,7 @@ function Post({ posts, likeCounts, comments, newComments, toggleLike, handleComm
                                         alt="Profile-pic"
                                         className="Profilepic"
                                     />
-                                    <h4>{post.firstName} {post.lastName}
+                                    <h4>{comment.firstName} {comment.lastName}
                                         <div className="comment-text">{comment.comment}</div> 
                                     </h4>
                                 </div>
