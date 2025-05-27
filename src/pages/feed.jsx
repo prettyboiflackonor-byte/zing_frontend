@@ -10,11 +10,9 @@ function Feed() {
 
   const storedUser = localStorage.getItem("loggedInUser");
   const userId = storedUser ? JSON.parse(storedUser).id : null;
-
   useEffect(() => {
     fetchPosts();
   }, []);
-
   const fetchPosts = async () => {
     try {
       const response = await axios.get("http://localhost:8080/posts/details");
@@ -23,7 +21,6 @@ function Feed() {
       console.error("Error fetching posts:", error);
     }
   };
-
   const handlePostSubmit = async () => {
     if (!caption.trim() && !imageFile) return;
 

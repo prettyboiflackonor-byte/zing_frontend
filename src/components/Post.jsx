@@ -106,7 +106,6 @@ function Post({ posts }) {
                 </div>
               ))}
             </div>
-
             <div className="comment-input">
               <input
                 type="text"

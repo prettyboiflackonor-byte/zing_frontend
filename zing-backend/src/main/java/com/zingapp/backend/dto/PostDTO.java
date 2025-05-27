@@ -1,9 +1,9 @@
 package com.zingapp.backend.dto;
 
-
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDateTime;
 
@@ -23,7 +23,6 @@ public class PostDTO {
     public void setImageId(Long imageId) {
         this.imageId = imageId;
     }
-
     public String getCaption() {
         return caption;
     }
@@ -46,5 +45,13 @@ public class PostDTO {
 
     public void setUserId(Long userId) {
         this.userId = userId;
+    }
+
+    public MultipartFile getImage() {
+        return image;
+    }
+
+    public void setImage(MultipartFile image) {
+        this.image = image;
     }
 }

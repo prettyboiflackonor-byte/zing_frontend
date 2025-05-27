@@ -14,6 +14,7 @@ import java.util.stream.Collectors;
 import com.zingapp.backend.service.PostService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 
 import java.util.List;
@@ -44,9 +45,6 @@ public class PostController {
         this.profileRepository = profileRepository;
         this.imageRepository = imageRepository;
     }
-
-
-
     @PostMapping
     public ResponseEntity<Post> createPost(@RequestBody PostDTO dto) {
         Post savedPost= postService.createPost(dto);

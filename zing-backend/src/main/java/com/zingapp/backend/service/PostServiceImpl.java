@@ -11,8 +11,15 @@ import com.zingapp.backend.model.User;
 import com.zingapp.backend.model.Profile;
 import java.util.ArrayList;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class PostServiceImpl implements PostService {
@@ -33,14 +40,17 @@ public class PostServiceImpl implements PostService {
     @Override
     public Post createPost(PostDTO dto) {
         Post post = new Post();
-
         if (dto.getImageId() != null) {
             imageRepository.findById(dto.getImageId()).ifPresent(post::setImage);
         }
-
         post.setCaption(dto.getCaption());
-        post.setDate(dto.getDate());
         post.setUserId(dto.getUserId());
+        post.setDate(LocalDateTime.now());
+
+        if (dto.getImage() != null && !dto.getImage().isEmpty()) {
+            String filename = saveImage(dto.getImage());
+            post.setImageUrl("/uploads/" + filename);
+        }
 
         return postRepository.save(post);
     }
@@ -118,6 +128,4 @@ public class PostServiceImpl implements PostService {
 
         return result;
     }
-
-
 }
