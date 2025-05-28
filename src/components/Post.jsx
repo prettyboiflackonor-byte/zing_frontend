@@ -7,11 +7,11 @@ function Post({ posts, likeCounts, comments, newComments, toggleLike, handleComm
         <div id="post">
 
             <div className="create-post">
-                    <h3>Lag innlegg</h3>
-                    <textarea placeholder="Legg ut en Zing..."></textarea>
+                    <h3>What are you thinking about?</h3>
+                    <textarea placeholder="Publish a Zing..."></textarea>
                     <div className="post-actions">
                       <input type="file" accept="image" />
-                      <button className="post-btn">Post</button>
+                      <button className="post-btn">Publish</button>
                     </div>
                   </div>
             {posts.map((post) => (

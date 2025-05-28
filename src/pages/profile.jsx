@@ -24,7 +24,7 @@ function Profile() {
 
         axios.get(`http://localhost:8080/api/profiles/${userId}`)
             .then(response => setProfile(response.data))
-            .catch(error => console.error("Feil ved henting av profil:", error));
+            .catch(error => console.error("Error fetching profile:", error));
     }, [userId]);
 
     // Update banner function
@@ -56,7 +56,7 @@ function Profile() {
             const res = await axios.get(`http://localhost:8080/api/profiles/${userId}`);
             setProfile(res.data);
         } catch (err) {
-            console.error("Feil ved opplasting av banner:", err);
+            console.error("Error fetching banner:", err);
         }
     };
     
@@ -89,7 +89,7 @@ function Profile() {
             const res = await axios.get(`http://localhost:8080/api/profiles/${userId}`);
             setProfile(res.data);
         } catch (err) {
-        console.error("Feil ved opplasting:", err);
+        console.error("Upload failed:", err);
         }
     };
 
@@ -99,7 +99,7 @@ function Profile() {
 
         axios.get(`http://localhost:8080/posts/user/${userId}`)
             .then(response => setPosts(response.data))
-            .catch(error => console.error("Feil ved henting av innlegg:", error));
+            .catch(error => console.error("Eroor fetching post:", error));
     }, [userId]);
 
     // Function to increment like count
@@ -192,7 +192,7 @@ function Profile() {
                                                 .then(res => setProfile(res.data));
                                         });
                                     }}>
-                                        Lagre
+                                        Save
                                     </button>
                                 </>
                             ) : (
@@ -205,7 +205,7 @@ function Profile() {
                                             setBioInput(profile.bio);
                                         }}
                                     >
-                                        Rediger bio
+                                        Edit bio
                                     </button>
                                 </>
                             )}
@@ -225,7 +225,7 @@ function Profile() {
                     </div>
                 </>
             ) : (
-                <p>Laster profil...</p>
+                <p>Loading profile...</p>
             )}
         </div>
     );
