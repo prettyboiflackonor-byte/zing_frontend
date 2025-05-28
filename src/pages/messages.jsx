@@ -1,58 +1,150 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 import './messages.css';
-
-// Generating random names and messages
-const generateRandomMessages = () => {
-  const names = ["John Doe", "Jane Smith", "Paul Brown", "Emily White", "Chris Green", "Megan Lee", "Tom Harris", "Sarah King", "Mike Johnson", "Linda Davis"];
-  const messages = [
-    "Hey, how are you?", "Let's catch up soon!", "I have some updates for you.", "Are you free this weekend?", "Just checking in!",
-    "Got some exciting news!", "How’s everything going?", "We need to talk soon.", "Hope you're doing well!", "Long time no see!",
-    "Can we meet tomorrow?", "Any plans for the weekend?", "Let's grab a coffee soon.", "Miss our chats!", "What’s new with you?",
-    "I’m in the city today, let’s hang out!", "Any thoughts on the project?", "Let me know when you’re free.", "Can you call me later?", "Check your email when you can!"
-  ];
-  const randomMessages = [];
-
-  for (let i = 0; i < 20; i++) {
-    const sender = names[Math.floor(Math.random() * names.length)];
-    const message = messages[Math.floor(Math.random() * messages.length)];
-    const time = `${Math.floor(Math.random() * 4) + 1} hours ago`; // Random time between 1 and 4 hours ago
-    randomMessages.push({ sender, message, time });
-  }
-
-  return randomMessages;
-};
+import './conversations.css';
 
 const Messages = () => {
-  const [searchQuery, setSearchQuery] = useState("");
-  const messages = generateRandomMessages();
+  const [conversations, setConversations] = useState([]);
+  const [selectedConversationId, setSelectedConversationId] = useState(null);
+  const [selectedConversation, setSelectedConversation] = useState(null);
+  const [messages, setMessages] = useState([]);
+  const [newMessage, setNewMessage] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  const filteredMessages = messages.filter((msg) =>
-    msg.sender.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    msg.message.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  // 👤 Hent innlogget bruker én gang øverst
+  const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+
+  useEffect(() => {
+    const fetchConversations = async () => {
+
+      console.log("Bruker-ID sendt til backend:", loggedInUser?.id);
+      try {
+        const response = await axios.get('http://localhost:8080/api/conversations', {
+          params: { userId: loggedInUser?.id }
+        });
+        setConversations(response.data);
+        setLoading(false);
+      } catch (err) {
+        setError("Failed to fetch conversations");
+        setLoading(false);
+      }
+    };
+    fetchConversations();
+  }, [loggedInUser?.id]);
+
+  useEffect(() => {
+    if (!selectedConversationId) return;
+
+    const fetchMessages = async () => {
+      try {
+        const response = await axios.get(
+          `http://localhost:8080/api/conversations/${selectedConversationId}`
+        );
+        setMessages(response.data);
+      } catch (err) {
+        setError("Failed to fetch messages");
+      }
+    };
+    fetchMessages();
+  }, [selectedConversationId]);
+
+  const handleSendMessage = async () => {
+    if (!newMessage.trim()) return;
+
+    try {
+      await axios.post("http://localhost:8080/api/messages", {
+        conversationId: selectedConversationId,
+        content: newMessage,
+        senderUserId: loggedInUser?.id,
+        receiverUserId: selectedConversation.otherUserId
+      });
+
+      setNewMessage("");
+
+      const response = await axios.get(
+        `http://localhost:8080/api/conversations/${selectedConversationId}`
+      );
+      setMessages(response.data);
+    } catch (err) {
+      console.error("Failed to send message", err);
+    }
+  };
+
+  if (loading) return <div>Loading...</div>;
+  if (error) return <div>{error}</div>;
 
   return (
     <div id="messages">
-      <div className="messages-header">
-        <input
-          type="text"
-          placeholder="Search messages..."
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          className="search-bar"
-        />
-      </div>
-      <div className="message-list">
-        {filteredMessages.map((msg, index) => (
-          <div key={index} className="message-item">
-            <div className="message-content">
-              <h3>{msg.sender}</h3>
-              <p>{msg.message}</p>
-              <small>{msg.time}</small>
+      {!selectedConversationId ? (
+        <div className="conversation-list">
+          <h2>Conversations</h2>
+          {conversations.map((conv, index) => (
+            <div
+              key={index}
+              className={`conversation-item ${conv.conversationId === selectedConversationId ? 'selected' : ''}`}
+              onClick={() => {
+                setSelectedConversationId(conv.conversationId);
+                setSelectedConversation(conv);
+              }}
+            >
+              <h3>{conv.otherUserName}</h3>
+              <p>{conv.latestMessage}</p>
             </div>
+          ))}
+        </div>
+      ) : (
+        <div className="conversation-messages">
+          <button
+            className="back-button"
+            onClick={() => {
+              setSelectedConversationId(null);
+              setSelectedConversation(null);
+            }}
+          >
+            ← Tilbake
+          </button>
+
+          <h2>{selectedConversation?.otherUserName}</h2>
+
+          <div className="message-scroll">
+            {messages.map((msg, index) => (
+              <div key={index} className="message-item">
+                <div className="avatar-circle">
+                  {msg.sender?.firstName?.charAt(0)}
+                </div>
+                <div className="message-content">
+                  <h3>
+                    {msg.sender
+                      ? `${msg.sender.firstName} ${msg.sender.lastName}`
+                      : "Unknown"}
+                  </h3>
+                  <p>{msg.content}</p>
+                  <small>
+                    {new Date(msg.timestamp).toLocaleTimeString([], {
+                      hour: '2-digit',
+                      minute: '2-digit'
+                    })}
+                  </small>
+                </div>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+
+          <div className="message-input-container">
+            <input
+              type="text"
+              placeholder="Skriv en melding..."
+              value={newMessage}
+              onChange={(e) => setNewMessage(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') handleSendMessage();
+              }}
+            />
+            <button onClick={handleSendMessage}>Send</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
