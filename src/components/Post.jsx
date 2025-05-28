@@ -83,10 +83,15 @@ function Post({ posts }) {
             <h3>{post.firstName} {post.lastName}</h3>
           </div>
 
-          <div className="image-card">
+                   <div className="image-card">
             <div className="caption">{post.caption}</div>
-            <img src={post.imageUrl || post.imageId} alt="" className="post-image" />
+            <img
+              src={post.imageUrl ? `http://localhost:8080${post.imageUrl}` : ""}
+              alt=""
+              className="post-image"
+            />
           </div>
+
 
           <div className="image-separator"></div>
 
@@ -106,7 +111,6 @@ function Post({ posts }) {
                 </div>
               ))}
             </div>
-
             <div className="comment-input">
               <input
                 type="text"
