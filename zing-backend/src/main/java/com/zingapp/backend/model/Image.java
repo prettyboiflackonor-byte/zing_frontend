@@ -1,5 +1,6 @@
 package com.zingapp.backend.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -24,5 +25,8 @@ public class Image {
 
     private LocalDateTime uploadedAt;
 
-
+    @OneToOne
+    @JsonIgnore
+    @JoinColumn(name = "post_id", referencedColumnName = "id")
+    private Post post;
 }
