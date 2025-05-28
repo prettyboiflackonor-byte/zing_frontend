@@ -86,8 +86,8 @@ function Post({ posts }) {
                    <div className="image-card">
             <div className="caption">{post.caption}</div>
             <img
-              src={post.imageUrl ? `http://localhost:8080${post.imageUrl}` : "/Image-placeholder.png"}
-              alt="Post"
+              src={post.imageUrl ? `http://localhost:8080${post.imageUrl}` : ""}
+              alt=""
               className="post-image"
             />
           </div>
