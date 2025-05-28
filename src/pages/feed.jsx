@@ -1,18 +1,21 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import axios from "axios";
-import './post.css';
+import "./post.css";
 import Post from "../components/Post";
 
 function Feed() {
   const [posts, setPosts] = useState([]);
   const [caption, setCaption] = useState("");
   const [imageFile, setImageFile] = useState(null);
+  const fileInputRef = useRef(null);
 
   const storedUser = localStorage.getItem("loggedInUser");
   const userId = storedUser ? JSON.parse(storedUser).id : null;
+
   useEffect(() => {
     fetchPosts();
   }, []);
+
   const fetchPosts = async () => {
     try {
       const response = await axios.get("http://localhost:8080/posts/details");
@@ -21,13 +24,13 @@ function Feed() {
       console.error("Error fetching posts:", error);
     }
   };
+
   const handlePostSubmit = async () => {
     if (!caption.trim() && !imageFile) return;
 
     try {
       let imageId = null;
 
-      // 1. Last opp bilde hvis fil finnes
       if (imageFile) {
         const formData = new FormData();
         formData.append("file", imageFile);
@@ -39,7 +42,6 @@ function Feed() {
         imageId = imageUploadRes.data.id;
       }
 
-      // 2. Lag nytt innlegg
       await axios.post("http://localhost:8080/posts", {
         caption: caption.trim(),
         date: new Date().toISOString(),
@@ -47,9 +49,12 @@ function Feed() {
         imageId: imageId,
       });
 
-      // 3. Nullstill skjema og hent nye posts
       setCaption("");
       setImageFile(null);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = null;
+      }
+
       fetchPosts();
     } catch (err) {
       console.error("Feil ved opplasting av post:", err);
@@ -58,7 +63,6 @@ function Feed() {
 
   return (
     <div className="feed-container">
-
       <div className="create-post">
         <h3>Lag innlegg</h3>
         <textarea
@@ -71,6 +75,7 @@ function Feed() {
             type="file"
             accept="image/*"
             onChange={(e) => setImageFile(e.target.files[0])}
+            ref={fileInputRef}
           />
           <button className="post-btn" onClick={handlePostSubmit}>
             Post
