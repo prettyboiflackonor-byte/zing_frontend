@@ -51,12 +51,12 @@ public class UserController {
         }
     }
 
-    @GetMapping("/search") // dette er ren chat, se på den og fiks
+    @GetMapping("/search") // dette er ren chat, se over og fikd
     public ResponseEntity<List<UserDTO>> searchUsers(@RequestParam String query) {
         List<User> allUsers = userRepository.findAll();
 
         List<UserDTO> results = allUsers.stream()
-                .filter(u -> u.getFirstName().toLowerCase().contains(query.toLowerCase()))
+                .filter(u -> u.getFirstName().toLowerCase().startsWith(query.toLowerCase()))
                 .limit(5)
                 .map(u -> new UserDTO(u.getId(), u.getFirstName(), u.getLastName(), u.getEmail(), u.getGender()))
                 .collect(Collectors.toList());
