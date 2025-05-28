@@ -15,6 +15,7 @@ public class PostDTO {
     private String caption;
     private LocalDateTime date;
     private Long userId;
+    private MultipartFile image;
 
     public Long getImageId() {
         return imageId;
@@ -47,8 +48,8 @@ public class PostDTO {
         this.userId = userId;
     }
 
-    public MultipartFile getImage() {
-        return image;
+    public Long getImage() {
+        return imageId;
     }
 
     public void setImage(MultipartFile image) {
