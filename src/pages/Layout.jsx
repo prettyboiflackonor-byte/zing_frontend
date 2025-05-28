@@ -35,7 +35,7 @@ function Layout() {
           <li><Link to="/feed">Hjem</Link></li>
           <li><Link to="/messages">Meldinger</Link></li>
           <li>
-            <Link to="/profile">
+            <Link to={`/profile/${user?.id}`}>
               {user ? `${user.firstName} ` : "Profil"}
             </Link>
           </li>
