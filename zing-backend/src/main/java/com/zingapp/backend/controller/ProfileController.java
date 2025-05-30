@@ -14,14 +14,10 @@ import java.util.List;
 public class ProfileController {
 
     private final ProfileService profileService;
-    
+
     @Autowired
     public ProfileController(ProfileService profileService) {
         this.profileService = profileService;
-    }
-
-    private ProfileDTO mapToDto(Profile profile) {
-        return new ProfileDTO(profile);
     }
 
     // Get all profiles
@@ -30,29 +26,20 @@ public class ProfileController {
         return ResponseEntity.ok(profileService.getAllProfiles());
     }
 
-    // Find user Profile by id
+    // Find user Profile by id (with profilePicUrl and bannerUrl)
     @GetMapping("/{id}")
     public ResponseEntity<ProfileDTO> getProfileById(@PathVariable Long id) {
-        return profileService.getProfileById(id)
-                .map(profile -> ResponseEntity.ok(mapToDto(profile)))
-                .orElse(ResponseEntity.notFound().build());
+        try {
+            ProfileDTO dto = profileService.getProfileDto(id);
+            return ResponseEntity.ok(dto);
+        } catch (RuntimeException e) {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     // Update bio
     @PutMapping("/{id}/bio")
     public ResponseEntity<Profile> updateBio(@PathVariable Long id, @RequestBody String newBio) {
         return ResponseEntity.ok(profileService.updateBio(id, newBio));
-    }
-
-    // Update the Profile picture
-    @PutMapping("/{id}/profile-image")
-    public ResponseEntity<Profile> updateProfileImage(@PathVariable Long id, @RequestBody Long imageUrl) {
-        return ResponseEntity.ok(profileService.updateProfileImage(id, imageUrl));
-    }
-
-    // Update the banner
-    @PutMapping("/{id}/banner")
-    public ResponseEntity<Profile> updateBanner(@PathVariable Long id, @RequestBody Long bannerUrl) {
-        return ResponseEntity.ok(profileService.updateBanner(id, bannerUrl));
     }
 }

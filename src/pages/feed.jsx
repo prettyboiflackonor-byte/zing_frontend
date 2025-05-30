@@ -35,7 +35,7 @@ function Feed() {
         const formData = new FormData();
         formData.append("file", imageFile);
 
-        const imageUploadRes = await axios.post("http://localhost:8080/images/upload", formData, {
+        const imageUploadRes = await axios.post(`http://localhost:8080/images/upload?profileId=${userId}`, formData, {
           headers: { "Content-Type": "multipart/form-data" },
         });
 
