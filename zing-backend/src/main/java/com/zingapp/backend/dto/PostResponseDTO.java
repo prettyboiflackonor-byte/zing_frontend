@@ -16,4 +16,7 @@ public class PostResponseDTO {
     private String lastName;
     private String profilePicUrl;
     private String imageUrl;
+    private Long profileId;
+    private Long userId;
+
 }

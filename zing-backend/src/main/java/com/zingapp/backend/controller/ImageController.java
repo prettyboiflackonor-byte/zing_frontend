@@ -64,34 +64,46 @@ public class ImageController {
             @RequestParam("profileId") Long profileId
     ) {
         try {
+            // Lagre bildet til filsystemet
             String filename = UUID.randomUUID() + "_" + file.getOriginalFilename();
             Path filepath = Paths.get("uploads", filename);
             Files.createDirectories(filepath.getParent());
             Files.write(filepath, file.getBytes());
 
-            // Slett gammelt bilde hvis det finnes
-            Optional<Image> existingProfileImage = imageRepository.findFirstByProfileIdAndImageType(profileId, "PROFILE_PIC");
-            existingProfileImage.ifPresent(imageRepository::delete);
+            // Opprett og lagre bildet i databasen
+            Image newImage = new Image();
+            newImage.setUrl("/uploads/" + filename);
+            newImage.setUploadedAt(LocalDateTime.now());
+            newImage.setImageType("PROFILE_PIC");
+            Image savedImage = imageRepository.save(newImage);
 
-
-            Image image = new Image();
-            image.setUrl("/uploads/" + filename);
-            image.setUploadedAt(LocalDateTime.now());
-            image.setImageType("PROFILE_PIC");
-
+            // Hent profil
             Profile profile = profileRepository.findById(profileId)
                     .orElseThrow(() -> new RuntimeException("Profile not found"));
 
+            // Slett gammelt profilbilde (fjern referansen først)
+            Optional<Image> existingProfileImage = imageRepository.findFirstByProfileIdAndImageType(profileId, "PROFILE_PIC");
+            existingProfileImage.ifPresent(oldImage -> {
+                profile.setProfileImage(null);
+                profileRepository.save(profile);
+                imageRepository.delete(oldImage);
+            });
 
-            image.setProfile(profile);
-            Image saved = imageRepository.save(image);
+            // Sett nytt bilde på profil
+            savedImage.setProfile(profile);
+            imageRepository.save(savedImage);
 
+            profile.setProfileImage(savedImage);
+            profileRepository.save(profile);
 
-            return ResponseEntity.ok().body(saved);
+            return ResponseEntity.ok(savedImage);
+
         } catch (IOException e) {
+            e.printStackTrace();
             return ResponseEntity.internalServerError().build();
         }
     }
+
 
     @PostMapping("/uploadBannerImage")
     public ResponseEntity<Image> uploadBannerImage(
@@ -99,44 +111,48 @@ public class ImageController {
             @RequestParam("profileId") Long profileId
     ) {
         try {
-            System.out.println("Mottar opplasting av banner for profil: " + profileId);
-
+            // Lagre bildet til filsystemet
             String filename = UUID.randomUUID() + "_" + file.getOriginalFilename();
             Path filepath = Paths.get("uploads", filename);
             Files.createDirectories(filepath.getParent());
             Files.write(filepath, file.getBytes());
 
-            System.out.println("Fil lagret lokalt: " + filepath);
+            // Opprett og lagre bildet i databasen
+            Image newImage = new Image();
+            newImage.setUrl("/uploads/" + filename);
+            newImage.setUploadedAt(LocalDateTime.now());
+            newImage.setImageType("BANNER");
+            Image savedImage = imageRepository.save(newImage);
 
-            Optional<Image> existingBannerImage = imageRepository.findFirstByProfileIdAndImageType(profileId, "BANNER");
-            existingBannerImage.ifPresent(img -> System.out.println("Sletter eksisterende bannerbilde med id: " + img.getId()));
-            existingBannerImage.ifPresent(imageRepository::delete);
-
-            Image image = new Image();
-            image.setUrl("/uploads/" + filename);
-            image.setUploadedAt(LocalDateTime.now());
-            image.setImageType("BANNER");
-
+            // Hent profil
             Profile profile = profileRepository.findById(profileId)
                     .orElseThrow(() -> new RuntimeException("Profile not found"));
 
-            System.out.println("Fant profil med id: " + profile.getId());
+            // Slett gammelt bannerbilde (fjern referansen først)
+            Optional<Image> existingBannerImage = imageRepository.findFirstByProfileIdAndImageType(profileId, "BANNER");
+            existingBannerImage.ifPresent(oldImage -> {
+                profile.setBannerImage(null);
+                profileRepository.save(profile);
+                imageRepository.delete(oldImage);
+            });
 
-            image.setProfile(profile);
-            Image saved = imageRepository.save(image);
+            // Sett nytt bilde på profil
+            savedImage.setProfile(profile);
+            imageRepository.save(savedImage);
 
-            System.out.println("Nytt bannerbilde lagret med id: " + saved.getId());
+            profile.setBannerImage(savedImage);
+            profileRepository.save(profile);
 
-            return ResponseEntity.ok().body(saved);
+            return ResponseEntity.ok(savedImage);
+
         } catch (IOException e) {
             e.printStackTrace();
             return ResponseEntity.internalServerError().build();
-        } catch (Exception e) {
-            e.printStackTrace();
-            return ResponseEntity.internalServerError().build();
         }
+    }
 
-}
+
+
 
     @GetMapping("/profile/{profileId}/profileImage")
     public ResponseEntity<Image> getProfileImage(@PathVariable Long profileId) {

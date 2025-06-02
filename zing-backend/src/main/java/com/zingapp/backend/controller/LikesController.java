@@ -4,6 +4,7 @@ import com.zingapp.backend.dto.LikeDTO;
 import com.zingapp.backend.model.Likes;
 import com.zingapp.backend.model.Post;
 import com.zingapp.backend.model.User;
+import com.zingapp.backend.repository.PostRepository;
 import com.zingapp.backend.service.LikesService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -20,12 +21,21 @@ public class LikesController {
     @Autowired
     private LikesService likesService;
 
+    @Autowired
+    private PostRepository postRepository;
+
     @PostMapping
-    public ResponseEntity<LikeDTO> likePost(@RequestBody LikeDTO dto) {
+    public ResponseEntity<?> likePost(@RequestBody LikeDTO dto) {
+        Post post = postRepository.findById(dto.getPostId())
+                .orElseThrow(() -> new RuntimeException("Post not found"));
+
+        if (post.getUserId().equals(dto.getUserId())) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body("You cannot like your own post.");
+        }
+
         Likes like = new Likes();
 
-        Post post = new Post();
-        post.setId(dto.getPostId());
         like.setPost(post);
 
         User user = new User();
@@ -54,10 +64,8 @@ public class LikesController {
                 ))
                 .collect(Collectors.toList());
 
-
         return ResponseEntity.ok(likes);
     }
-
 
     @DeleteMapping("/post/{postId}/user/{userId}")
     public ResponseEntity<Void> unlikePostByPostAndUser(@PathVariable Long postId, @PathVariable Long userId) {
@@ -70,8 +78,4 @@ public class LikesController {
         }
     }
 
-
-
-
 }
-

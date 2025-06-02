@@ -57,7 +57,7 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public List<PostResponseDTO> getAllPosts() {
-        List<Post> posts = postRepository.findAll();
+        List<Post> posts = postRepository.findAllOrderedByDateDesc();
         List<PostResponseDTO> result = new ArrayList<>();
 
         for (Post post : posts) {
@@ -76,6 +76,9 @@ public class PostServiceImpl implements PostService {
             Long imageId = post.getImage() != null ? post.getImage().getId() : null;
             String imageUrl = post.getImage() != null ? post.getImage().getUrl() : null;
 
+            Long profileId = profile != null ? profile.getId() : null;
+
+
             result.add(new PostResponseDTO(
                     post.getId(),
                     post.getCaption(),
@@ -84,7 +87,9 @@ public class PostServiceImpl implements PostService {
                     firstName,
                     lastName,
                     profilePicUrl,
-                    imageUrl
+                    imageUrl,
+                    profileId,
+                    post.getUserId()
             ));
         }
 
@@ -113,6 +118,8 @@ public class PostServiceImpl implements PostService {
         for (Post post : posts) {
             Long imageId = post.getImage() != null ? post.getImage().getId() : null;
             String imageUrl = post.getImage() != null ? post.getImage().getUrl() : null;
+            Long profileId = profile != null ? profile.getId() : null;
+
 
             result.add(new PostResponseDTO(
                     post.getId(),
@@ -122,7 +129,9 @@ public class PostServiceImpl implements PostService {
                     firstName,
                     lastName,
                     profilePicUrl,
-                    imageUrl
+                    imageUrl,
+                    profileId,
+                    post.getUserId()
             ));
         }
 
