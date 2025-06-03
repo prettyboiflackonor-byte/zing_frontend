@@ -11,7 +11,7 @@ import com.zingapp.backend.model.User;
 import com.zingapp.backend.model.Profile;
 import java.util.ArrayList;
 import org.springframework.stereotype.Service;
-
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -39,16 +39,25 @@ public class PostServiceImpl implements PostService {
         }
 
         post.setCaption(dto.getCaption());
-        post.setDate(dto.getDate());
         post.setUserId(dto.getUserId());
+        post.setDate(LocalDateTime.now());
 
-        return postRepository.save(post);
+
+        Post savedPost = postRepository.save(post);
+
+        if (savedPost.getImage() != null) {
+            savedPost.getImage().setPost(savedPost);
+            imageRepository.save(savedPost.getImage());
+        }
+
+        return savedPost;
     }
+
 
 
     @Override
     public List<PostResponseDTO> getAllPosts() {
-        List<Post> posts = postRepository.findAll();
+        List<Post> posts = postRepository.findAllOrderedByDateDesc();
         List<PostResponseDTO> result = new ArrayList<>();
 
         for (Post post : posts) {
@@ -67,6 +76,9 @@ public class PostServiceImpl implements PostService {
             Long imageId = post.getImage() != null ? post.getImage().getId() : null;
             String imageUrl = post.getImage() != null ? post.getImage().getUrl() : null;
 
+            Long profileId = profile != null ? profile.getId() : null;
+
+
             result.add(new PostResponseDTO(
                     post.getId(),
                     post.getCaption(),
@@ -75,9 +87,12 @@ public class PostServiceImpl implements PostService {
                     firstName,
                     lastName,
                     profilePicUrl,
-                    imageUrl
+                    imageUrl,
+                    profileId,
+                    post.getUserId()
             ));
         }
+
 
         return result;
     }
@@ -103,6 +118,8 @@ public class PostServiceImpl implements PostService {
         for (Post post : posts) {
             Long imageId = post.getImage() != null ? post.getImage().getId() : null;
             String imageUrl = post.getImage() != null ? post.getImage().getUrl() : null;
+            Long profileId = profile != null ? profile.getId() : null;
+
 
             result.add(new PostResponseDTO(
                     post.getId(),
@@ -112,12 +129,12 @@ public class PostServiceImpl implements PostService {
                     firstName,
                     lastName,
                     profilePicUrl,
-                    imageUrl
+                    imageUrl,
+                    profileId,
+                    post.getUserId()
             ));
         }
 
         return result;
     }
-
-
 }

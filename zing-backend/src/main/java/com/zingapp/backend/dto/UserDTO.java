@@ -1,6 +1,10 @@
 package com.zingapp.backend.dto;
 
+import lombok.Getter;
+
+@Getter
 public class UserDTO {
+    // Getters
     private Long id;
     private String firstName;
     private String lastName;
@@ -15,24 +19,4 @@ public class UserDTO {
         this.gender = gender;
     }
 
-    // Getters
-    public Long getId() {
-        return id;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public String getGender() {
-        return gender;
-    }
 }

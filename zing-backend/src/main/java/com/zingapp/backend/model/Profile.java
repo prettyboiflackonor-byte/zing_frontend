@@ -31,10 +31,4 @@ public class Profile {
     @JoinColumn(name = "banner_image_id")
     private Image bannerImage;
 
-    public Profile(String bio, Image profileImage, Image bannerImage, int friends) {
-        this.bio = bio;
-        this.profileImage = profileImage;
-        this.bannerImage = bannerImage;
-        this.friends = friends;
-    }
 }

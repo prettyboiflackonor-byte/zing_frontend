@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import '../pages/post.css';
+import '../pages/profile.jsx';
 
 function Post({ posts }) {
   const [likeCounts, setLikeCounts] = useState({});
@@ -79,34 +80,54 @@ function Post({ posts }) {
       {posts.map((post) => (
         <div key={post.id} className="post">
           <div className="feed-sidebar">
-            <img src={post.profilePicUrl || "/ProfilePic-placeholder.jpg"} alt="Profile-pic" className="Profilepic" />
+            <img
+              src={post.profilePicUrl ? `http://localhost:8080${post.profilePicUrl}` : "/ProfilePic-placeholder.jpg"}
+              alt="Profile Pic"
+              className="Profilepic"
+            />
+
+
             <h3>{post.firstName} {post.lastName}</h3>
           </div>
 
           <div className="image-card">
             <div className="caption">{post.caption}</div>
-            <img src={post.imageUrl || post.imageId} alt="" className="post-image" />
+            <img
+              src={post.imageUrl ? `http://localhost:8080${post.imageUrl}` : ""}
+              alt=""
+              className="post-image"
+            />
           </div>
 
           <div className="image-separator"></div>
 
-          <div className="like-button-container">
-            <button className="like-button" onClick={() => toggleLike(post.id)}>Like</button>
-            <span className="like-count">{likeCounts[post.id] ?? 0} likes</span>
-          </div>
+        <div className="like-button-container">
+          {post.userId !== userId && (
+            <button
+              className="like-button"
+              onClick={() => toggleLike(post.id)}
+            >
+              {likedPosts[post.id] ? "Unlike" : "Like"}
+            </button>
+          )}
+          <span className="like-count">{likeCounts[post.id] ?? 0} likes</span>
+        </div>
 
           <div className="comment-section">
             <div className="comments">
               {(comments[post.id] || []).map((comment, index) => (
                 <div key={index} className="comment-item">
-                  <img src={post.profilePicUrl || "/ProfilePic-placeholder.jpg"} alt="Profile-pic" className="Profilepic" />
+                  <img
+                    src={comment.profilePicUrl ? `http://localhost:8080${comment.profilePicUrl}` : "/ProfilePic-placeholder.jpg"}
+                    alt="Profile-pic"
+                    className="Profilepic"
+                  />
                   <h4>{comment.firstName} {comment.lastName}
                     <div className="comment-text">{comment.comment}</div>
                   </h4>
                 </div>
               ))}
             </div>
-
             <div className="comment-input">
               <input
                 type="text"

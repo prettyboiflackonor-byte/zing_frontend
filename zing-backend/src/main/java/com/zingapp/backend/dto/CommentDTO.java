@@ -14,4 +14,6 @@ public class CommentDTO {
     private String comment;
     private String firstName;
     private String lastName;
+    private Long profileId;
+    private String profilePicUrl;
 }

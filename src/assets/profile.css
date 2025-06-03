@@ -20,7 +20,7 @@
     overflow: hidden;
 }
 
-#profile .profile-banner:hover::after {
+#profile .profile-banner.editable:hover::after {
     content: "Rediger";
     position: absolute;
     top: 50%;
@@ -40,7 +40,7 @@
     object-position: center;
 }
 
-#profile .profile-banner:hover .profile-banner-img {
+#profile .profile-banner.editable:hover .profile-banner-img {
     filter: brightness(0.6);
     transition: filter 0.2s;
 }
@@ -80,7 +80,7 @@
 }
 
 
-#profile .profile-avatar:hover::after {
+#profile .profile-avatar.editable:hover::after {
     content: "Rediger";
     position: absolute;
     top: 50%;
@@ -94,7 +94,7 @@
     pointer-events: none;
 }
 
-#profile .profile-avatar:hover .profile-avatar-img {
+#profile .profile-avatar.editable:hover .profile-avatar-img {
     filter: brightness(0.6);
     transition: filter 0.2s;
 }
@@ -145,4 +145,11 @@
 
 #profile .edit-bio-btn:hover {
     background-color: #cfcfcf;
+}
+
+.no-posts-message {
+  text-align: center;
+  padding: 2rem;
+  color: #888;
+  font-style: italic;
 }

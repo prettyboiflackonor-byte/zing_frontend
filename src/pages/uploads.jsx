@@ -1,11 +1,12 @@
 import React, { useState } from "react";
+import axios from "axios";
 import "./uploads.css";
 
-function Uploads() {
-  const [content, setContent] = useState([]);
-  const [text, setText] = useState(""); 
-  const [showTextBox, setShowTextBox] = useState(false); 
-  const [published, setPublished] = useState(false); 
+const useUploads = () => {
+  const [image, setImage] = useState(null);
+  const [text, setText] = useState("");
+  const [showTextBox, setShowTextBox] = useState(false);
+  const [published, setPublished] = useState(false);
 
   const addImage = () => {
     const input = document.createElement("input");
@@ -14,22 +15,18 @@ function Uploads() {
     input.onchange = (event) => {
       const file = event.target.files[0];
       if (file) {
-        const imageUrl = URL.createObjectURL(file);
-        setContent((prevContent) => [
-          ...prevContent,
-          <img
-            key={`img-${prevContent.length}`}
-            src={imageUrl}
-            alt="User Uploaded"
-            className="uploaded-image"
-          />,
-        ]);
+        console.log("Bilde valgt:", file.name);
+        setImage(file);
+      } else {
+        console.log("Ingen fil valgt");
+        setImage(null);
       }
     };
     input.click();
   };
 
   const addText = () => {
+    console.log("Åpner tekstfelt");
     setShowTextBox(true);
   };
 
@@ -37,44 +34,55 @@ function Uploads() {
     setText(event.target.value);
   };
 
-  const upload = () => {
-    if (text.trim() !== "" || content.length > 0) {
-      setPublished(true);
-    } else {
+  const upload = async () => {
+    console.log("Upload-funksjonen ble kalt");
+
+    if (text.trim() === "" && !image) {
       alert("Legg til tekst eller bilde før du kan publisere!");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("caption", text);
+    formData.append("userId", "1"); // Som streng
+
+    if (image) {
+      formData.append("image", image);
+      console.log("Legger ved bilde:", image.name);
+    }
+
+    // Debug: logg alle felt
+    for (let [key, value] of formData.entries()) {
+      if (value instanceof File) {
+        console.log(`${key}: [Fil] ${value.name}`);
+      } else {
+        console.log(`${key}: ${value}`);
+      }
+    }
+
+    try {
+      const response = await axios.post("http://localhost:8080/posts", formData);
+      console.log("Upload successful:", response.data);
+
+      setPublished(true);
+      setText("");
+      setImage(null);
+      setShowTextBox(false);
+    } catch (error) {
+      console.error("Upload failed:", error);
+      alert("Noe gikk galt med opplastingen.");
     }
   };
 
-  return (
-    <div id="upload">
-      <h1>Upload</h1>
+  return {
+    addImage,
+    addText,
+    handleTextChange,
+    upload,
+    text,
+    showTextBox,
+    published
+  };
+};
 
-      {/* Buttons */}
-      <button className="add-button" onClick={addImage}>Add Image</button>
-      <div id="extra-buttons">
-        <button className="extra-button" onClick={addText}>Add Text</button>
-        <button className="extra-button" onClick={upload}>Upload</button>
-      </div>
-
-      {/* Textarea for input */}
-      {showTextBox && (
-        <textarea
-          className="text-input"
-          placeholder="Write something..."
-          value={text}
-          onChange={handleTextChange}
-        />
-      )}
-
-      {/* Uploaded content */}
-      <div id="content">
-        {content}
-      </div>
-
-      {/* Published message */}
-      {published && <h2 className="published-message">Published</h2>}
-    </div>
-  );
-}
-
-export default Uploads;
+export default useUploads;

@@ -1,9 +1,12 @@
 package com.zingapp.backend.service;
 
+import com.zingapp.backend.dto.ProfileDTO;
 import com.zingapp.backend.model.Image;
-import com.zingapp.backend.repository.ImageRepository;
 import com.zingapp.backend.model.Profile;
+import com.zingapp.backend.model.User;
+import com.zingapp.backend.repository.ImageRepository;
 import com.zingapp.backend.repository.ProfileRepository;
+import com.zingapp.backend.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -14,26 +17,51 @@ import java.util.List;
 public class ProfileService {
 
     private final ProfileRepository profileRepository;
+    private final ImageRepository imageRepository;
+    private final UserRepository userRepository; // <-- Ny injeksjon
 
     @Autowired
-    public ProfileService(ProfileRepository profileRepository) {
+    public ProfileService(ProfileRepository profileRepository,
+                          ImageRepository imageRepository,
+                          UserRepository userRepository) { // <-- Oppdatert konstruktør
         this.profileRepository = profileRepository;
+        this.imageRepository = imageRepository;
+        this.userRepository = userRepository;
     }
-    private ImageRepository imageRepository;
 
-
-    // Get all profiles in database
     public List<Profile> getAllProfiles() {
         return profileRepository.findAll();
     }
 
-    // Find Profile with id
     public Optional<Profile> getProfileById(Long id) {
         return profileRepository.findById(id);
     }
 
+    public ProfileDTO getProfileDto(Long profileId) {
+        Profile profile = profileRepository.findById(profileId)
+                .orElseThrow(() -> new RuntimeException("Profile not found"));
 
-    // Update bio
+        ProfileDTO dto = new ProfileDTO();
+        dto.setId(profile.getId());
+        dto.setBio(profile.getBio());
+        dto.setFriends(profile.getFriends());
+
+        // Hent User direkte fra Profile
+        if (profile.getUser() != null) {
+            dto.setFirstName(profile.getUser().getFirstName());
+            dto.setLastName(profile.getUser().getLastName());
+            dto.setEmail(profile.getUser().getEmail());
+        }
+
+        Optional<Image> profilePic = imageRepository.findFirstByProfileIdAndImageType(profileId, "PROFILE_PIC");
+        Optional<Image> bannerPic = imageRepository.findFirstByProfileIdAndImageType(profileId, "BANNER");
+
+        dto.setProfilePicUrl(profilePic.map(Image::getUrl).orElse(null));
+        dto.setBannerUrl(bannerPic.map(Image::getUrl).orElse(null));
+
+        return dto;
+    }
+
     public Profile updateBio(Long id, String newBio) {
         Profile profile = profileRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Profile not found"));
@@ -41,20 +69,6 @@ public class ProfileService {
         return profileRepository.save(profile);
     }
 
-    // Update Profile picture
-    public Profile updateProfileImage(Long id, Long imageId) {
-        Profile profile = profileRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Profile not found"));
-
-        Image image = imageRepository.findById(imageId)
-                .orElseThrow(() -> new RuntimeException("Image not found"));
-
-        profile.setProfileImage(image);
-        return profileRepository.save(profile);
-    }
-
-
-    // Update banner
     public Profile updateBanner(Long id, Long imageId) {
         Profile profile = profileRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Profile not found"));
@@ -65,8 +79,4 @@ public class ProfileService {
         profile.setBannerImage(image);
         return profileRepository.save(profile);
     }
-
-
-
-
 }
