@@ -3,8 +3,11 @@ package com.zingapp.backend.controller;
 import com.zingapp.backend.dto.CommentDTO;
 import com.zingapp.backend.model.Comments;
 import com.zingapp.backend.model.Post;
+import com.zingapp.backend.model.Profile;
 import com.zingapp.backend.model.User;
+import com.zingapp.backend.repository.ProfileRepository;
 import com.zingapp.backend.service.CommentsService;
+import com.zingapp.backend.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,6 +21,10 @@ public class CommentsController {
 
     @Autowired
     private CommentsService commentsService;
+    @Autowired
+    private UserRepository userRepository;
+    @Autowired
+    private ProfileRepository profileRepository;
 
     @PostMapping
     public ResponseEntity<CommentDTO> addComment(@RequestBody CommentDTO dto) {
@@ -34,11 +41,25 @@ public class CommentsController {
 
         Comments saved = commentsService.addComment(comment);
 
+        // Hent user og profile fra databasen
+        User fullUser = userRepository.findById(saved.getUser().getId())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        Profile profile = profileRepository.findByUserId(fullUser.getId()).orElse(null);
+
+        Long profileId = profile != null ? profile.getId() : null;
+        String profilePicUrl = (profile != null && profile.getProfileImage() != null)
+                ? profile.getProfileImage().getUrl()
+                : null;
+
         CommentDTO response = new CommentDTO(
                 saved.getId(),
                 saved.getPost().getId(),
                 saved.getUser().getId(),
-                saved.getComment()
+                saved.getComment(),
+                fullUser.getFirstName(),
+                fullUser.getLastName(),
+                profileId,
+                profilePicUrl
         );
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
@@ -48,11 +69,24 @@ public class CommentsController {
     public ResponseEntity<List<CommentDTO>> getCommentsByPost(@PathVariable Long postId) {
         List<CommentDTO> comments = commentsService.getCommentsByPost(postId)
                 .stream()
-                .map(c -> new CommentDTO(
-                        c.getId(),
-                        c.getPost().getId(),
-                        c.getUser().getId(),
-                        c.getComment()))
+                .map(c -> {
+                    Profile profile = c.getUser().getProfile();
+                    Long profileId = profile != null ? profile.getId() : null;
+                    String profilePicUrl = (profile != null && profile.getProfileImage() != null)
+                            ? profile.getProfileImage().getUrl()
+                            : null;
+
+                    return new CommentDTO(
+                            c.getId(),
+                            c.getPost().getId(),
+                            c.getUser().getId(),
+                            c.getComment(),
+                            c.getUser().getFirstName(),
+                            c.getUser().getLastName(),
+                            profileId,
+                            profilePicUrl
+                    );
+                })
                 .collect(Collectors.toList());
 
         return ResponseEntity.ok(comments);

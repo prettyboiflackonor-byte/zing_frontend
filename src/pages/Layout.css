@@ -27,7 +27,7 @@
   margin-left: 10px;
 }
 
-#layout .ZingSearch {
+/* #layout .ZingSearch {
   position: absolute;
   left: 50%;
   max-width: 500px;
@@ -44,7 +44,7 @@
 #layout .ZingSearch:focus {
   border-color: #ffb451;
   box-shadow: 0 0 5px rgba(177, 119, 1, 0.5);
-}
+} */
 
 #layout .navbar {
   display: flex;  

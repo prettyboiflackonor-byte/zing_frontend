@@ -1,81 +1,147 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import '../pages/post.css'; // Bruk feed-styling
+import '../pages/post.css';
+import '../pages/profile.jsx';
 
-function Post({ posts, likeCounts, comments, newComments, toggleLike, handleCommentChange, handleAddComment }) {
-    return (
-        <div id="post">
+function Post({ posts }) {
+  const [likeCounts, setLikeCounts] = useState({});
+  const [likedPosts, setLikedPosts] = useState({});
+  const [comments, setComments] = useState({});
+  const [newComments, setNewComments] = useState({});
 
-            <div className="create-post">
-                    <h3>Lag innlegg</h3>
-                    <textarea placeholder="Legg ut en Zing..."></textarea>
-                    <div className="post-actions">
-                      <input type="file" accept="image" />
-                      <button className="post-btn">Post</button>
-                    </div>
-                  </div>
-            {posts.map((post) => (
-                <div key={post.id} className="post">
-                  
-                    
-                    {/* Sidebar with Profile Picture */}
-                    <div className="feed-sidebar">
-                        <img
-                            src={post.profilePicUrl || "/ProfilePic-placeholder.jpg"} // fallback-bilde
-                            alt="Profile-pic"
-                            className="Profilepic"
-                        />
-                        <h3>{post.firstName} {post.lastName}</h3>
-                        </div>
+  const storedUser = localStorage.getItem("loggedInUser");
+  const userId = storedUser ? JSON.parse(storedUser).id : null;
 
-                    {/* Image and Caption */}
-                    <div className="image-card">
-                        <div className="caption">{post.caption}</div>
-                        <img src={post.imageUrl} alt="" className="image" />
-                    </div>
+  useEffect(() => {
+    posts.forEach(post => {
+      fetchCommentsForPost(post.id);
+      fetchLikeCount(post.id);
+    });
+  }, [posts]);
 
-                    {/* Thin separator */}
-                    <div className="image-separator"></div>
+  const fetchCommentsForPost = async (postId) => {
+    try {
+      const response = await axios.get(`http://localhost:8080/comments/post/${postId}`);
+      setComments(prev => ({ ...prev, [postId]: response.data }));
+    } catch (error) {
+      console.error("Feil ved henting av kommentarer:", error);
+    }
+  };
 
-                    {/* Like button and counter */}
-                    <div className="like-button-container">
-                        <button className="like-button" onClick={() => toggleLike(post.id)}>
-                             Like
-                        </button>
-                        <span className="like-count">{likeCounts[post.id] ?? 0} likes</span>
-                    </div>
+  const fetchLikeCount = async (postId) => {
+    try {
+      const response = await axios.get(`http://localhost:8080/likes/post/${postId}`);
+      setLikeCounts(prev => ({ ...prev, [postId]: response.data.length }));
+    } catch (err) {
+      console.error("Feil ved henting av likes:", err);
+    }
+  };
 
-                    <div className="comment-section">
-                        <div className="comments">
-                            {(comments[post.id] || []).map((comment, index) => (
-                                <div key={index} className="comment-item">
-                                    <img
-                                        src={post.profilePicUrl || "/ProfilePic-placeholder.jpg"} // fallback-bilde
-                                        alt="Profile-pic"
-                                        className="Profilepic"
-                                    />
-                                    <h4>{post.firstName} {post.lastName}
-                                        <div className="comment-text">{comment.comment}</div> 
-                                    </h4>
-                                </div>
-                            ))}
-                        </div>
+  const toggleLike = async (postId) => {
+    if (!userId) return;
 
-                        {/* Comment Input */}
-                        <div className="comment-input">
-                            <input
-                                type="text"
-                                placeholder="Skriv en kommentar..."
-                                value={newComments[post.id] || ""}
-                                onChange={(e) => handleCommentChange(post.id, e.target.value)}
-                                onKeyDown={(e) => handleAddComment(post.id, e)}
-                            />
-                        </div>
-                    </div>
-                </div>
-            ))}
+    const alreadyLiked = likedPosts[postId];
+    try {
+      if (alreadyLiked) {
+        await axios.delete(`http://localhost:8080/likes/post/${postId}/user/${userId}`);
+      } else {
+        await axios.post("http://localhost:8080/likes", { postId, userId });
+      }
+
+      setLikedPosts(prev => ({ ...prev, [postId]: !prev[postId] }));
+      fetchLikeCount(postId);
+    } catch (err) {
+      console.error("Feil ved like-toggle:", err);
+    }
+  };
+
+  const handleCommentChange = (postId, value) => {
+    setNewComments(prev => ({ ...prev, [postId]: value }));
+  };
+
+  const handleAddComment = async (postId, event) => {
+    if (event.key === "Enter" && newComments[postId]?.trim() !== "") {
+      try {
+        await axios.post("http://localhost:8080/comments", {
+          postId,
+          userId,
+          comment: newComments[postId].trim()
+        });
+        fetchCommentsForPost(postId);
+        setNewComments(prev => ({ ...prev, [postId]: "" }));
+      } catch (err) {
+        console.error("Feil ved sending av kommentar:", err);
+      }
+    }
+  };
+
+  return (
+    <div id="post">
+      {posts.map((post) => (
+        <div key={post.id} className="post">
+          <div className="feed-sidebar">
+            <img
+              src={post.profilePicUrl ? `http://localhost:8080${post.profilePicUrl}` : "/ProfilePic-placeholder.jpg"}
+              alt="Profile Pic"
+              className="Profilepic"
+            />
+
+
+            <h3>{post.firstName} {post.lastName}</h3>
+          </div>
+
+          <div className="image-card">
+            <div className="caption">{post.caption}</div>
+            <img
+              src={post.imageUrl ? `http://localhost:8080${post.imageUrl}` : ""}
+              alt=""
+              className="post-image"
+            />
+          </div>
+
+          <div className="image-separator"></div>
+
+        <div className="like-button-container">
+          {post.userId !== userId && (
+            <button
+              className="like-button"
+              onClick={() => toggleLike(post.id)}
+            >
+              {likedPosts[post.id] ? "Unlike" : "Like"}
+            </button>
+          )}
+          <span className="like-count">{likeCounts[post.id] ?? 0} likes</span>
         </div>
-    );
+
+          <div className="comment-section">
+            <div className="comments">
+              {(comments[post.id] || []).map((comment, index) => (
+                <div key={index} className="comment-item">
+                  <img
+                    src={comment.profilePicUrl ? `http://localhost:8080${comment.profilePicUrl}` : "/ProfilePic-placeholder.jpg"}
+                    alt="Profile-pic"
+                    className="Profilepic"
+                  />
+                  <h4>{comment.firstName} {comment.lastName}
+                    <div className="comment-text">{comment.comment}</div>
+                  </h4>
+                </div>
+              ))}
+            </div>
+            <div className="comment-input">
+              <input
+                type="text"
+                placeholder="Skriv en kommentar..."
+                value={newComments[post.id] || ""}
+                onChange={(e) => handleCommentChange(post.id, e.target.value)}
+                onKeyDown={(e) => handleAddComment(post.id, e)}
+              />
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 export default Post;
