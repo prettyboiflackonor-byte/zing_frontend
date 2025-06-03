@@ -144,7 +144,7 @@ function Profile() {
                 />
               </div>
               <div>
-                <h1>{profile.firstName} {profile.lastName}</h1>
+                <h1>{profileId.firstName} {profile.lastName}</h1>
                 <p className="friends">Followers: {followerCount}</p>
               </div>
               <div>
