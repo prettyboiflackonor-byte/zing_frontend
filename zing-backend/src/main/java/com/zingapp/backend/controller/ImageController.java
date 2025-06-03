@@ -7,6 +7,7 @@ import com.zingapp.backend.repository.ProfileRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -20,7 +21,7 @@ import java.util.UUID;
 @CrossOrigin(origins = "*")
 public class ImageController {
 
-    private final ImageRepository imageRepository;  //Injections
+    private final ImageRepository imageRepository;
     private final ProfileRepository profileRepository;
 
     public ImageController(ImageRepository imageRepository, ProfileRepository profileRepository) {
@@ -28,18 +29,27 @@ public class ImageController {
         this.profileRepository = profileRepository;
     }
 
-    @PostMapping("/upload")
-    public ResponseEntity<Image> uploadImage
-            (@RequestParam("file") MultipartFile file,
-             @RequestParam("profileId") Long profileId){
-        try {
-            // Lagre bildet til lokal mappe
-            String filename = UUID.randomUUID() + "_" + file.getOriginalFilename();
-            Path filepath = Paths.get("uploads", filename);
-            Files.createDirectories(filepath.getParent());
-            Files.write(filepath, file.getBytes());
+    private Path getUploadPath() {
+        // Sørger for at vi lagrer i zingapp/uploads
+        return Paths.get("../uploads");
+    }
 
-            // Lagre metadata i databasen
+    private String saveFile(MultipartFile file) throws IOException {
+        String filename = UUID.randomUUID() + "_" + file.getOriginalFilename();
+        Path uploadDir = getUploadPath();
+        Files.createDirectories(uploadDir);
+        Path filepath = uploadDir.resolve(filename);
+        Files.write(filepath, file.getBytes());
+        return filename;
+    }
+
+    @PostMapping("/upload")
+    public ResponseEntity<Image> uploadImage(
+            @RequestParam("file") MultipartFile file,
+            @RequestParam("profileId") Long profileId) {
+        try {
+            String filename = saveFile(file);
+
             Image image = new Image();
             image.setUrl("/uploads/" + filename);
             image.setUploadedAt(LocalDateTime.now());
@@ -49,11 +59,11 @@ public class ImageController {
                     .orElseThrow(() -> new RuntimeException("Profile not found"));
             image.setProfile(profile);
 
-
             Image saved = imageRepository.save(image);
-            return ResponseEntity.ok().body(saved);
+            return ResponseEntity.ok(saved);
 
         } catch (IOException e) {
+            e.printStackTrace();
             return ResponseEntity.internalServerError().build();
         }
     }
@@ -61,27 +71,20 @@ public class ImageController {
     @PostMapping("/uploadProfileImage")
     public ResponseEntity<Image> uploadProfileImage(
             @RequestParam("file") MultipartFile file,
-            @RequestParam("profileId") Long profileId
-    ) {
+            @RequestParam("profileId") Long profileId) {
         try {
-            // Lagre bildet til filsystemet
-            String filename = UUID.randomUUID() + "_" + file.getOriginalFilename();
-            Path filepath = Paths.get("uploads", filename);
-            Files.createDirectories(filepath.getParent());
-            Files.write(filepath, file.getBytes());
+            String filename = saveFile(file);
 
-            // Opprett og lagre bildet i databasen
             Image newImage = new Image();
             newImage.setUrl("/uploads/" + filename);
             newImage.setUploadedAt(LocalDateTime.now());
             newImage.setImageType("PROFILE_PIC");
             Image savedImage = imageRepository.save(newImage);
 
-            // Hent profil
             Profile profile = profileRepository.findById(profileId)
                     .orElseThrow(() -> new RuntimeException("Profile not found"));
 
-            // Slett gammelt profilbilde (fjern referansen først)
+            // Fjern gammelt profilbilde (unngå constraint error)
             Optional<Image> existingProfileImage = imageRepository.findFirstByProfileIdAndImageType(profileId, "PROFILE_PIC");
             existingProfileImage.ifPresent(oldImage -> {
                 profile.setProfileImage(null);
@@ -89,7 +92,6 @@ public class ImageController {
                 imageRepository.delete(oldImage);
             });
 
-            // Sett nytt bilde på profil
             savedImage.setProfile(profile);
             imageRepository.save(savedImage);
 
@@ -104,31 +106,23 @@ public class ImageController {
         }
     }
 
-
     @PostMapping("/uploadBannerImage")
     public ResponseEntity<Image> uploadBannerImage(
             @RequestParam("file") MultipartFile file,
-            @RequestParam("profileId") Long profileId
-    ) {
+            @RequestParam("profileId") Long profileId) {
         try {
-            // Lagre bildet til filsystemet
-            String filename = UUID.randomUUID() + "_" + file.getOriginalFilename();
-            Path filepath = Paths.get("uploads", filename);
-            Files.createDirectories(filepath.getParent());
-            Files.write(filepath, file.getBytes());
+            String filename = saveFile(file);
 
-            // Opprett og lagre bildet i databasen
             Image newImage = new Image();
             newImage.setUrl("/uploads/" + filename);
             newImage.setUploadedAt(LocalDateTime.now());
             newImage.setImageType("BANNER");
             Image savedImage = imageRepository.save(newImage);
 
-            // Hent profil
             Profile profile = profileRepository.findById(profileId)
                     .orElseThrow(() -> new RuntimeException("Profile not found"));
 
-            // Slett gammelt bannerbilde (fjern referansen først)
+            // Fjern gammelt bannerbilde
             Optional<Image> existingBannerImage = imageRepository.findFirstByProfileIdAndImageType(profileId, "BANNER");
             existingBannerImage.ifPresent(oldImage -> {
                 profile.setBannerImage(null);
@@ -136,7 +130,6 @@ public class ImageController {
                 imageRepository.delete(oldImage);
             });
 
-            // Sett nytt bilde på profil
             savedImage.setProfile(profile);
             imageRepository.save(savedImage);
 
@@ -150,23 +143,4 @@ public class ImageController {
             return ResponseEntity.internalServerError().build();
         }
     }
-
-
-
-
-    @GetMapping("/profile/{profileId}/profileImage")
-    public ResponseEntity<Image> getProfileImage(@PathVariable Long profileId) {
-        Optional<Image> image = imageRepository.findFirstByProfileIdAndImageType(profileId, "PROFILE_PIC");
-        return image.map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
-    }
-
-    @GetMapping("/profile/{profileId}/bannerImage")
-    public ResponseEntity<Image> getBannerImage(@PathVariable Long profileId) {
-        Optional<Image> image = imageRepository.findFirstByProfileIdAndImageType(profileId, "BANNER");
-        return image.map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
-    }
-
-
-
 }
-
