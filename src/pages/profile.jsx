@@ -55,6 +55,7 @@ function Profile() {
         headers: { "Content-Type": "multipart/form-data" },
       });
       const res = await axios.get(`http://localhost:8080/api/profiles/${profileUserId}`);
+
       setProfile(res.data);
     } catch (err) {
       console.error("Feil ved opplasting av banner:", err);
@@ -71,6 +72,7 @@ function Profile() {
     formData.append("file", file);
     try {
       await axios.put(`http://localhost:8080/api/profiles/${profileUserId}/profile-image`, formData, {
+
         headers: { "Content-Type": "multipart/form-data" },
       });
       const res = await axios.get(`http://localhost:8080/api/profiles/${profileUserId}`);
@@ -125,7 +127,7 @@ function Profile() {
         <>
           <div className="profile-banner" onClick={handleBannerClick}>
             <img
-              src={profile.bannerUrl || "/Banner-placeholder.png"}
+              src={profile.bannerUrl ? `http://localhost:8080${profile.bannerUrl}` : "/Banner-placeholder.png"}
               alt="Profile Banner"
               className="profile-banner-img"
             />
@@ -142,7 +144,7 @@ function Profile() {
             <div className="profile-left">
               <div className="profile-avatar" onClick={handleAvatarClick}>
                 <img
-                  src={profile.profilePicUrl || "/ProfilePic-placeholder.jpg"}
+                  src={profile.profilePicUrl ? `http://localhost:8080${profile.profilePicUrl}` : "/ProfilePic-placeholder.jpg"}
                   alt="Profile Avatar"
                   className="profile-avatar-img"
                 />

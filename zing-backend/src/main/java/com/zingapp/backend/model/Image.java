@@ -1,5 +1,6 @@
 package com.zingapp.backend.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -12,7 +13,6 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Image {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -24,5 +24,17 @@ public class Image {
 
     private LocalDateTime uploadedAt;
 
+    @OneToOne
+    @JsonIgnore
+    @JoinColumn(name = "post_id", referencedColumnName = "id")
+    private Post post;
 
+    @OneToOne
+    @JsonIgnore
+    @JoinColumn(name = "profile_id", referencedColumnName = "id")
+    private Profile profile;
+
+    @Column(name = "image_type")
+    private String imageType; // Brukes for å filtrere / definere forskjell på Post bilde, Profil bilde og banner bilde i databasen (mer oversiktlig for oss)
 }
+
