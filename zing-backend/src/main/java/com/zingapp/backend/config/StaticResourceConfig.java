@@ -10,6 +10,6 @@ public class StaticResourceConfig implements WebMvcConfigurer {
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         registry.addResourceHandler("/uploads/**")
-                .addResourceLocations("file:C:/Users/Adria/zingapp/zing-backend/uploads/");
+                .addResourceLocations("file:/Users/sigurdove/Desktop/zingapp/zingapp/zing-backend/uploads");
     }
 }
