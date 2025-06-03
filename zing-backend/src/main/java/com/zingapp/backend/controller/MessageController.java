@@ -1,5 +1,6 @@
 package com.zingapp.backend.controller;
 
+import com.zingapp.backend.dto.ConversationDTO;
 import com.zingapp.backend.dto.MessageDTO;
 import com.zingapp.backend.model.Message;
 import com.zingapp.backend.model.User;
@@ -11,8 +12,6 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
-
-
 @RestController
 @RequestMapping("/api/messages")
 public class MessageController {
@@ -23,6 +22,7 @@ public class MessageController {
         this.messageService = messageService;
     }
 
+    // POST: Opprett en ny melding
     @PostMapping
     public ResponseEntity<Message> createMessage(@RequestBody @Valid MessageDTO dto) {
         User sender = new User();
@@ -42,8 +42,15 @@ public class MessageController {
         return ResponseEntity.ok(messageService.createMessage(message));
     }
 
+    // GET: Hent alle meldinger i en spesifikk samtale
     @GetMapping("/conversation/{id}")
     public List<Message> getMessagesByConversation(@PathVariable Long id) {
         return messageService.getMessagesByConversationId(id);
+    }
+
+    // GET: Hent samtaleoversikt (nyeste melding per samtale) for en bruker
+    @GetMapping("/conversations")
+    public List<ConversationDTO> getConversationsOverview(@RequestParam Long userId) {
+        return messageService.getConversationsOverview(userId);
     }
 }
