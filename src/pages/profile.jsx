@@ -6,43 +6,43 @@ import Post from "../components/Post";
 import { useParams } from "react-router-dom";
 
 function Profile() {
-    const [posts, setPosts] = useState([]);
-    const [profile, setProfile] = useState(null);
-    const [bioInput, setBioInput] = useState("");
-    const [isEditingBio, setIsEditingBio] = useState(false);
+  const { profileId } = useParams();
+  const [posts, setPosts] = useState([]);
+  const [profile, setProfile] = useState(null);
+  const [bioInput, setBioInput] = useState("");
+  const [isEditingBio, setIsEditingBio] = useState(false);
 
-    const { userId: profileUserId } = useParams(); // hvem sin profil vi ser på
-    const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
-    const loggedInUserId = loggedInUser?.id;
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
+  const userId = user?.id;
 
+  const bannerInputRef = useRef(null);
+  const avatarInputRef = useRef(null);
 
-    const bannerInputRef = useRef(null);
-    const avatarInputRef = useRef(null);
+  const [isFollowing, setIsFollowing] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const [followerCount, setFollowerCount] = useState(0);
 
   useEffect(() => {
-    // Get the correct profile for the logged in user
-    if (!profileUserId) return;
+    if (!profileId) return;
 
-    axios.get(`http://localhost:8080/api/profiles/${profileUserId}`)
-        .then((res) => {
-            setProfile(res.data);
-            fetchFollowerCount();
-        })
-        .catch((err) => console.error("Error while fetching profile:", err));
+    axios.get(`http://localhost:8080/api/profiles/${profileId}`)
+      .then((res) => {
+        setProfile(res.data);
+        fetchFollowerCount();
+      })
+      .catch((err) => console.error("Error while fetching profile:", err));
 
-    if (profileUserId !== loggedInUserId) {
-    axios.get(`http://localhost:8080/api/follow/isFollowing?followerId=${loggedInUserId}&followingId=${profileUserId}`)
+    if (parseInt(profileId) !== userId) {
+      axios.get(`http://localhost:8080/api/follow/isFollowing?followerId=${userId}&followingId=${profileId}`)
         .then(res => setIsFollowing(res.data))
         .catch(err => console.error("Error fetching follow-status:", err));
     }
 
-    axios.get(`http://localhost:8080/posts/details/user/${profileUserId}`)
-        .then((res) => setPosts(res.data))
-        .catch((err) => console.error("Error while fetching posts:", err));
-  }, [profileUserId, loggedInUserId]);
+    axios.get(`http://localhost:8080/posts/details/user/${profileId}`)
+      .then((res) => setPosts(res.data))
+      .catch((err) => console.error("Error while fetching posts:", err));
+  }, [profileId, userId]);
 
-
-  // Change banner function
   const handleBannerClick = () => bannerInputRef.current?.click();
 
   const handleBannerChange = async (e) => {
@@ -51,18 +51,16 @@ function Profile() {
     const formData = new FormData();
     formData.append("file", file);
     try {
-      await axios.put(`http://localhost:8080/api/profiles/${profileUserId}/banner`, formData, {
+      await axios.post(`http://localhost:8080/images/uploadBannerImage?profileId=${profileId}`, formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
-      const res = await axios.get(`http://localhost:8080/api/profiles/${profileUserId}`);
-
+      const res = await axios.get(`http://localhost:8080/api/profiles/${profileId}`);
       setProfile(res.data);
     } catch (err) {
       console.error("Feil ved opplasting av banner:", err);
     }
   };
 
-  // Change avatar function
   const handleAvatarClick = () => avatarInputRef.current?.click();
 
   const handleAvatarChange = async (e) => {
@@ -71,54 +69,43 @@ function Profile() {
     const formData = new FormData();
     formData.append("file", file);
     try {
-      await axios.put(`http://localhost:8080/api/profiles/${profileUserId}/profile-image`, formData, {
-
+      await axios.post(`http://localhost:8080/images/uploadProfileImage?profileId=${profileId}`, formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
-      const res = await axios.get(`http://localhost:8080/api/profiles/${profileUserId}`);
+      const res = await axios.get(`http://localhost:8080/api/profiles/${profileId}`);
       setProfile(res.data);
     } catch (err) {
       console.error("Feil ved opplasting:", err);
     }
   };
 
-  // Function to handle followers
-  const [isFollowing, setIsFollowing] = useState(false);
-  const [hovering, setHovering] = useState(false);
-
   const handleFollow = async () => {
     try {
-        await axios.post(`http://localhost:8080/api/follow/${profileUserId}?followerId=${loggedInUserId}`);
-        setIsFollowing(true);
-        fetchFollowerCount();
+      await axios.post(`http://localhost:8080/api/follow/${profileId}?followerId=${userId}`);
+      setIsFollowing(true);
+      fetchFollowerCount();
     } catch (error) {
-        console.error("Error trying to follow:", error);
+      console.error("Error trying to follow:", error);
     }
   };
 
-    const handleUnfollow = async () => {
-        console.log("Unfollow trykket");
-        try {
-            await axios.delete(`http://localhost:8080/api/follow/${profileUserId}?followerId=${loggedInUserId}`);
-            setIsFollowing(false);
-            fetchFollowerCount();
-        } catch (error) {
-            console.error("Error trying to unfollow:", error);
-        }
-    };
-  // Function to get total followers
-  const [followerCount, setFollowerCount] = useState(0);
+  const handleUnfollow = async () => {
+    try {
+      await axios.delete(`http://localhost:8080/api/follow/${profileId}?followerId=${userId}`);
+      setIsFollowing(false);
+      fetchFollowerCount();
+    } catch (error) {
+      console.error("Error trying to unfollow:", error);
+    }
+  };
 
   const fetchFollowerCount = async () => {
     try {
-        const response = await axios.get(`http://localhost:8080/api/follow/count/${profileUserId}`);
-        setFollowerCount(response.data);
+      const response = await axios.get(`http://localhost:8080/api/follow/count/${profileId}`);
+      setFollowerCount(response.data);
     } catch (err) {
-        console.error("Kunne ikke hente antall følgere:", err);
+      console.error("Kunne ikke hente antall følgere:", err);
     }
-
-
-
   };
 
   return (
@@ -161,14 +148,14 @@ function Profile() {
                 <p className="friends">Followers: {followerCount}</p>
               </div>
               <div>
-                {String(profileUserId) !== String(loggedInUserId) &&  (
-                    <button
-                        onClick={isFollowing ? handleUnfollow : handleFollow}
-                        onMouseEnter={() => setHovering(true)}
-                        onMouseLeave={() => setHovering(false)}
-                    >
-                        {isFollowing ? (hovering ? "Unfollow" : "Followed") : "Follow"}
-                    </button>
+                {String(profileId) !== String(userId) && (
+                  <button
+                    onClick={isFollowing ? handleUnfollow : handleFollow}
+                    onMouseEnter={() => setHovering(true)}
+                    onMouseLeave={() => setHovering(false)}
+                  >
+                    {isFollowing ? (hovering ? "Unfollow" : "Followed") : "Follow"}
+                  </button>
                 )}
               </div>
             </div>
@@ -181,11 +168,11 @@ function Profile() {
                     onChange={(e) => setBioInput(e.target.value)}
                   />
                   <button onClick={() => {
-                    axios.put(`http://localhost:8080/api/profiles/${profileUserId}/bio`, bioInput, {
+                    axios.put(`http://localhost:8080/api/profiles/${profileId}/bio`, bioInput, {
                       headers: { "Content-Type": "text/plain" }
                     }).then(() => {
                       setIsEditingBio(false);
-                      axios.get(`http://localhost:8080/api/profiles/${profileUserId}`)
+                      axios.get(`http://localhost:8080/api/profiles/${profileId}`)
                         .then(res => setProfile(res.data));
                     });
                   }}>
@@ -208,11 +195,11 @@ function Profile() {
 
           <div className="feed-container">
             {posts.length > 0 ? (
-                <Post posts={posts} />
+              <Post posts={posts} />
             ) : (
-                <p className="no-posts-message">
-                    This user doesn't have any posts yed.
-                </p>
+              <p className="no-posts-message">
+                This user doesn't have any posts yet.
+              </p>
             )}
           </div>
         </>
