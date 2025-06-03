@@ -112,7 +112,10 @@ function Profile() {
     <div id="profile">
       {profile ? (
         <>
-          <div className="profile-banner" onClick={handleBannerClick}>
+          <div
+          className={`profile-banner ${String(profileId) === String(userId) ? "editable" : ""}`} 
+          onClick={String(profileId) === String(userId) ? handleBannerClick : undefined}
+          >
             <img
               src={profile.bannerUrl ? `http://localhost:8080${profile.bannerUrl}` : "/Banner-placeholder.png"}
               alt="Profile Banner"
@@ -129,7 +132,10 @@ function Profile() {
 
           <div className="profile-info">
             <div className="profile-left">
-              <div className="profile-avatar" onClick={handleAvatarClick}>
+              <div
+              className={`profile-avatar ${String(profileId) === String(userId) ? "editable" : ""}`}
+              onClick={String(profileId) === String(userId) ? handleAvatarClick : undefined}
+              >
                 <img
                   src={profile.profilePicUrl ? `http://localhost:8080${profile.profilePicUrl}` : "/ProfilePic-placeholder.jpg"}
                   alt="Profile Avatar"
@@ -162,32 +168,41 @@ function Profile() {
 
             <div className="profile-right">
               {isEditingBio ? (
-                <>
-                  <input
-                    value={bioInput}
-                    onChange={(e) => setBioInput(e.target.value)}
-                  />
-                  <button onClick={() => {
-                    axios.put(`http://localhost:8080/api/profiles/${profileId}/bio`, bioInput, {
-                      headers: { "Content-Type": "text/plain" }
-                    }).then(() => {
-                      setIsEditingBio(false);
-                      axios.get(`http://localhost:8080/api/profiles/${profileId}`)
-                        .then(res => setProfile(res.data));
-                    });
-                  }}>
+                String(profileId) === String(userId) && (
+                  <>
+                    <input
+                      value={bioInput}
+                      onChange={(e) => setBioInput(e.target.value)}
+                    />
+                    <button
+                      onClick={() => {
+                        axios.put(`http://localhost:8080/api/profiles/${profileId}/bio`, bioInput, {
+                          headers: { "Content-Type": "text/plain" }
+                      }).then(() => {
+                        setIsEditingBio(false);
+                        axios.get(`http://localhost:8080/api/profiles/${profileId}`)
+                          .then(res => setProfile(res.data));
+                      });
+                    }}
+                  >
                     Lagre
                   </button>
                 </>
+                )
               ) : (
                 <>
                   <p>Bio: {profile.bio}</p>
-                  <button className="edit-bio-btn" onClick={() => {
-                    setIsEditingBio(true);
-                    setBioInput(profile.bio);
-                  }}>
+                  {String(profileId) === String(userId) && (
+                    <button
+                      className="edit-bio-btn"
+                      onClick={() => {
+                        setIsEditingBio(true);
+                        setBioInput(profile.bio);
+                      }}
+                    >
                     Rediger bio
-                  </button>
+                    </button>
+                  )}
                 </>
               )}
             </div>
