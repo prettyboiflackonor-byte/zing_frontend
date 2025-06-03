@@ -1,5 +1,6 @@
 package com.zingapp.backend.service;
 
+import com.zingapp.backend.model.User;
 import com.zingapp.backend.dto.ConversationDTO;
 import com.zingapp.backend.model.Message;
 import com.zingapp.backend.repository.MessageRepository;
@@ -59,16 +60,46 @@ public class MessageService {
                         otherUserId = msg.getSender().getId();
                     }
 
-                    ConversationDTO dto = new ConversationDTO(
+                    return new ConversationDTO(
                             msg.getConversationId(),
                             otherUserName,
                             msg.getContent(),
-                            msg.getTimestamp()
+                            msg.getTimestamp(),
+                            otherUserId
                     );
-                    dto.setOtherUserId(otherUserId);
-                    return dto;
                 })
                 .sorted((a, b) -> b.getLatestTimestamp().compareTo(a.getLatestTimestamp()))
                 .collect(Collectors.toList());
+    }
+
+    public Long getOrCreateConversation(Long userId1, Long userId2) {
+        // Hent meldinger mellom brukerne
+        List<Message> existing = messageRepository.findMessagesBetweenUsers(userId1, userId2);
+
+        if (!existing.isEmpty()) {
+            return existing.get(0).getConversationId();
+        }
+
+        // Opprett ny conversationId
+        Long newConversationId = System.currentTimeMillis();
+
+        // Opprett tom melding for å etablere samtalen
+        Message newMessage = new Message();
+        newMessage.setConversationId(newConversationId);
+
+        User sender = new User();
+        sender.setId(userId1);
+        newMessage.setSender(sender);
+
+        User receiver = new User();
+        receiver.setId(userId2);
+        newMessage.setReceiver(receiver);
+
+        newMessage.setContent("");
+        newMessage.setTimestamp(LocalDateTime.now());
+
+        messageRepository.save(newMessage);
+
+        return newConversationId;
     }
 }

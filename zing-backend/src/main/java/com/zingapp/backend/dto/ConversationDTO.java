@@ -22,10 +22,11 @@ public class ConversationDTO {
     public ConversationDTO() {}
 
     public ConversationDTO(Long conversationId, String otherUserName,
-                           String latestMessage, LocalDateTime latestTimestamp) {
+                           String latestMessage, LocalDateTime latestTimestamp,  Long otherUserId) {
         this.conversationId = conversationId;
         this.otherUserName = otherUserName;
         this.latestMessage = latestMessage;
         this.latestTimestamp = latestTimestamp;
+        this.otherUserId = otherUserId;
     }
 }

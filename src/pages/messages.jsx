@@ -9,16 +9,15 @@ const Messages = () => {
   const [selectedConversation, setSelectedConversation] = useState(null);
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [searchResults, setSearchResults] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // 👤 Hent innlogget bruker én gang øverst
   const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
 
   useEffect(() => {
     const fetchConversations = async () => {
-
-      console.log("Bruker-ID sendt til backend:", loggedInUser?.id);
       try {
         const response = await axios.get('http://localhost:8080/api/conversations', {
           params: { userId: loggedInUser?.id }
@@ -49,6 +48,33 @@ const Messages = () => {
     fetchMessages();
   }, [selectedConversationId]);
 
+  useEffect(() => {
+    const fetchSearchResults = async () => {
+      if (!searchTerm.trim()) {
+        setSearchResults([]);
+        return;
+      }
+
+      try {
+        const response = await axios.get('http://localhost:8080/api/users/search', {
+          params: { query: searchTerm }
+        });
+
+        const existingUserIds = conversations.map(c => c.otherUserId);
+        const filtered = response.data.filter(user =>
+          user.id !== loggedInUser.id &&
+          !existingUserIds.includes(user.id)
+        );
+
+        setSearchResults(filtered);
+      } catch (err) {
+        console.error("Failed to search users", err);
+      }
+    };
+
+    fetchSearchResults();
+  }, [searchTerm, conversations, loggedInUser.id]);
+
   const handleSendMessage = async () => {
     if (!newMessage.trim()) return;
 
@@ -71,6 +97,10 @@ const Messages = () => {
     }
   };
 
+  const filteredConversations = conversations.filter(conv =>
+    conv.otherUserName.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   if (loading) return <div>Loading...</div>;
   if (error) return <div>{error}</div>;
 
@@ -79,19 +109,66 @@ const Messages = () => {
       {!selectedConversationId ? (
         <div className="conversation-list">
           <h2>Conversations</h2>
-          {conversations.map((conv, index) => (
-            <div
-              key={index}
-              className={`conversation-item ${conv.conversationId === selectedConversationId ? 'selected' : ''}`}
-              onClick={() => {
-                setSelectedConversationId(conv.conversationId);
-                setSelectedConversation(conv);
-              }}
-            >
-              <h3>{conv.otherUserName}</h3>
-              <p>{conv.latestMessage}</p>
-            </div>
-          ))}
+
+          <input
+            type="text"
+            placeholder="Søk etter brukere eller samtaler..."
+            className="search-input"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+
+          {filteredConversations.length === 0 && searchResults.length === 0 ? (
+            <p>Ingen treff.</p>
+          ) : (
+            <>
+              {filteredConversations.map((conv, index) => (
+                <div
+                  key={`conv-${index}`}
+                  className={`conversation-item ${conv.conversationId === selectedConversationId ? 'selected' : ''}`}
+                  onClick={() => {
+                    setSelectedConversationId(conv.conversationId);
+                    setSelectedConversation(conv);
+                  }}
+                >
+                  <h3>{conv.otherUserName}</h3>
+                  <p>{conv.latestMessage}</p>
+                </div>
+              ))}
+
+              {searchResults.length > 0 && (
+                <>
+                  <h3>Start ny samtale</h3>
+                  {searchResults.map((user, index) => (
+                    <div
+                      key={`search-${index}`}
+                      className="conversation-item"
+                      onClick={async () => {
+                        try {
+                          const response = await axios.post("http://localhost:8080/api/conversations", {
+                            userId1: loggedInUser.id,
+                            userId2: user.id
+                          });
+
+                          const newConv = response.data;
+                          setConversations(prev => [...prev, newConv]);
+                          setSelectedConversationId(newConv.conversationId);
+                          setSelectedConversation(newConv);
+                          setSearchTerm("");
+                          setSearchResults([]);
+                        } catch (err) {
+                          console.error("Failed to start conversation", err);
+                        }
+                      }}
+                    >
+                      <h3>{user.firstName} {user.lastName}</h3>
+                      <p>Trykk for å starte samtale</p>
+                    </div>
+                  ))}
+                </>
+              )}
+            </>
+          )}
         </div>
       ) : (
         <div className="conversation-messages">
