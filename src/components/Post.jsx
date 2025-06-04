@@ -131,7 +131,7 @@ function Post({ posts }) {
             <div className="comment-input">
               <input
                 type="text"
-                placeholder="Skriv en kommentar..."
+                placeholder="Write a comment..."
                 value={newComments[post.id] || ""}
                 onChange={(e) => handleCommentChange(post.id, e.target.value)}
                 onKeyDown={(e) => handleAddComment(post.id, e)}

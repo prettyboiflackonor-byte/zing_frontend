@@ -1,47 +1,52 @@
 import React, { useState, useEffect, useRef } from "react";
 import axios from "axios";
-import "./post.css";
-import Post from "../components/Post";
+import "./post.css"; 
+import Post from "../components/Post"; 
 
-function Feed() {
-  const [posts, setPosts] = useState([]);
-  const [caption, setCaption] = useState("");
-  const [imageFile, setImageFile] = useState(null);
-  const fileInputRef = useRef(null);
+function Feed() { 
+  const [posts, setPosts] = useState([]); // State for posts
+  const [caption, setCaption] = useState(""); // State for post caption
+  const [imageFile, setImageFile] = useState(null); // State for image file
+  const fileInputRef = useRef(null); // For å nullstille fil-input etter opplasting
 
-  const storedUser = localStorage.getItem("loggedInUser");
-  const userId = storedUser ? JSON.parse(storedUser).id : null;
+  const storedUser = localStorage.getItem("loggedInUser"); // Hent innlogget bruker fra localStorage
+  const userId = storedUser ? JSON.parse(storedUser).id : null; 
 
-  useEffect(() => {
+  useEffect(() => { // Hent posts når komponenten lastes
+    if (!userId) return; // Hvis ingen bruker er logget inn, gjør ingenting (skal ikke kunne skje)
     fetchPosts();
   }, []);
 
-  const fetchPosts = async () => {
+  const fetchPosts = async () => { // Funksjon for å hente posts fra serveren
     try {
-      const response = await axios.get("http://localhost:8080/posts/details");
-      setPosts(response.data);
+      const response = await axios.get("http://localhost:8080/posts/details"); // Endepunkt for å hente alle posts
+      setPosts(response.data);  // Oppdater posts state med data fra serveren
     } catch (error) {
       console.error("Error fetching posts:", error);
     }
   };
 
-  const handlePostSubmit = async () => {
-    if (!caption.trim() && !imageFile) return;
+  const handlePostSubmit = async () => { // Funksjon for å håndtere innsending av nytt post
+    if (!caption.trim() && !imageFile) return; // Hvis caption og bilde er tomt, ikke gjør noe
 
     try {
-      let imageId = null;
+      let imageId = null; // Initialiser imageId som null
 
-      if (imageFile) {
-        const formData = new FormData();
-        formData.append("file", imageFile);
+      if (imageFile) { // Hvis det er et bilde som skal lastes opp
+        const formData = new FormData(); // Opprett FormData for bildeopplasting
+        formData.append("file", imageFile); // Legg til bildet i FormData
 
+        // Send POST-forespørsel for å laste opp bildet
+        // Bruker userId for å knytte bildet til riktig bruker
         const imageUploadRes = await axios.post(`http://localhost:8080/images/upload?profileId=${userId}`, formData, {
           headers: { "Content-Type": "multipart/form-data" },
         });
-
+        // Hvis opplasting er vellykket, hent imageId fra responsen
         imageId = imageUploadRes.data.id;
       }
 
+      // Send POST-forespørsel for å opprette et nytt post
+      // Inkluderer caption, dato, userId og imageId (hvis bilde ble lastet opp)
       await axios.post("http://localhost:8080/posts", {
         caption: caption.trim(),
         date: new Date().toISOString(),
@@ -49,14 +54,18 @@ function Feed() {
         imageId: imageId,
       });
 
+      // Nullstill caption og imageFile etter vellykket opplasting
       setCaption("");
       setImageFile(null);
       if (fileInputRef.current) {
         fileInputRef.current.value = null;
       }
-
+      
+      // Hent oppdaterte poster etter opplastingen
       fetchPosts();
     } catch (err) {
+  // Håndter feil ved opplasting av post
+  // Logg feilen og vis en alert til brukeren
   console.error("Feil ved opplasting av post:", err);
 
   if (err.response && err.response.status === 413) {
@@ -68,6 +77,9 @@ function Feed() {
 
   };
 
+  // Render komponenten i Feed
+  // Inkluderer en boks for å lage nye innlegg
+  // Viser også listen over posts ved å bruke Post-komponenten
   return (
     <div className="feed-container">
       <div className="create-post">
@@ -89,7 +101,7 @@ function Feed() {
           </button>
         </div>
       </div>
-
+      
       <Post posts={posts} />
     </div>
   );

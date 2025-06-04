@@ -99,9 +99,20 @@
 .image-card {
     display: flex;
     flex-direction: column;
-    align-items: center;
     border-bottom: 1px;
 }
+
+.image-card .caption {
+    font-size: 20px;
+    margin-top: 5px;
+    margin-left: 5%;
+    margin-right: 5%;
+    text-align: left; 
+    max-width: 500px;
+    font-weight: normal;
+    padding: 10px;
+}
+
 
 
 .image-card img {
@@ -170,6 +181,7 @@
 
 .comment-text {
     font-size: 14px;
+    font-weight: normal;
 }
 
 .comment-input {
