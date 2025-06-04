@@ -101,7 +101,7 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public List<PostResponseDTO> getPostsByUserID(Long userId) {
-        List<Post> posts = postRepository.findByUserId(userId);
+        List<Post> posts = postRepository.findByUserIdOrderByDateDesc(userId);
         List<PostResponseDTO> result = new ArrayList<>();
 
         // Hent bruker og profil én gang siden userId er lik for alle postene
