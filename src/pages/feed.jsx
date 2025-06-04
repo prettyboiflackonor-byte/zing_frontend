@@ -57,8 +57,15 @@ function Feed() {
 
       fetchPosts();
     } catch (err) {
-      console.error("Feil ved opplasting av post:", err);
-    }
+  console.error("Feil ved opplasting av post:", err);
+
+  if (err.response && err.response.status === 413) {
+    alert("Filen er for stor!");
+  } else {
+    alert("Noe gikk galt under opplastingen. Vennligst prøv igjen senere.");
+  }
+}
+
   };
 
   return (
