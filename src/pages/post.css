@@ -85,8 +85,49 @@
 .feed-sidebar {
     display: flex;
     align-items: center;
-    margin-bottom: 10px;
+    justify-content: space-between;
+    position: relative;
 }
+
+.sidebar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-button {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #333;
+}
+
+.dropdown-content {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 4px;
+    z-index: 999;
+    border-radius: 5px;
+}
+
+.delete-post {
+    background: none;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px; 
+    padding: 1px 0px; 
+    border-radius: 10px;
+}
+
 
 .Profilepic {
     width: 60px;
@@ -112,6 +153,7 @@
     font-weight: normal;
     padding: 10px;
 }
+
 
 
 

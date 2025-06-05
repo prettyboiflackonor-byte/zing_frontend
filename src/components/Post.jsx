@@ -3,11 +3,12 @@ import axios from 'axios';
 import '../pages/post.css';
 import '../pages/profile.jsx';
 
-function Post({ posts }) {
+function Post({ posts, fetchPosts }) {
   const [likeCounts, setLikeCounts] = useState({});
   const [likedPosts, setLikedPosts] = useState({});
   const [comments, setComments] = useState({});
   const [newComments, setNewComments] = useState({});
+  const [activeDropdown, setActiveDropdown] = useState(null);
 
   const storedUser = localStorage.getItem("loggedInUser");
   const userId = storedUser ? JSON.parse(storedUser).id : null;
@@ -73,22 +74,57 @@ function Post({ posts }) {
         console.error("Feil ved sending av kommentar:", err);
       }
     }
+
+    
   };
+
+  const handleDelete = async (postId) => {
+  try {
+    await axios.delete(`http://localhost:8080/posts/${postId}/user/${userId}`);
+    fetchPosts();
+  } catch (err) {
+    console.error("Feil ved sletting av post:", err);
+  }
+};
+
+
+const toggleDropdown = (postId) => {
+  if (activeDropdown === postId) {
+    setActiveDropdown(null);
+  } else {
+    setActiveDropdown(postId);
+  }
+};
+
+
 
   return (
     <div id="post">
       {posts.map((post) => (
         <div key={post.id} className="post">
           <div className="feed-sidebar">
-            <img
-              src={post.profilePicUrl ? `http://localhost:8080${post.profilePicUrl}` : "/ProfilePic-placeholder.jpg"}
-              alt="Profile Pic"
-              className="Profilepic"
-            />
+  <div className="sidebar-left">
+    <img
+      src={post.profilePicUrl ? `http://localhost:8080${post.profilePicUrl}` : "/ProfilePic-placeholder.jpg"}
+      alt="Profile Pic"
+      className="Profilepic"
+    />
+    <h3>{post.firstName} {post.lastName}</h3>
+  </div>
+  {post.userId === userId && (
+    <div className="dropdown">
+      <button className="dropdown-button" onClick={() => toggleDropdown(post.id)}>
+        &#8942; 
+      </button>
+      {activeDropdown === post.id && (
+        <div className="dropdown-content">
+          <button className="delete-post" onClick={() => handleDelete(post.id)}>Delete</button>
+        </div>
+      )}
+    </div>
+  )}
+</div>
 
-
-            <h3>{post.firstName} {post.lastName}</h3>
-          </div>
 
           <div className="image-card">
             <div className="caption">{post.caption}</div>

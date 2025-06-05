@@ -101,8 +101,8 @@ function Feed() {
           </button>
         </div>
       </div>
-      
-      <Post posts={posts} />
+
+      <Post posts={posts} fetchPosts={fetchPosts} />
     </div>
   );
 }
