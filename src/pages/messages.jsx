@@ -38,15 +38,16 @@ const Messages = () => {
     const fetchMessages = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:8080/api/conversations/${selectedConversationId}`
-        );
-        setMessages(response.data);
-      } catch (err) {
-        setError("Failed to fetch messages");
-      }
-    };
-    fetchMessages();
-  }, [selectedConversationId]);
+        `http://localhost:8080/api/conversations/conversation/${selectedConversationId}`
+      );
+      console.log("RESPONS FRA SERVER:", response.data); // Viktig!
+      setMessages(Array.isArray(response.data) ? response.data : []);
+    } catch (err) {
+      console.error("FEIL VED HENTING AV MELDINGER", err);
+    }
+  };
+  fetchMessages();
+}, [selectedConversationId]);
 
   useEffect(() => {
     const fetchSearchResults = async () => {
@@ -91,14 +92,14 @@ const Messages = () => {
       const response = await axios.get(
         `http://localhost:8080/api/conversations/${selectedConversationId}`
       );
-      setMessages(response.data);
+      setMessages(Array.isArray(response.data) ? response.data : []);
     } catch (err) {
       console.error("Failed to send message", err);
     }
   };
 
-  const filteredConversations = conversations.filter(conv =>
-    conv.otherUserName.toLowerCase().includes(searchTerm.toLowerCase())
+    const filteredConversations = conversations.filter(conv =>
+    (conv.otherUserName ?? '').toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   if (loading) return <div>Loading...</div>;
@@ -154,6 +155,7 @@ const Messages = () => {
                           setConversations(prev => [...prev, newConv]);
                           setSelectedConversationId(newConv.conversationId);
                           setSelectedConversation(newConv);
+                          setMessages([]); // ← Tøm meldingslista eksplisitt
                           setSearchTerm("");
                           setSearchResults([]);
                         } catch (err) {
@@ -185,7 +187,7 @@ const Messages = () => {
           <h2>{selectedConversation?.otherUserName}</h2>
 
           <div className="message-scroll">
-            {messages.map((msg, index) => (
+            {Array.isArray(messages) && messages.map((msg, index) => (
               <div key={index} className="message-item">
                 <div className="avatar-circle">
                   {msg.sender?.firstName?.charAt(0)}

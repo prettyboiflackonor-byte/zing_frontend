@@ -27,7 +27,8 @@ public class MessageService {
 
     // Henter alle meldinger i en gitt samtale
     public List<Message> getMessagesByConversationId(Long conversationId) {
-        return messageRepository.findByConversationId(conversationId);
+        List<Message> messages = messageRepository.findByConversationId(conversationId);
+        return messages != null ? messages : new ArrayList<>();
     }
 
     // Henter en oversikt over samtaler for en gitt bruker (brukes i conversation-listen)
@@ -72,34 +73,52 @@ public class MessageService {
                 .collect(Collectors.toList());
     }
 
-    public Long getOrCreateConversation(Long userId1, Long userId2) {
-        // Hent meldinger mellom brukerne
+    public ConversationDTO createConversation(Long userId1, Long userId2) {
+        // Sjekk om samtale finnes fra før
         List<Message> existing = messageRepository.findMessagesBetweenUsers(userId1, userId2);
 
+        Message latest;
+
         if (!existing.isEmpty()) {
-            return existing.get(0).getConversationId();
+            // Bruk nyeste eksisterende melding
+            latest = existing.stream()
+                    .max(Comparator.comparing(Message::getTimestamp))
+                    .orElse(existing.getFirst());
+        } else {
+            // Opprett ny samtale (med tom melding og ny conversationId)
+            Long newConversationId = System.currentTimeMillis();
+
+            Message newMessage = new Message();
+            newMessage.setConversationId(newConversationId);
+            newMessage.setContent("");
+            newMessage.setTimestamp(LocalDateTime.now());
+
+            User sender = new User();
+            sender.setId(userId1);
+            newMessage.setSender(sender);
+
+            User receiver = new User();
+            receiver.setId(userId2);
+            newMessage.setReceiver(receiver);
+
+            latest = messageRepository.save(newMessage);
         }
 
-        // Opprett ny conversationId
-        Long newConversationId = System.currentTimeMillis();
+        // Sett riktig brukerinfo i samtaleoversikten
+        Long otherUserId = latest.getSender().getId().equals(userId1)
+                ? latest.getReceiver().getId()
+                : latest.getSender().getId();
 
-        // Opprett tom melding for å etablere samtalen
-        Message newMessage = new Message();
-        newMessage.setConversationId(newConversationId);
+        String otherUserName = latest.getSender().getId().equals(userId1)
+                ? latest.getReceiver().getFirstName()
+                : latest.getSender().getFirstName();
 
-        User sender = new User();
-        sender.setId(userId1);
-        newMessage.setSender(sender);
-
-        User receiver = new User();
-        receiver.setId(userId2);
-        newMessage.setReceiver(receiver);
-
-        newMessage.setContent("");
-        newMessage.setTimestamp(LocalDateTime.now());
-
-        messageRepository.save(newMessage);
-
-        return newConversationId;
+        return new ConversationDTO(
+                latest.getConversationId(),
+                otherUserName,
+                latest.getContent(),
+                latest.getTimestamp(),
+                otherUserId
+        );
     }
 }
