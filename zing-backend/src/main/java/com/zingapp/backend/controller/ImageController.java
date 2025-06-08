@@ -4,6 +4,8 @@ import com.zingapp.backend.model.Image;
 import com.zingapp.backend.model.Profile;
 import com.zingapp.backend.repository.ImageRepository;
 import com.zingapp.backend.repository.ProfileRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -22,6 +24,7 @@ public class ImageController {
 
     private final ImageRepository imageRepository;  //Injections
     private final ProfileRepository profileRepository;
+    private static final Logger logger = LoggerFactory.getLogger(ImageController.class);
 
     public ImageController(ImageRepository imageRepository, ProfileRepository profileRepository) {
         this.imageRepository = imageRepository;
@@ -99,7 +102,7 @@ public class ImageController {
             return ResponseEntity.ok(savedImage);
 
         } catch (IOException e) {
-            e.printStackTrace();
+            logger.error("Failed to upload image", e);
             return ResponseEntity.internalServerError().build();
         }
     }
@@ -146,7 +149,7 @@ public class ImageController {
             return ResponseEntity.ok(savedImage);
 
         } catch (IOException e) {
-            e.printStackTrace();
+            logger.error("Failed to upload image", e);
             return ResponseEntity.internalServerError().build();
         }
     }
