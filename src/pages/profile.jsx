@@ -27,6 +27,11 @@ function Profile() {
   const [hovering, setHovering] = useState(false);
   const [followerCount, setFollowerCount] = useState(0);
 
+  // Condition to change the users name
+  const [editNameMode, setEditNameMode] = useState(false);
+  const [firstNameInput, setFirstNameInput] = useState("");
+  const [lastNameInput, setLastNameInput] = useState("");
+
   // Fetches profile data, followerstatus and the profiles posts whenever profileId or userId changes
   useEffect(() => {
     if (!profileId) return;
@@ -119,6 +124,33 @@ function Profile() {
     }
   };
 
+  // Function to change the users name
+  const handleSaveName = async () => {
+    try {
+      const updatedProfile = { 
+        firstName: firstNameInput, 
+        lastName: lastNameInput 
+      };
+      await axios.put(`http://localhost:8080/api/profiles/${profileId}/name`, updatedProfile, {
+        headers: { "Content-Type": "application/json" }
+      });
+      // Updating the profile after saving new vaule:
+      const res = await axios.get(`http://localhost:8080/api/profiles/${profileId}`);
+      setProfile(res.data);
+
+      // Updating localStorage so the navbar shows the correct updated name
+      localStorage.setItem("loggedInUser", JSON.stringify({
+        ...user,
+        firstName: firstNameInput,
+        lastName: lastNameInput
+      }));
+
+      setEditNameMode(false);
+    } catch (err) {
+      console.error("Error updating name:", err);
+    }
+  };
+
   // This is where the profile renders with images and information with editable sections for the logged-in user
   return (
     <div id="profile">
@@ -172,6 +204,38 @@ function Profile() {
               <div>
                 <h1>{profile.firstName} {profile.lastName}</h1>
                 <p className="friends">Followers: {followerCount}</p>
+              </div>
+
+              {/* Update the user's firstname and lastname */}
+              <div>
+                {editNameMode ? (
+                  <>
+                    <input
+                      value={firstNameInput}
+                      onChange={(e) => setFirstNameInput(e.target.value)}
+                      placeholder="First name"
+                    />
+                    <input
+                      value={lastNameInput}
+                      onChange={(e) => setLastNameInput(e.target.value)}
+                      placeholder="Last name"
+                    />
+                    <button onClick={handleSaveName}>Save</button>
+                    <button onClick={() => setEditNameMode(false)}>Cancel</button>
+                  </>
+                ) : (
+                  <>
+                    {String(profileId) === String(userId) && (
+                      <button onClick={() => {
+                        setFirstNameInput(profile.firstName || "");
+                        setLastNameInput(profile.lastName || "");
+                        setEditNameMode(true);
+                      }}>
+                        Edit name
+                      </button>
+                    )}
+                  </>
+                )}
               </div>
 
               {/* Follow/Unfollow-button, only shown when viewing another profile */}

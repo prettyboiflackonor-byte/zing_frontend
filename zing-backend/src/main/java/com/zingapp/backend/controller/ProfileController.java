@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/profiles")
@@ -41,5 +42,14 @@ public class ProfileController {
     @PutMapping("/{id}/bio")
     public ResponseEntity<Profile> updateBio(@PathVariable Long id, @RequestBody String newBio) {
         return ResponseEntity.ok(profileService.updateBio(id, newBio));
+    }
+
+    // Update users name on profile
+    @PutMapping("/{id}/name")
+    public ResponseEntity<?> updateName(@PathVariable Long id, @RequestBody Map<String, String> names) {
+        String firstName = names.get("firstName");
+        String lastName = names.get("lastName");
+        profileService.updateName(id, firstName, lastName);
+        return ResponseEntity.ok().build();
     }
 }

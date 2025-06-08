@@ -27,7 +27,6 @@ public class UserService {
             profile.setBio("");
             profile.setProfileImage(null);
             profile.setBannerImage(null);
-            profile.setFriends(0);
 
             // Lagrer profil til bruker
             user.setProfile(profile);

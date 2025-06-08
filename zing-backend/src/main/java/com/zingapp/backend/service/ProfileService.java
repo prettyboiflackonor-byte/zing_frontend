@@ -44,7 +44,6 @@ public class ProfileService {
         ProfileDTO dto = new ProfileDTO();
         dto.setId(profile.getId());
         dto.setBio(profile.getBio());
-        dto.setFriends(profile.getFriends());
 
         // Hent User direkte fra Profile
         if (profile.getUser() != null) {
@@ -78,5 +77,13 @@ public class ProfileService {
 
         profile.setBannerImage(image);
         return profileRepository.save(profile);
+    }
+
+    public void updateName(Long id, String firstName, String lastName) {
+        Profile profile = profileRepository.findById(id).orElseThrow();
+        User user = profile.getUser();
+        user.setFirstName(firstName);
+        user.setLastName(lastName);
+        userRepository.save(user);
     }
 }
