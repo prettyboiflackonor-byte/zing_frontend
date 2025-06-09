@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import axios from "axios";
-import "../assets/profile.css";
-import "./post.css";
+import "../assets/CSS/profile.css";
+import "../assets/CSS/post.css";
 import Post from "../components/Post";
 import { useParams } from "react-router-dom";
 

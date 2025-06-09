@@ -1,15 +1,14 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
 import reportWebVitals from './reportWebVitals';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 import Login from "./pages/login";
 import Feed from "./pages/feed";
-import Uploads from "./pages/uploads";
+import Uploads from "./components/uploads";
 import Profile from "./pages/profile";
 import Messages from "./pages/messages";
-import Layout from "./pages/Layout";
+import Layout from "./components/Layout";
 import PrivateRoute from './components/PrivateRouting';
 
 function App() {

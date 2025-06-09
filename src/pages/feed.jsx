@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import axios from "axios";
-import "./post.css"; 
+import "../assets/CSS/post.css"; 
 import Post from "../components/Post"; 
 
 function Feed() { 

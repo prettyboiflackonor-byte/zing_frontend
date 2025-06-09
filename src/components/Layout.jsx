@@ -1,12 +1,8 @@
 import React from "react";
 import { Outlet, Link, useNavigate } from "react-router-dom";
-import logo from '../components/ZingLogo_smol2.jpg';
-import home from '../pages/home.png';
-import logout from'../pages/logout.png';
-import messages from'../pages/message.png';
-import profile from'../pages/user.png';
-import './Layout.css';
-import UserSearch from "../components/UserSearch"; // DENNE R CHAT
+import logo from '../assets/Images/ZingLogo_smol2.jpg';
+import '../assets/CSS/Layout.css';
+import UserSearch from "./UserSearch"; // DENNE R CHAT
 
 
 function Layout() {
