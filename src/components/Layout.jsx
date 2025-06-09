@@ -2,7 +2,7 @@ import React from "react";
 import { Outlet, Link, useNavigate } from "react-router-dom";
 import logo from '../assets/Images/ZingLogo_smol2.jpg';
 import '../assets/CSS/Layout.css';
-import UserSearch from "./UserSearch"; // DENNE R CHAT
+import UserSearch from "./UserSearch"; 
 
 
 function Layout() {
