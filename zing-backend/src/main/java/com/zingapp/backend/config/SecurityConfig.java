@@ -14,7 +14,7 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable()) // Deaktiver CSRF for API
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/**", "/images/**", "/uploads/**").permitAll() // Åpne alle /api/**-kall
+                        .requestMatchers("/**").permitAll() // Åpne alle /api/**-kall
                         .anyRequest().authenticated()           // Eventuelle andre ruter krever login
                 )
                 .httpBasic(Customizer.withDefaults());      // Evt. for å la Basic Auth være aktivert
