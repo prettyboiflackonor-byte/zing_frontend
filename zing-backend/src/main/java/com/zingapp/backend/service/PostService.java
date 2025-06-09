@@ -10,4 +10,6 @@ public interface PostService {
     Post createPost(PostDTO dto);
     List<PostResponseDTO> getAllPosts();
     List<PostResponseDTO> getPostsByUserID(Long userID);
+
+    void deletePost(Long postId, Long userId);
 }

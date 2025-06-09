@@ -12,7 +12,7 @@ public class StaticResourceConfig implements WebMvcConfigurer {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        // Peker på ../uploads relativt fra zing-backend (som kjører backend)
+        // Peker på ../uploads uten å ha en hardkodet path, så den kan kjøres på alle pc'er
         Path uploadDir = Paths.get("../uploads");
         String uploadPath = "file:" + uploadDir.toAbsolutePath().toString() + "/";
 

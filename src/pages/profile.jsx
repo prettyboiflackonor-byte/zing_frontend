@@ -124,6 +124,13 @@ function Profile() {
     }
   };
 
+  const fetchPosts = () => { //Trenger denne for å kunne slette poster i Profile siden
+  axios.get(`http://localhost:8080/posts/details/user/${profileId}`)
+    .then((res) => setPosts(res.data))
+    .catch((err) => console.error("Error while fetching posts:", err));
+};
+
+
   // Function to change the users name
   const handleSaveName = async () => {
     try {
@@ -301,7 +308,7 @@ function Profile() {
           {/* Posts section */}
           <div className="feed-container">
             {posts.length > 0 ? (
-              <Post posts={posts} />
+              <Post posts={posts} fetchPosts={fetchPosts}/>
             ) : (
               <p className="no-posts-message">
                 This user doesn't have any posts yet.

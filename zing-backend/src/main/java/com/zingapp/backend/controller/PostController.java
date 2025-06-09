@@ -27,6 +27,15 @@ public class PostController {
         return ResponseEntity.ok(savedPost);
     }
 
+    @DeleteMapping("/{postId}/user/{userId}")
+    public ResponseEntity<Void> deletePost(
+            @PathVariable Long postId,
+            @PathVariable Long userId) {
+        postService.deletePost(postId, userId);
+        return ResponseEntity.noContent().build();
+    }
+
+
     // Hent alle innlegg med brukerinfo og profilbilde
     @GetMapping("/details")
     public ResponseEntity<List<PostResponseDTO>> getAllPostDetails() {
