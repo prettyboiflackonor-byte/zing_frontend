@@ -126,7 +126,7 @@ const Messages = () => {
           />
 
           {filteredConversations.length === 0 && searchResults.length === 0 ? (
-            <p>Ingen treff.</p>
+            <p>Ingen samtaler enda</p>
           ) : (
             <>
               {filteredConversations.map((conv, index) => (
@@ -139,7 +139,7 @@ const Messages = () => {
                   }}
                 >
                   <h3>{conv.otherUserName}</h3>
-                  <p>{conv.latestMessage ? conv.latestMessage : "Test for å se om melding vises"}</p>
+                  <p>{conv.latestMessage ? conv.latestMessage : "Zing!"}</p>
 
                 </div>
               ))}
@@ -159,6 +159,9 @@ const Messages = () => {
                           });
 
                           const newConv = response.data;
+
+                          newConv.otherUserName = `${user.firstName} ${user.lastName}`;
+                          
                           setConversations(prev => [...prev, newConv]);
                           setSelectedConversationId(newConv.conversationId);
                           setSelectedConversation(newConv);

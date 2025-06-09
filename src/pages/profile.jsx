@@ -124,13 +124,6 @@ function Profile() {
     }
   };
 
-  const fetchPosts = () => { //Trenger denne for å kunne slette poster i Profile siden
-  axios.get(`http://localhost:8080/posts/details/user/${profileId}`)
-    .then((res) => setPosts(res.data))
-    .catch((err) => console.error("Error while fetching posts:", err));
-};
-
-
   // Function to change the users name
   const handleSaveName = async () => {
     try {
@@ -156,6 +149,13 @@ function Profile() {
     } catch (err) {
       console.error("Error updating name:", err);
     }
+  };
+
+  // Function to fetch posts for the profile and able to delete them
+  const fetchPosts = () => { 
+  axios.get(`http://localhost:8080/posts/details/user/${profileId}`)
+    .then((res) => setPosts(res.data))
+    .catch((err) => console.error("Error while fetching posts:", err));
   };
 
   // This is where the profile renders with images and information with editable sections for the logged-in user
