@@ -7,6 +7,7 @@ import com.zingapp.backend.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,6 +24,7 @@ public class UserController {
 
     @Autowired
     private UserRepository userRepository;
+    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     @PostMapping("/register")
     public ResponseEntity<?> registerUser(@RequestBody User user) {
@@ -34,13 +36,13 @@ public class UserController {
         }
     }
 
-    // 🔐 Login-endepunkt
+    // Login-endepunkt
     @PostMapping("/login")
     public ResponseEntity<?> loginUser(@RequestBody User user) {
         Optional<User> existingUser = userRepository.findByEmail(user.getEmail());
 
         if (existingUser.isPresent() &&
-                existingUser.get().getPassword().equals(user.getPassword())) {
+                passwordEncoder.matches(user.getPassword(), existingUser.get().getPassword())) {
 
             User u = existingUser.get();
             UserDTO dto = new UserDTO(u.getId(), u.getFirstName(), u.getLastName(), u.getEmail(), u.getGender());

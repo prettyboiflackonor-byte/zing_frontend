@@ -13,7 +13,6 @@ public class ProfileDTO {
     private String bio;
     private String profilePicUrl;
     private String bannerUrl;
-    private int friends;
     private String firstName;
     private String lastName;
     private String email;
