@@ -1,0 +1,54 @@
+.user-search-container { /* dette er chatt, se igjen og fiks man */ 
+  position: absolute;
+  top: 13px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;          /* Øk fra 40% til 60% */
+  max-width: 500px;     /* Øk max bredde */
+  z-index: 1000;
+}
+
+.ZingSearch {
+  width: 100%;
+  padding: 10px 24px;   /* Litt større padding for tykkere søkefelt */
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  outline: none;
+  transition: all 0.3s ease;
+  font-family: 'Radio Canada';
+  text-align: left;
+  font-size: 16px;
+}
+
+.ZingSearch:focus {
+  border-color: #ffb451;
+  box-shadow: 0 0 5px rgba(177, 119, 1, 0.5);
+}
+
+.search-dropdown {
+  position: absolute;
+  top: 100%; /* Rett under søkefeltet */
+  left: 0;
+  width: 100%; /* Samme bredde som søkefeltet */
+  background-color: white;
+  border: 1px solid #ccc;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  max-height: 200px;
+  overflow-y: auto;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  z-index: 1001;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.search-dropdown li {
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.search-dropdown li:hover {
+  background-color: #f0f0f0;
+}

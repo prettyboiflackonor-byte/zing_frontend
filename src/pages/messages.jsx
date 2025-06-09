@@ -1,58 +1,236 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 import './messages.css';
-
-// Generating random names and messages
-const generateRandomMessages = () => {
-  const names = ["John Doe", "Jane Smith", "Paul Brown", "Emily White", "Chris Green", "Megan Lee", "Tom Harris", "Sarah King", "Mike Johnson", "Linda Davis"];
-  const messages = [
-    "Hey, how are you?", "Let's catch up soon!", "I have some updates for you.", "Are you free this weekend?", "Just checking in!",
-    "Got some exciting news!", "How’s everything going?", "We need to talk soon.", "Hope you're doing well!", "Long time no see!",
-    "Can we meet tomorrow?", "Any plans for the weekend?", "Let's grab a coffee soon.", "Miss our chats!", "What’s new with you?",
-    "I’m in the city today, let’s hang out!", "Any thoughts on the project?", "Let me know when you’re free.", "Can you call me later?", "Check your email when you can!"
-  ];
-  const randomMessages = [];
-
-  for (let i = 0; i < 20; i++) {
-    const sender = names[Math.floor(Math.random() * names.length)];
-    const message = messages[Math.floor(Math.random() * messages.length)];
-    const time = `${Math.floor(Math.random() * 4) + 1} hours ago`; // Random time between 1 and 4 hours ago
-    randomMessages.push({ sender, message, time });
-  }
-
-  return randomMessages;
-};
+import './conversations.css';
 
 const Messages = () => {
-  const [searchQuery, setSearchQuery] = useState("");
-  const messages = generateRandomMessages();
+  const [conversations, setConversations] = useState([]);
+  const [selectedConversationId, setSelectedConversationId] = useState(null);
+  const [selectedConversation, setSelectedConversation] = useState(null);
+  const [messages, setMessages] = useState([]);
+  const [newMessage, setNewMessage] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [searchResults, setSearchResults] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  const filteredMessages = messages.filter((msg) =>
-    msg.sender.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    msg.message.toLowerCase().includes(searchQuery.toLowerCase())
+  const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+
+  useEffect(() => {
+    const fetchConversations = async () => {
+      try {
+        const response = await axios.get('http://localhost:8080/api/conversations', {
+          params: { userId: loggedInUser?.id }
+        });
+        setConversations(response.data);
+        setLoading(false);
+      } catch (err) {
+        setError("Failed to fetch conversations");
+        setLoading(false);
+      }
+    };
+    fetchConversations();
+  }, [loggedInUser?.id]);
+
+  useEffect(() => {
+    if (!selectedConversationId) return;
+
+    const fetchMessages = async () => {
+      try {
+        const response = await axios.get(
+        `http://localhost:8080/api/conversations/conversation/${selectedConversationId}`
+      );
+      console.log("RESPONS FRA SERVER:", response.data); // Viktig!
+      setMessages(Array.isArray(response.data) ? response.data : []);
+    } catch (err) {
+      console.error("FEIL VED HENTING AV MELDINGER", err);
+    }
+  };
+  fetchMessages();
+}, [selectedConversationId]);
+
+  useEffect(() => {
+    const fetchSearchResults = async () => {
+      if (!searchTerm.trim()) {
+        setSearchResults([]);
+        return;
+      }
+
+      try {
+        const response = await axios.get('http://localhost:8080/api/users/search', {
+          params: { query: searchTerm }
+        });
+
+        const existingUserIds = conversations.map(c => c.otherUserId);
+        const filtered = response.data.filter(user =>
+          user.id !== loggedInUser.id &&
+          !existingUserIds.includes(user.id)
+        );
+
+        setSearchResults(filtered);
+      } catch (err) {
+        console.error("Failed to search users", err);
+      }
+    };
+
+    fetchSearchResults();
+  }, [searchTerm, conversations, loggedInUser.id]);
+
+  const handleSendMessage = async () => {
+    if (!newMessage.trim()) return;
+
+    try {
+      await axios.post("http://localhost:8080/api/messages", {
+        conversationId: selectedConversationId,
+        content: newMessage,
+        senderUserId: loggedInUser?.id,
+        receiverUserId: selectedConversation.otherUserId
+      });
+
+      setNewMessage("");
+
+      // refresh på nyeste meldinger så det ikke står en tom boks første gang
+      const conversationsResponse = await axios.get('http://localhost:8080/api/conversations', {
+        params: { userId: loggedInUser?.id }
+      });
+      setConversations(conversationsResponse.data);
+
+      const response = await axios.get(
+        `http://localhost:8080/api/conversations/${selectedConversationId}`
+      );
+      setMessages(Array.isArray(response.data) ? response.data : []);
+    } catch (err) {
+      console.error("Failed to send message", err);
+    }
+  };
+
+    const filteredConversations = conversations.filter(conv =>
+    (conv.otherUserName ?? '').toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  if (loading) return <div>Loading...</div>;
+  if (error) return <div>{error}</div>;
 
   return (
     <div id="messages">
-      <div className="messages-header">
-        <input
-          type="text"
-          placeholder="Search messages..."
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          className="search-bar"
-        />
-      </div>
-      <div className="message-list">
-        {filteredMessages.map((msg, index) => (
-          <div key={index} className="message-item">
-            <div className="message-content">
-              <h3>{msg.sender}</h3>
-              <p>{msg.message}</p>
-              <small>{msg.time}</small>
-            </div>
+      {!selectedConversationId ? (
+        <div className="conversation-list">
+          <h2>Conversations</h2>
+
+          <input
+            type="text"
+            placeholder="Søk etter brukere eller samtaler..."
+            className="search-input"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+
+          {filteredConversations.length === 0 && searchResults.length === 0 ? (
+            <p>Ingen treff.</p>
+          ) : (
+            <>
+              {filteredConversations.map((conv, index) => (
+                <div
+                  key={`conv-${index}`}
+                  className={`conversation-item ${conv.conversationId === selectedConversationId ? 'selected' : ''}`}
+                  onClick={() => {
+                    setSelectedConversationId(conv.conversationId);
+                    setSelectedConversation(conv);
+                  }}
+                >
+                  <h3>{conv.otherUserName}</h3>
+                  <p>{conv.latestMessage ? conv.latestMessage : "Test for å se om melding vises"}</p>
+
+                </div>
+              ))}
+
+              {searchResults.length > 0 && (
+                <>
+                  <h3>Start ny samtale</h3>
+                  {searchResults.map((user, index) => (
+                    <div
+                      key={`search-${index}`}
+                      className="conversation-item"
+                      onClick={async () => {
+                        try {
+                          const response = await axios.post("http://localhost:8080/api/conversations", {
+                            userId1: loggedInUser.id,
+                            userId2: user.id
+                          });
+
+                          const newConv = response.data;
+                          setConversations(prev => [...prev, newConv]);
+                          setSelectedConversationId(newConv.conversationId);
+                          setSelectedConversation(newConv);
+                          setMessages([]); // ← Tøm meldingslista eksplisitt
+                          setSearchTerm("");
+                          setSearchResults([]);
+                        } catch (err) {
+                          console.error("Failed to start conversation", err);
+                        }
+                      }}
+                    >
+                      <h3>{user.firstName} {user.lastName}</h3>
+                      <p>Trykk for å starte samtale</p>
+                    </div>
+                  ))}
+                </>
+              )}
+            </>
+          )}
+        </div>
+      ) : (
+        <div className="conversation-messages">
+          <button
+            className="back-button"
+            onClick={() => {
+              setSelectedConversationId(null);
+              setSelectedConversation(null);
+            }}
+          >
+            ← Tilbake
+          </button>
+
+          <h2>{selectedConversation?.otherUserName}</h2>
+
+          <div className="message-scroll">
+            {Array.isArray(messages) && messages.map((msg, index) => (
+              <div key={index} className="message-item">
+                <div className="avatar-circle">
+                  {msg.sender?.firstName?.charAt(0)}
+                </div>
+                <div className="message-content">
+                  <h3>
+                    {msg.sender
+                      ? `${msg.sender.firstName} ${msg.sender.lastName}`
+                      : "Unknown"}
+                  </h3>
+                  <p>{msg.content}</p>
+                  <small>
+                    {new Date(msg.timestamp).toLocaleTimeString([], {
+                      hour: '2-digit',
+                      minute: '2-digit'
+                    })}
+                  </small>
+                </div>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+
+          <div className="message-input-container">
+            <input
+              type="text"
+              placeholder="Skriv en melding..."
+              value={newMessage}
+              onChange={(e) => setNewMessage(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') handleSendMessage();
+              }}
+            />
+            <button onClick={handleSendMessage}>Send</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -2,14 +2,16 @@ package com.zingapp.backend.service;
 
 import com.zingapp.backend.dto.PostDTO;
 import com.zingapp.backend.dto.PostResponseDTO;
+import com.zingapp.backend.model.Image;
 import com.zingapp.backend.model.Post;
-import com.zingapp.backend.repository.ImageRepository;
-import com.zingapp.backend.repository.PostRepository;
-import com.zingapp.backend.repository.ProfileRepository;
-import com.zingapp.backend.repository.UserRepository;
+import com.zingapp.backend.repository.*;
+import com.zingapp.backend.repository.CommentsRepository;
+import com.zingapp.backend.repository.LikesRepository;
 import com.zingapp.backend.model.User;
 import com.zingapp.backend.model.Profile;
 import java.util.ArrayList;
+
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -21,13 +23,18 @@ public class PostServiceImpl implements PostService {
     private final ImageRepository imageRepository;
     private final UserRepository userRepository;
     private final ProfileRepository profileRepository;
+    private final CommentsRepository commentsRepository;
+    private final LikesRepository likesRepository;
 
     public PostServiceImpl(PostRepository postRepository, ImageRepository imageRepository,
-                           UserRepository userRepository, ProfileRepository profileRepository) {
+                           UserRepository userRepository, ProfileRepository profileRepository,
+                           CommentsRepository commentsRepository, LikesRepository likesRepository) {
         this.postRepository = postRepository;
         this.imageRepository = imageRepository;
         this.userRepository = userRepository;
         this.profileRepository = profileRepository;
+        this.commentsRepository = commentsRepository;
+        this.likesRepository = likesRepository;
     }
 
     @Override
@@ -101,7 +108,7 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public List<PostResponseDTO> getPostsByUserID(Long userId) {
-        List<Post> posts = postRepository.findByUserId(userId);
+        List<Post> posts = postRepository.findByUserIdOrderByDateDesc(userId);
         List<PostResponseDTO> result = new ArrayList<>();
 
         // Hent bruker og profil én gang siden userId er lik for alle postene
@@ -137,4 +144,33 @@ public class PostServiceImpl implements PostService {
 
         return result;
     }
+
+    @Override
+    @Transactional
+    public void deletePost(Long postId, Long userId) {
+        Post post = postRepository.findById(postId)
+                .orElseThrow(() -> new RuntimeException("Post not found"));
+
+        if (!post.getUserId().equals(userId)) {
+            throw new RuntimeException("User not authorized to delete this post");
+        }
+
+        // Slett koblingen til image
+        if (post.getImage() != null) {
+            Image image = post.getImage();
+            post.setImage(null);
+            postRepository.save(post); // oppdaterer Posten sånn at Hibernate ikke tror relasjonen fortsatt finnes
+            imageRepository.delete(image);
+        }
+
+
+        // Slett kommentarer og likes
+        commentsRepository.deleteByPost_Id(postId);
+        likesRepository.deleteByPost_Id(postId);
+
+        // Slett posten til slutt
+        postRepository.deleteById(postId);
+    }
+
+
 }

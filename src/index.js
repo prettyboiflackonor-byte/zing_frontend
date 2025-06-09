@@ -26,7 +26,7 @@ function App() {
           >
           <Route path="/feed" element={<Feed />} />
           <Route path="/uploads" element={<Uploads />} />
-          <Route path="/profile" element={<Profile />} />
+          <Route path="/profile/:profileId" element={<Profile />} />
           <Route path="/messages" element={<Messages />} />
         </Route>
 

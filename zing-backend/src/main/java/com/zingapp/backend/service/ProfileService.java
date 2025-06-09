@@ -1,10 +1,12 @@
 package com.zingapp.backend.service;
 
-import com.zingapp.backend.model.Image;
 import com.zingapp.backend.dto.ProfileDTO;
-import com.zingapp.backend.repository.ImageRepository;
+import com.zingapp.backend.model.Image;
 import com.zingapp.backend.model.Profile;
+import com.zingapp.backend.model.User;
+import com.zingapp.backend.repository.ImageRepository;
 import com.zingapp.backend.repository.ProfileRepository;
+import com.zingapp.backend.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -16,11 +18,15 @@ public class ProfileService {
 
     private final ProfileRepository profileRepository;
     private final ImageRepository imageRepository;
+    private final UserRepository userRepository; // <-- Ny injeksjon
 
     @Autowired
-    public ProfileService(ProfileRepository profileRepository, ImageRepository imageRepository) {
+    public ProfileService(ProfileRepository profileRepository,
+                          ImageRepository imageRepository,
+                          UserRepository userRepository) { // <-- Oppdatert konstruktør
         this.profileRepository = profileRepository;
         this.imageRepository = imageRepository;
+        this.userRepository = userRepository;
     }
 
     public List<Profile> getAllProfiles() {
@@ -38,7 +44,13 @@ public class ProfileService {
         ProfileDTO dto = new ProfileDTO();
         dto.setId(profile.getId());
         dto.setBio(profile.getBio());
-        dto.setFriends(profile.getFriends());
+
+        // Hent User direkte fra Profile
+        if (profile.getUser() != null) {
+            dto.setFirstName(profile.getUser().getFirstName());
+            dto.setLastName(profile.getUser().getLastName());
+            dto.setEmail(profile.getUser().getEmail());
+        }
 
         Optional<Image> profilePic = imageRepository.findFirstByProfileIdAndImageType(profileId, "PROFILE_PIC");
         Optional<Image> bannerPic = imageRepository.findFirstByProfileIdAndImageType(profileId, "BANNER");
@@ -56,8 +68,6 @@ public class ProfileService {
         return profileRepository.save(profile);
     }
 
-
-    // Update banner
     public Profile updateBanner(Long id, Long imageId) {
         Profile profile = profileRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Profile not found"));
@@ -69,5 +79,11 @@ public class ProfileService {
         return profileRepository.save(profile);
     }
 
-
+    public void updateName(Long id, String firstName, String lastName) {
+        Profile profile = profileRepository.findById(id).orElseThrow();
+        User user = profile.getUser();
+        user.setFirstName(firstName);
+        user.setLastName(lastName);
+        userRepository.save(user);
+    }
 }

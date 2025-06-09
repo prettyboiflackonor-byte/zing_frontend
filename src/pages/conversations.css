@@ -1,0 +1,53 @@
+/* conversations.css */
+
+#messages .conversation-list {
+    padding: 10px;
+  }
+  
+  #messages .conversation-item {
+    background-color: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-left: 4px solid transparent;
+  }
+  
+  #messages .conversation-item:hover {
+    background-color: #f9f9f9;
+    border-left: 4px solid #ffb451;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  #messages .conversation-item h3 {
+    margin: 0 0 5px 0;
+    font-size: 18px;
+    color: #333;
+  }
+  
+  #messages .conversation-item p {
+    margin: 0;
+    color: #666;
+    font-size: 15px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .search-input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.search-input:focus {
+  border-color: #ffb451;
+  box-shadow: 0 0 5px rgba(255, 180, 81, 0.5);
+}
