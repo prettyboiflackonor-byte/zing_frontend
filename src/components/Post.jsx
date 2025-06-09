@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import '../pages/post.css';
+import '../assets/CSS/post.css';
 import '../pages/profile.jsx';
 
 function Post({ posts, fetchPosts }) {

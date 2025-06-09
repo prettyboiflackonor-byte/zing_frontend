@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import './messages.css';
-import './conversations.css';
+import '../assets/CSS/messages.css';
+import '../assets/CSS/conversations.css';
 
 const Messages = () => {
   const [conversations, setConversations] = useState([]);

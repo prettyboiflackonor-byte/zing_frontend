@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-import "./uploads.css";
+import "../assets/CSS/uploads.css";
 
 const useUploads = () => {
   const [image, setImage] = useState(null);

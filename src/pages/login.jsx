@@ -1,7 +1,7 @@
 import axios from "axios";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "../assets/login.css";
+import "../assets/CSS/login.css";
 
 const Login = () => {
   const [loginEmail, setLoginEmail] = useState("");

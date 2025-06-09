@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react"; // HELE ER COPY PASTE AV CHAT, SE IGJENNOM 
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import "./UserSearch.css"; // Vi lager stil etterpå
+import "../assets/CSS/UserSearch.css"; 
 
 function UserSearch() {
   const [query, setQuery] = useState("");
