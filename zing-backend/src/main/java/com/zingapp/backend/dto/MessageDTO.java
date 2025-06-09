@@ -28,12 +28,4 @@ public class MessageDTO {
 
     private UserDTO sender;
     private UserDTO receiver;
-
-    public MessageDTO(Long conversationId, String content, Long senderUserId, Long receiverUserId, LocalDateTime timestamp) {
-        this.conversationId = conversationId;
-        this.content = content;
-        this.senderUserId = senderUserId;
-        this.receiverUserId = receiverUserId;
-        this.timestamp = timestamp;
-    }
 }

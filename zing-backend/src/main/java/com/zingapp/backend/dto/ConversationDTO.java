@@ -19,8 +19,6 @@ public class ConversationDTO {
 
     private Long otherUserId;
 
-    public ConversationDTO() {}
-
     public ConversationDTO(Long conversationId, String otherUserName,
                            String latestMessage, LocalDateTime latestTimestamp,  Long otherUserId) {
         this.conversationId = conversationId;

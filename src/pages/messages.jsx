@@ -89,6 +89,12 @@ const Messages = () => {
 
       setNewMessage("");
 
+      // refresh på nyeste meldinger så det ikke står en tom boks første gang
+      const conversationsResponse = await axios.get('http://localhost:8080/api/conversations', {
+        params: { userId: loggedInUser?.id }
+      });
+      setConversations(conversationsResponse.data);
+
       const response = await axios.get(
         `http://localhost:8080/api/conversations/${selectedConversationId}`
       );
@@ -133,7 +139,8 @@ const Messages = () => {
                   }}
                 >
                   <h3>{conv.otherUserName}</h3>
-                  <p>{conv.latestMessage}</p>
+                  <p>{conv.latestMessage ? conv.latestMessage : "Test for å se om melding vises"}</p>
+
                 </div>
               ))}
 

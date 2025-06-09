@@ -44,7 +44,7 @@ public class MessageController {
 
     // GET: Hent alle meldinger i en spesifikk samtale
     @GetMapping("/conversation/{id}")
-    public List<Message> getMessagesByConversation(@PathVariable Long id) {
+    public List<MessageDTO> getMessagesByConversation(@PathVariable Long id) {
         return messageService.getMessagesByConversationId(id);
     }
 

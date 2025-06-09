@@ -2,7 +2,7 @@ package com.zingapp.backend.controller;
 
 import com.zingapp.backend.dto.ConversationDTO;
 import com.zingapp.backend.dto.CreateConversationRequest;
-import com.zingapp.backend.model.Message;
+import com.zingapp.backend.dto.MessageDTO;
 import com.zingapp.backend.service.MessageService;
 import org.springframework.web.bind.annotation.*;
 
@@ -30,4 +30,16 @@ public class ConversationController {
     public ConversationDTO createConversation(@RequestBody CreateConversationRequest request) {
         return messageService.createConversation(request.getUserId1(), request.getUserId2());
     }
+
+    @GetMapping("/conversation/{conversationId}")
+    public List<MessageDTO> getMessagesByConversationId(@PathVariable Long conversationId) {
+        return messageService.getMessagesByConversationId(conversationId);
+    }
+
+    @GetMapping("/{conversationId}")
+    public List<MessageDTO> getMessages(@PathVariable Long conversationId) {
+        return messageService.getMessagesByConversationId(conversationId);
+    }
+
+
 }
