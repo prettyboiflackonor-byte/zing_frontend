@@ -112,7 +112,7 @@ public class MessageService {
             Long newConversationId = System.currentTimeMillis();
             Message newMessage = new Message();
             newMessage.setConversationId(newConversationId);
-            newMessage.setContent("");
+            newMessage.setContent("Zing!");
             newMessage.setTimestamp(LocalDateTime.now());
 
             User sender = new User();
