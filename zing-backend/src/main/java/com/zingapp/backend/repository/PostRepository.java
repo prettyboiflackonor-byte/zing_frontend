@@ -16,6 +16,9 @@ public interface PostRepository extends JpaRepository<Post, Long> {
     @Query("SELECT p FROM Post p ORDER BY p.date DESC")
     List<Post> findAllOrderedByDateDesc();
 
+    //sorterer postene fra en bruker
+    List<Post> findByUserIdOrderByDateDesc(Long userId);
+
 }
 
 
