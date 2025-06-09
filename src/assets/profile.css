@@ -21,7 +21,7 @@
 }
 
 #profile .profile-banner.editable:hover::after {
-    content: "Rediger";
+    content: "Edit";
     position: absolute;
     top: 50%;
     left: 50%;
@@ -81,7 +81,7 @@
 
 
 #profile .profile-avatar.editable:hover::after {
-    content: "Rediger";
+    content: "Edit";
     position: absolute;
     top: 50%;
     left: 50%;
