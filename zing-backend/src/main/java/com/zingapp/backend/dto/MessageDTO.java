@@ -4,15 +4,14 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
-@Setter
+import java.time.LocalDateTime;
+
 @Getter
-@Data
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class MessageDTO {
 
-    // Setters
-    // Getters
     @NotNull
     private Long conversationId;
 
@@ -25,4 +24,8 @@ public class MessageDTO {
     @NotNull
     private Long receiverUserId;
 
+    private LocalDateTime timestamp;
+
+    private UserDTO sender;
+    private UserDTO receiver;
 }

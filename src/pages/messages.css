@@ -1,66 +1,137 @@
-/* General styles */
+body {
+  background-color: #fef9f4;
+  font-family: Arial, sans-serif;
+}
 
-#messages body {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-  
-  #messages .messages-page {
-    margin-left:0px; /* Prevent overlap with sidebar */
-    padding: 10px;
-  }
-  
-  #messages .messages-header {
-    margin-bottom: 20px;
-  }
-  
-  #messages .search-bar {
-    outline: none;
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 16px;
-  }
+/* Container */
+#messages {
+  padding: 20px;
+}
 
-#messages .search-bar:focus {
-    border-color: #ffb451;
-    box-shadow: 0 0 5px rgba(177, 119, 1, 0.5);
-  }
-  
-  #messages .message-list {
-    margin-top: 20px;
-  }
-  
-  #messages .message-item {
-    display: flex;
-    align-items: center;
-    background-color: #f9f9f9;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  }
+/* Samtaleoversikt */
+.conversation-list {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 15px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
 
-#messages .message-item:hover {
-    background-color: #f4f4f4;
-    border-color: #ffb451;
-    box-shadow: 0 0 5px rgba(177, 119, 1, 0.5);
+.conversation-item {
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  background-color: #f8f8f8;
+  transition: all 0.2s ease-in-out;
+}
 
-  }
-  
-  #messages .message-content h3 {
-    margin: 0;
-    font-size: 18px;
-  }
-  
-  #messages .message-content p {
-    font-size: 16px;
-    color: #555;
-  }
-  
-  #messages .message-content small {
-    color: #888;
-    font-size: 14px;
-  }
+.conversation-item:hover {
+  background-color: #ffeccc;
+}
+
+.conversation-item.selected {
+  background-color: #ffe8c7;
+  font-weight: bold;
+}
+
+/* Tilbake-knapp */
+.back-button {
+  background-color: #ffb451;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 20px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.back-button:hover {
+  background-color: #e6a139;
+}
+
+/* Meldingsvisning */
+.conversation-messages {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.message-scroll {
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.message-item {
+  display: flex;
+  align-items: flex-start;
+  background-color: #ffffff;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease-in-out;
+}
+
+.message-input-container {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid #ddd;
+  background-color: #f9f9f9;
+}
+
+.message-input-container input {
+  flex: 1;
+  padding: 8px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.message-input-container button {
+  margin-left: 8px;
+  padding: 8px 16px;
+  font-size: 1rem;
+  background-color: #ffb451;
+  color: white;
+  border: none;
+  border-radius: 4px;
+}
+
+.message-item:hover {
+  background-color: #fff5e0;
+}
+
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  background-color: #ffb451;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+/* Tekst */
+.message-content h3 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+}
+
+.message-content p {
+  font-size: 15px;
+  color: #444;
+  margin: 0 0 6px 0;
+}
+
+.message-content small {
+  color: #888;
+  font-size: 13px;
+}
