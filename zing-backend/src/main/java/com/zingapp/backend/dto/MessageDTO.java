@@ -28,4 +28,7 @@ public class MessageDTO {
 
     private UserDTO sender;
     private UserDTO receiver;
+
+    private String senderProfilePicUrl;
+    private String receiverProfilePicUrl;
 }
