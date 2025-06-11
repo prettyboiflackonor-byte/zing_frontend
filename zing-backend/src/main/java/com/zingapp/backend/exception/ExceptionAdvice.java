@@ -17,6 +17,7 @@ public class ExceptionAdvice {
         response.setHeader("Access-Control-Allow-Origin", "http://localhost:3000");
         response.setContentType("application/json");
         response.getWriter().write("{\"message\":\"Image is too large.\"}!\"}");
+
     }
 }
 

@@ -74,7 +74,7 @@ function Profile() {
   } catch (err) {
     console.error("Feil ved opplasting av banner:", err);
     if (err.response && err.response.status === 413) {
-      alert("Picture is too big, must be under 1MB!");
+      alert("Picture is too big, must be under 5MB!");
     } else {
       alert("Something went wrong during the upload. Please try again later.");
     }
@@ -99,7 +99,7 @@ function Profile() {
   } catch (err) {
     console.error("Feil ved opplasting av profilbilde:", err);
     if (err.response && err.response.status === 413) {
-      alert("Picture is too big, must be under 1MB!");
+      alert("Picture is too big, must be under 5MB!");
     } else {
       alert("Something went wrong during the upload. Please try again later.");
     }
