@@ -60,40 +60,52 @@ function Profile() {
   // Function to handle Banner
   const handleBannerClick = () => bannerInputRef.current?.click();
 
-  const handleBannerChange = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const formData = new FormData();
-    formData.append("file", file);
-    try {
-      await axios.post(`http://localhost:8080/images/uploadBannerImage?profileId=${profileId}`, formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
-      const res = await axios.get(`http://localhost:8080/api/profiles/${profileId}`);
-      setProfile(res.data);
-    } catch (err) {
-      console.error("Feil ved opplasting av banner:", err);
+ const handleBannerChange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const formData = new FormData();
+  formData.append("file", file);
+  try {
+    await axios.post(`http://localhost:8080/images/uploadBannerImage?profileId=${profileId}`, formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+    const res = await axios.get(`http://localhost:8080/api/profiles/${profileId}`);
+    setProfile(res.data);
+  } catch (err) {
+    console.error("Feil ved opplasting av banner:", err);
+    if (err.response && err.response.status === 413) {
+      alert("Picture is too big!");
+    } else {
+      alert("Something went wrong during the upload. Please try again later.");
     }
-  };
+  }
+};
+
 
   // Function to handle Avatar
   const handleAvatarClick = () => avatarInputRef.current?.click();
 
-  const handleAvatarChange = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const formData = new FormData();
-    formData.append("file", file);
-    try {
-      await axios.post(`http://localhost:8080/images/uploadProfileImage?profileId=${profileId}`, formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
-      const res = await axios.get(`http://localhost:8080/api/profiles/${profileId}`);
-      setProfile(res.data);
-    } catch (err) {
-      console.error("Feil ved opplasting:", err);
+ const handleAvatarChange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const formData = new FormData();
+  formData.append("file", file);
+  try {
+    await axios.post(`http://localhost:8080/images/uploadProfileImage?profileId=${profileId}`, formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+    const res = await axios.get(`http://localhost:8080/api/profiles/${profileId}`);
+    setProfile(res.data);
+  } catch (err) {
+    console.error("Feil ved opplasting av profilbilde:", err);
+    if (err.response && err.response.status === 413) {
+      alert("Picture is too big!");
+    } else {
+      alert("Something went wrong during the upload. Please try again later.");
     }
-  };
+  }
+};
+
 
   // Function to handle Follow
   const handleFollow = async () => {

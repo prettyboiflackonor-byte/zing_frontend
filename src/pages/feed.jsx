@@ -66,12 +66,12 @@ function Feed() {
     } catch (err) {
   // Håndter feil ved opplasting av post
   // Logg feilen og vis en alert til brukeren
-  console.error("Feil ved opplasting av post:", err);
+  console.error("Uploading error:", err);
 
   if (err.response && err.response.status === 413) {
-    alert("Filen er for stor!");
+    alert("File is to big!");
   } else {
-    alert("Noe gikk galt under opplastingen. Vennligst prøv igjen senere.");
+    alert("Something went wrong during the upload. Please try again later.");
   }
 }
 
@@ -83,23 +83,26 @@ function Feed() {
   return (
     <div className="feed-container">
       <div className="create-post">
-        <h3>Lag innlegg</h3>
+        <h3>Post something here</h3>
         <textarea
-          placeholder="Legg ut en Zing..."
+          placeholder="Post a Zing..."
           value={caption}
           onChange={(e) => setCaption(e.target.value)}
         />
-        <div className="post-actions">
-          <input
-            type="file"
-            accept="image/*"
-            onChange={(e) => setImageFile(e.target.files[0])}
-            ref={fileInputRef}
-          />
-          <button className="post-btn" onClick={handlePostSubmit}>
-            Post
-          </button>
-        </div>
+<div className="post-actions">
+  <div style={{ display: 'inline-flex', alignItems: 'center' }}>
+    <input
+      type="file"
+      accept="image/*"
+      onChange={(e) => setImageFile(e.target.files[0])}
+      ref={fileInputRef}
+    />
+    {imageFile && <p style={{ margin: 0 }}>image chosen</p>}
+  </div>
+  <button className="post-btn" onClick={handlePostSubmit}>
+    Post
+  </button>
+</div>
       </div>
 
       <Post posts={posts} fetchPosts={fetchPosts} />
