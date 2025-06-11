@@ -29,7 +29,7 @@ public class Image {
     @JoinColumn(name = "post_id", referencedColumnName = "id")
     private Post post;
 
-    @OneToOne
+    @ManyToOne
     @JsonIgnore
     @JoinColumn(name = "profile_id", referencedColumnName = "id")
     private Profile profile;
