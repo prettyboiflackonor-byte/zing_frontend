@@ -15,10 +15,10 @@ const useUploads = () => {
     input.onchange = (event) => {
       const file = event.target.files[0];
       if (file) {
-        console.log("Bilde valgt:", file.name);
+        console.log("Image chosen:", file.name);
         setImage(file);
       } else {
-        console.log("Ingen fil valgt");
+        console.log("No file selected");
         setImage(null);
       }
     };
@@ -26,7 +26,7 @@ const useUploads = () => {
   };
 
   const addText = () => {
-    console.log("Åpner tekstfelt");
+    console.log("Opening textfield");
     setShowTextBox(true);
   };
 
@@ -35,10 +35,10 @@ const useUploads = () => {
   };
 
   const upload = async () => {
-    console.log("Upload-funksjonen ble kalt");
+    console.log("Upload-Function was called");
 
     if (text.trim() === "" && !image) {
-      alert("Legg til tekst eller bilde før du kan publisere!");
+      alert("Add text or a picture before you post a Zing!");
       return;
     }
 
@@ -48,7 +48,7 @@ const useUploads = () => {
 
     if (image) {
       formData.append("image", image);
-      console.log("Legger ved bilde:", image.name);
+      console.log("Adding picture:", image.name);
     }
 
     // Debug: logg alle felt
@@ -70,7 +70,7 @@ const useUploads = () => {
       setShowTextBox(false);
     } catch (error) {
       console.error("Upload failed:", error);
-      alert("Noe gikk galt med opplastingen.");
+      alert("Something went wrong uploading.");
     }
   };
 

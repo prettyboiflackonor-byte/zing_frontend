@@ -161,6 +161,8 @@
     border-radius: 10px;
     margin-top: 10px;
     object-fit: contain; 
+    display: block;
+    margin: 10px auto 0 auto;
 }
 
 .image-separator { 
