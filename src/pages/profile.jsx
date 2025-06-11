@@ -4,6 +4,9 @@ import "../assets/CSS/profile.css";
 import "../assets/CSS/post.css";
 import Post from "../components/Post";
 import { useParams } from "react-router-dom";
+import profilePicPlaceholder from "../assets/Images/ProfilePic-placeholder.jpg";
+import bannerPlaceholder from "../assets/Images/Banner-placeholder.png";
+
 
 function Profile() {
   // Fetch profileId from URL to fetch the correct data for the profile
@@ -170,7 +173,7 @@ function Profile() {
           onClick={String(profileId) === String(userId) ? handleBannerClick : undefined}
           >
             <img
-              src={profile.bannerUrl ? `http://localhost:8080${profile.bannerUrl}` : "/Banner-placeholder.png"}
+              src={profile.bannerUrl ? `http://localhost:8080${profile.bannerUrl}` : bannerPlaceholder}
               alt="Profile Banner"
               className="profile-banner-img"
             />
@@ -193,7 +196,7 @@ function Profile() {
               onClick={String(profileId) === String(userId) ? handleAvatarClick : undefined}
               >
                 <img
-                  src={profile.profilePicUrl ? `http://localhost:8080${profile.profilePicUrl}` : "/ProfilePic-placeholder.jpg"}
+                  src={profile.profilePicUrl ? `http://localhost:8080${profile.profilePicUrl}` : profilePicPlaceholder}
                   alt="Profile Avatar"
                   className="profile-avatar-img"
                 />

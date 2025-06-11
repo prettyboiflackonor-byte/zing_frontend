@@ -40,10 +40,10 @@ const Messages = () => {
         const response = await axios.get(
         `http://localhost:8080/api/conversations/conversation/${selectedConversationId}`
       );
-      console.log("RESPONS FRA SERVER:", response.data); // Viktig!
+      console.log("RESPONSE FROM SERVER:", response.data); 
       setMessages(Array.isArray(response.data) ? response.data : []);
     } catch (err) {
-      console.error("FEIL VED HENTING AV MELDINGER", err);
+      console.error("Error fetching messages", err);
     }
   };
   fetchMessages();
@@ -119,14 +119,14 @@ const Messages = () => {
 
           <input
             type="text"
-            placeholder="Søk etter brukere eller samtaler..."
+            placeholder="Search for users or conversations..."
             className="search-input"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
 
           {filteredConversations.length === 0 && searchResults.length === 0 ? (
-            <p>Ingen samtaler enda</p>
+            <p>No conversations started yet!</p>
           ) : (
             <>
               {filteredConversations.map((conv, index) => (
@@ -146,7 +146,7 @@ const Messages = () => {
 
               {searchResults.length > 0 && (
                 <>
-                  <h3>Start ny samtale</h3>
+                  <h3>Start a new conversation</h3>
                   {searchResults.map((user, index) => (
                     <div
                       key={`search-${index}`}
@@ -165,7 +165,7 @@ const Messages = () => {
                           setConversations(prev => [...prev, newConv]);
                           setSelectedConversationId(newConv.conversationId);
                           setSelectedConversation(newConv);
-                          setMessages([]); // ← Tøm meldingslista eksplisitt
+                          setMessages([]); 
                           setSearchTerm("");
                           setSearchResults([]);
                         } catch (err) {
@@ -174,7 +174,7 @@ const Messages = () => {
                       }}
                     >
                       <h3>{user.firstName} {user.lastName}</h3>
-                      <p>Trykk for å starte samtale</p>
+                      <p>Press to start conversation</p>
                     </div>
                   ))}
                 </>
@@ -191,7 +191,7 @@ const Messages = () => {
               setSelectedConversation(null);
             }}
           >
-            ← Tilbake
+            ← Back
           </button>
 
           <h2>{selectedConversation?.otherUserName}</h2>
@@ -223,7 +223,7 @@ const Messages = () => {
           <div className="message-input-container">
             <input
               type="text"
-              placeholder="Skriv en melding..."
+              placeholder="Write a message..."
               value={newMessage}
               onChange={(e) => setNewMessage(e.target.value)}
               onKeyDown={(e) => {

@@ -1,11 +1,11 @@
-import React from "react"; // ren chat, fiks dette mannen. 
+import React from "react"; 
 import { Navigate } from "react-router-dom";
 
 function PrivateRoute({ children }) {
   // Hent bruker fra localStorage
   const user = JSON.parse(localStorage.getItem("loggedInUser"));
 
-  // Hvis bruker finnes, vis barna (beskyttede sider)
+  // Hvis bruker finnes, vis alle andre sider (child)
   if (user) {
     return children;
   }
