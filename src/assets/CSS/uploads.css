@@ -96,3 +96,10 @@
   font-size: 1.5rem;
   font-weight: bold;
 }
+
+
+input[type="file"] {
+  color: transparent;   /* Skjuler filnavnet */
+  width: 150px;         /* Juster bredden om nødvendig */
+}
+
