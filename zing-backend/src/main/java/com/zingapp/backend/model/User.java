@@ -35,7 +35,7 @@ public class User {
     private Profile profile;
 
     public User() {
-        // Tom konstruktør kreves av JPA, for en eller annen grunn (må finne ut)
+        // Tom konstruktør kreves av JPA.
     }
 
 

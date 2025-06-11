@@ -23,13 +23,17 @@ const Login = () => {
 
         //  Lagre innlogget bruker i localStorage
       localStorage.setItem("loggedInUser", JSON.stringify(response.data));
+
+      // Logg i consolen for å se om brukeren klarte å logge seg inn
+      console.log("User signed in");
   
-      // Hvis login er OK, gÃ¥ til feed
+      // Hvis login er OK, gå til feed
       console.log("Login OK:", response.data);
       navigate("/feed");
   
     } catch (error) {
-      console.error("Login FEIL:", error.response?.data || error.message);
+      console.error("Login FAILED:", error.response?.data || error.message);
+      console.log("Invalid credentials")
       alert("Login failed: " + (error.response?.data || "Unknown error"));
     }
   };
@@ -80,7 +84,7 @@ const Login = () => {
   };
 
 return (
-  <div id="login">
+  <div id="login"> 
     <main className="main-content">
       <div className="form-wrapper">
         <div className="signup-form">
@@ -105,6 +109,7 @@ return (
         </div>   
         
     <div className="divider">or</div>
+
 
     <div className="registration-form">
       <h2>Create Account</h2>

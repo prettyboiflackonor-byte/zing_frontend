@@ -1,7 +1,7 @@
 import React from "react"; 
 import { Navigate } from "react-router-dom";
 
-function PrivateRoute({ children }) {
+function PrivateRoute({ children }) { // Funkjson for å gjemme alle andre siden, hvis man ikke er en bruker hos Zinb
   // Hent bruker fra localStorage
   const user = JSON.parse(localStorage.getItem("loggedInUser"));
 
