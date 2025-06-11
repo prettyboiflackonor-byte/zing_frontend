@@ -6,18 +6,18 @@ import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 
-@Configuration
+@Configuration // gjør at ting kan snakke sammen med hverandre uten å måtte ha passord
 public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(csrf -> csrf.disable()) // Deaktiver CSRF for API
+                .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/**").permitAll() // Åpne alle /api/**-kall
-                        .anyRequest().authenticated()           // Eventuelle andre ruter krever login
+                        .anyRequest().authenticated()
                 )
-                .httpBasic(Customizer.withDefaults());      // Evt. for å la Basic Auth være aktivert
+                .httpBasic(Customizer.withDefaults());
         return http.build();
     }
 }

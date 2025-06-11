@@ -53,7 +53,7 @@ public class UserController {
         }
     }
 
-    @GetMapping("/search") // dette er ren chat, se over og fikd
+    @GetMapping("/search")
     public ResponseEntity<List<UserDTO>> searchUsers(@RequestParam String query) {
         List<User> allUsers = userRepository.findAll();
 

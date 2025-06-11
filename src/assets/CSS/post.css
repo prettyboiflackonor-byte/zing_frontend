@@ -145,9 +145,7 @@
 
 .image-card .caption {
     font-size: 20px;
-    margin-top: 5px;
-    margin-left: 5%;
-    margin-right: 5%;
+    margin: 0;
     text-align: left; 
     max-width: 500px;
     font-weight: normal;
@@ -181,11 +179,13 @@
     border-radius: 20px;
     cursor: pointer;
     transition: background-color 0.3s ease;
-    width: 55px;
+    width: auto; /* endra til auto fra 55 */
+    min-width: 55px; /* endrer knappen */
     height: 30px;
     font-size: 13px;
     text-align: center;
-}
+} 
+
 
 .post .like-count{
     margin-left: 10px;
