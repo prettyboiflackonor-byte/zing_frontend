@@ -98,12 +98,13 @@ function Feed() {
       ref={fileInputRef}
     />
   </div>
+
   <button className="post-btn" onClick={handlePostSubmit}>
     Post
   </button>
+
 </div>
       </div>
-
       <Post posts={posts} fetchPosts={fetchPosts} />
     </div>
   );

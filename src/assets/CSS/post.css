@@ -150,6 +150,8 @@
     max-width: 500px;
     font-weight: normal;
     padding: 10px;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
 }
 
 
@@ -225,6 +227,8 @@
 .comment-text {
     font-size: 14px;
     font-weight: normal;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
 }
 
 .comment-input {

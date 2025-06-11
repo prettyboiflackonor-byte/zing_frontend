@@ -74,6 +74,8 @@ body {
   margin-bottom: 12px;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
   transition: all 0.2s ease-in-out;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .message-input-container {
