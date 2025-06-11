@@ -117,7 +117,6 @@ const Messages = () => {
 
           <input
             type="text"
-            placeholder="Search for users or conversations..."
             placeholder="Find users or conversations..."
             className="search-input"
             value={searchTerm}
@@ -138,9 +137,7 @@ const Messages = () => {
                   }}
                 >
                   <h3>{conv.otherUserName}</h3>
-                  <p>{conv.latestMessage ? conv.latestMessage : "Zing!"}</p>
-
-                  <p>{conv.latestMessage ? conv.latestMessage : "Ingen meldinger enda."}</p>
+                  <p>{conv.latestMessage ? conv.latestMessage : "Zing!"}</p> 
                 </div>
               ))}
 
@@ -204,7 +201,7 @@ const Messages = () => {
                 <div className="avatar-circle">
                   {msg.senderProfilePicUrl || msg.sender?.profilePicUrl ? (
                     <img
-                      src={msg.senderProfilePicUrl ?? msg.sender?.profilePicUrl}
+                      src={`http://localhost:8080${msg.senderProfilePicUrl}` ?? msg.sender?.profilePicUrl}
                       alt={`${msg.sender?.firstName ?? "User"} ${msg.sender?.lastName ?? ""}`}
                       className="avatar-image"
                     />

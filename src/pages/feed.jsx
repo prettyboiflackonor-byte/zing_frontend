@@ -69,7 +69,7 @@ function Feed() {
   console.error("Uploading error:", err);
 
   if (err.response && err.response.status === 413) {
-    alert("File too big, must be under 6MB ");
+    alert("File too big, must be under 1MB ");
   } else {
     alert("Something went wrong during the upload. Please try again later.");
   }
