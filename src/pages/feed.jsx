@@ -69,7 +69,7 @@ function Feed() {
   console.error("Feil ved opplasting av post:", err);
 
   if (err.response && err.response.status === 413) {
-    alert("Filen er for stor!");
+    alert("File too big, must be under 6MB ");
   } else {
     alert("Noe gikk galt under opplastingen. Vennligst prøv igjen senere.");
   }
