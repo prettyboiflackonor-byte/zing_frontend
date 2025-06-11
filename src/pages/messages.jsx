@@ -38,16 +38,15 @@ const Messages = () => {
     const fetchMessages = async () => {
       try {
         const response = await axios.get(
-        `http://localhost:8080/api/conversations/conversation/${selectedConversationId}`
-      );
-      console.log("RESPONSE FROM SERVER:", response.data); 
-      setMessages(Array.isArray(response.data) ? response.data : []);
-    } catch (err) {
-      console.error("Error fetching messages", err);
-    }
-  };
-  fetchMessages();
-}, [selectedConversationId]);
+          `http://localhost:8080/api/messages/conversation/${selectedConversationId}`
+        );
+        setMessages(Array.isArray(response.data) ? response.data : []);
+      } catch (err) {
+        console.error("Error fetching messages", err);
+      }
+    };
+    fetchMessages();
+  }, [selectedConversationId]);
 
   useEffect(() => {
     const fetchSearchResults = async () => {
@@ -89,14 +88,13 @@ const Messages = () => {
 
       setNewMessage("");
 
-      // refresh på nyeste meldinger så det ikke står en tom boks første gang
       const conversationsResponse = await axios.get('http://localhost:8080/api/conversations', {
         params: { userId: loggedInUser?.id }
       });
       setConversations(conversationsResponse.data);
 
       const response = await axios.get(
-        `http://localhost:8080/api/conversations/${selectedConversationId}`
+        `http://localhost:8080/api/messages/conversation/${selectedConversationId}`
       );
       setMessages(Array.isArray(response.data) ? response.data : []);
     } catch (err) {
@@ -104,7 +102,7 @@ const Messages = () => {
     }
   };
 
-    const filteredConversations = conversations.filter(conv =>
+  const filteredConversations = conversations.filter(conv =>
     (conv.otherUserName ?? '').toLowerCase().includes(searchTerm.toLowerCase())
   );
 
@@ -119,7 +117,7 @@ const Messages = () => {
 
           <input
             type="text"
-            placeholder="Search for users or conversations..."
+            placeholder="Find users or conversations..."
             className="search-input"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -139,8 +137,7 @@ const Messages = () => {
                   }}
                 >
                   <h3>{conv.otherUserName}</h3>
-                  <p>{conv.latestMessage ? conv.latestMessage : "Zing!"}</p>
-
+                  <p>{conv.latestMessage ? conv.latestMessage : "Zing!"}</p> 
                 </div>
               ))}
 
@@ -166,6 +163,7 @@ const Messages = () => {
                           setSelectedConversationId(newConv.conversationId);
                           setSelectedConversation(newConv);
                           setMessages([]); 
+                          setMessages([]);
                           setSearchTerm("");
                           setSearchResults([]);
                         } catch (err) {
@@ -189,6 +187,7 @@ const Messages = () => {
             onClick={() => {
               setSelectedConversationId(null);
               setSelectedConversation(null);
+              setMessages([]);
             }}
           >
             ← Back
@@ -198,9 +197,17 @@ const Messages = () => {
 
           <div className="message-scroll">
             {Array.isArray(messages) && messages.map((msg, index) => (
-              <div key={index} className="message-item">
+              <div key={index} className={`message-item ${msg.senderUserId === loggedInUser.id ? 'own-message' : ''}`}>
                 <div className="avatar-circle">
-                  {msg.sender?.firstName?.charAt(0)}
+                  {msg.senderProfilePicUrl || msg.sender?.profilePicUrl ? (
+                    <img
+                      src={`http://localhost:8080${msg.senderProfilePicUrl}` ?? msg.sender?.profilePicUrl}
+                      alt={`${msg.sender?.firstName ?? "User"} ${msg.sender?.lastName ?? ""}`}
+                      className="avatar-image"
+                    />
+                  ) : (
+                    msg.sender?.firstName?.charAt(0) ?? "?"
+                  )}
                 </div>
                 <div className="message-content">
                   <h3>
@@ -223,7 +230,7 @@ const Messages = () => {
           <div className="message-input-container">
             <input
               type="text"
-              placeholder="Write a message..."
+              placeholder="Write something..."
               value={newMessage}
               onChange={(e) => setNewMessage(e.target.value)}
               onKeyDown={(e) => {

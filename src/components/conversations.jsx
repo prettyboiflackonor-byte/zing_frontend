@@ -16,7 +16,7 @@ const Conversations = ({ conversations, onSelectConversation }) => {
           >
             <h3>{conv.otherUserName}</h3>
             <p>{conv.latestMessage}</p>
-            {/* Merk: ingen timestamp vises her */}
+           
           </div>
         ))
       )}

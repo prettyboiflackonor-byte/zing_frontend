@@ -99,7 +99,6 @@
 
 
 input[type="file"] {
-  color: transparent;   /* Skjuler filnavnet */
-  width: 150px;         /* Juster bredden om nødvendig */
+  width: 200px;     /* passer på at filnavnet ikk er for langt */
 }
 

@@ -25,7 +25,8 @@ public class MessageDTO {
     private Long receiverUserId;
 
     private LocalDateTime timestamp;
-
     private UserDTO sender;
     private UserDTO receiver;
+    private String senderProfilePicUrl;
+    private String receiverProfilePicUrl;
 }

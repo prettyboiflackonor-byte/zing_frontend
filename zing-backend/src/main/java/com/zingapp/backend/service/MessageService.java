@@ -3,6 +3,7 @@ package com.zingapp.backend.service;
 import com.zingapp.backend.dto.MessageDTO;
 import com.zingapp.backend.dto.ConversationDTO;
 import com.zingapp.backend.dto.UserDTO;
+import com.zingapp.backend.dto.ProfileDTO;
 import com.zingapp.backend.model.Message;
 import com.zingapp.backend.model.User;
 import com.zingapp.backend.repository.MessageRepository;
@@ -16,18 +17,18 @@ import java.util.stream.Collectors;
 public class MessageService {
 
     private final MessageRepository messageRepository;
+    private final ProfileService profileService;
 
-    public MessageService(MessageRepository messageRepository) {
+    public MessageService(MessageRepository messageRepository, ProfileService profileService) {
         this.messageRepository = messageRepository;
+        this.profileService = profileService;
     }
 
-    // Save message with timestamp
     public Message createMessage(Message message) {
         message.setTimestamp(LocalDateTime.now());
         return messageRepository.save(message);
     }
 
-    // Return conversation messages as DTOs
     public List<MessageDTO> getMessagesByConversationId(Long conversationId) {
         List<Message> messages = messageRepository.findByConversationId(conversationId);
         return messages.stream()
@@ -35,7 +36,6 @@ public class MessageService {
                 .collect(Collectors.toList());
     }
 
-    // Converts Message entity to MessageDTO
     private MessageDTO convertToDTO(Message msg) {
         MessageDTO dto = new MessageDTO();
         dto.setConversationId(msg.getConversationId());
@@ -44,25 +44,39 @@ public class MessageService {
         dto.setReceiverUserId(msg.getReceiver().getId());
         dto.setTimestamp(msg.getTimestamp());
 
-        // Sender
+        // Hent profilbilder via ProfileService
+        String senderProfilePicUrl = null;
+        String receiverProfilePicUrl = null;
+
+        try {
+            senderProfilePicUrl = profileService.getProfileDto(msg.getSender().getId()).getProfilePicUrl();
+        } catch (Exception ignored) {}
+
+        try {
+            receiverProfilePicUrl = profileService.getProfileDto(msg.getReceiver().getId()).getProfilePicUrl();
+        } catch (Exception ignored) {}
+
+        // Lag senderDTO uten profilePicUrl
         UserDTO senderDTO = new UserDTO();
         senderDTO.setId(msg.getSender().getId());
         senderDTO.setFirstName(msg.getSender().getFirstName());
         senderDTO.setLastName(msg.getSender().getLastName());
         dto.setSender(senderDTO);
 
-
-        // Receiver
+        // Lag receiverDTO uten profilePicUrl
         UserDTO receiverDTO = new UserDTO();
         receiverDTO.setId(msg.getReceiver().getId());
         receiverDTO.setFirstName(msg.getReceiver().getFirstName());
         receiverDTO.setLastName(msg.getReceiver().getLastName());
         dto.setReceiver(receiverDTO);
 
+        // Sett profilbilder i MessageDTO
+        dto.setSenderProfilePicUrl(senderProfilePicUrl);
+        dto.setReceiverProfilePicUrl(receiverProfilePicUrl);
+
         return dto;
     }
 
-    // Conversation overview logic
     public List<ConversationDTO> getConversationsOverview(Long userId) {
         List<Message> allMessages = messageRepository.findMessagesByUser(userId);
         Map<Long, Message> latestMessages = new HashMap<>();
@@ -107,7 +121,7 @@ public class MessageService {
         if (!existing.isEmpty()) {
             latest = existing.stream()
                     .max(Comparator.comparing(Message::getTimestamp))
-                    .orElse(existing.getFirst());
+                    .orElse(existing.get(0));
         } else {
             Long newConversationId = System.currentTimeMillis();
             Message newMessage = new Message();
