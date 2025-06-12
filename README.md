@@ -1,70 +1,72 @@
-# Getting Started with Create React App
+# APP2000 - Exam Submission (Group 9)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Group Members
 
-## Available Scripts
+- Group members:
+- Sharujan Shanmugalingam (7266)
+- Adrian Stapnes-Forås (7260)
+- Thor Haugen (7273)
+- Sigurd Øvereng (7244)
+- Tobias Hjellum Svennson (7268)
 
-In the project directory, you can run:
+## About the Project
 
-### `npm start`
+- We have worked on this fullstack project for the entire course.
+- To solve the exam we have coded and designed the entire project.
+- We have used usefull tools like ChatGPT, Bezkoder, W3Schools and youtube for understanding and help.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## TECHSTACK
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Frontend: React, CSS, HTML
+- Backend: Spring Boot, Java
+- Database: postgreSQL
 
-### `npm test`
+### Prerequisites
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Install PostgreSQL
+- Install Java and Maven
+- Install Node.js and npm
 
-### `npm run build`
+### Setup for running the project
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- To run the project, you need your own database.
+- Need to have a database running in the background, the rest is set up to run.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+--
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Setup a database
 
-### `npm run eject`
+1. Create a database called "zing"
+2. Create a user called "postgres" with password "<PASSWORD>" (you can use your own password)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Establish connection between
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. Navigate to the file named "application.properties" inside the folder "src/main/resources"
+2. Then copy and paste this code:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+spring.datasource.url=jdbc:postgresql://localhost:5432/login_db (change "login_db" to your own database)
+spring.datasource.username=postgres (your username)
+spring.datasource.password=Lingam2020. (your password)
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+spring.servlet.multipart.max-file-size=5MB
+spring.servlet.multipart.max-request-size=5MB
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- Before running the project for the first time change "spring.jpa.hibernate.ddl-auto=update" to "create"
+- Then stop the project and change "spring.jpa.hibernate.ddl-auto=update" to "update"
 
-## Learn More
+### Test the connection (backend)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- In the terminal run the command "mvn spring-boot:run" or press the green play button in the top right corner of the IDE.
+- The terminal should return "Tomcat started on port ......"
+- The backend is now running.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Test the connection (frontend)
 
-### Code Splitting
+- In another terminal navigate into the zingapp folder using CD and run the command "npm start"
+- The terminal should return "Compiled successfully!"
+- If the frontend does not take you to the page, open a browser and go to "localhost:3000"
+- The frontend is now running.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Now both the frontend and backend are running. You can test our web application.

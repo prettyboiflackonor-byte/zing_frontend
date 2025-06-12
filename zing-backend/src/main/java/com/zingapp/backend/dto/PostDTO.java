@@ -1,5 +1,6 @@
 package com.zingapp.backend.dto;
 
+import jakarta.validation.constraints.Size;
 import lombok.*;
 
 import java.time.LocalDateTime;
@@ -12,6 +13,7 @@ import java.time.LocalDateTime;
 public class PostDTO {
     private Long id;
     private Long imageId;
+    @Size(max = 300, message = "Caption must be under 300 characters.")
     private String caption;
     private LocalDateTime date;
     private Long userId;

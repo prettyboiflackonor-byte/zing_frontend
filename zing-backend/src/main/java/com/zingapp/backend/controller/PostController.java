@@ -1,9 +1,11 @@
 package com.zingapp.backend.controller;
 
+import com.zingapp.backend.dto.CommentDTO;
 import com.zingapp.backend.dto.PostDTO;
 import com.zingapp.backend.dto.PostResponseDTO;
 import com.zingapp.backend.model.Post;
 import com.zingapp.backend.service.PostService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,7 +24,7 @@ public class PostController {
 
     // Opprett nytt innlegg
     @PostMapping
-    public ResponseEntity<Post> createPost(@RequestBody PostDTO dto) {
+    public ResponseEntity<Post> createPost(@Valid @RequestBody PostDTO dto) {
         Post savedPost = postService.createPost(dto);
         return ResponseEntity.ok(savedPost);
     }
