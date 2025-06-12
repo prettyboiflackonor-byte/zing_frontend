@@ -8,7 +8,6 @@ import com.zingapp.backend.model.User;
 import com.zingapp.backend.repository.ProfileRepository;
 import com.zingapp.backend.service.CommentsService;
 import com.zingapp.backend.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,15 +18,27 @@ import java.util.stream.Collectors;
 @RequestMapping("/comments")
 public class CommentsController {
 
-    @Autowired
-    private CommentsService commentsService;
-    @Autowired
-    private UserRepository userRepository;
-    @Autowired
-    private ProfileRepository profileRepository;
+    private final CommentsService commentsService;
+    private final UserRepository userRepository;
+    private final ProfileRepository profileRepository;
+
+    public CommentsController(
+            CommentsService commentsService,
+            UserRepository userRepository,
+            ProfileRepository profileRepository
+    ) {
+        this.commentsService = commentsService;
+        this.userRepository = userRepository;
+        this.profileRepository = profileRepository;
+    }
+
 
     @PostMapping
     public ResponseEntity<CommentDTO> addComment(@RequestBody CommentDTO dto) {
+        if (dto.getComment() != null && dto.getComment().length() > 200) {
+            throw new IllegalArgumentException("Comment too long");
+        }
+
         Comments comment = new Comments();
         comment.setComment(dto.getComment());
 
@@ -96,5 +107,6 @@ public class CommentsController {
     public ResponseEntity<Void> deleteComment(@PathVariable Long id) {
         commentsService.deleteComment(id);
         return ResponseEntity.noContent().build();
+
     }
 }

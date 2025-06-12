@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import '../assets/CSS/messages.css';
 import '../assets/CSS/conversations.css';
+import profilePicPlaceholder from '../assets/Images/ProfilePic-placeholder.jpg';
 
 const Messages = () => {
   const [conversations, setConversations] = useState([]);
@@ -98,16 +99,21 @@ const Messages = () => {
       );
       setMessages(Array.isArray(response.data) ? response.data : []);
     } catch (err) {
-      console.error("Failed to send message", err);
+    if (err.response && err.response.data) {
+      setError(err.response.data); // ← viser feilmelding fra backend
+    } else {
+      setError("Noe gikk galt under sending.");
     }
+  }
   };
 
   const filteredConversations = conversations.filter(conv =>
     (conv.otherUserName ?? '').toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  if (loading) return <div>Loading...</div>;
-  if (error) return <div>{error}</div>;
+  if (loading) {
+  return <div>Loading...</div>;
+}
 
   return (
     <div id="messages">
@@ -199,16 +205,17 @@ const Messages = () => {
             {Array.isArray(messages) && messages.map((msg, index) => (
               <div key={index} className={`message-item ${msg.senderUserId === loggedInUser.id ? 'own-message' : ''}`}>
                 <div className="avatar-circle">
-                  {msg.senderProfilePicUrl || msg.sender?.profilePicUrl ? (
-                    <img
-                      src={`http://localhost:8080${msg.senderProfilePicUrl}` ?? msg.sender?.profilePicUrl}
-                      alt={`${msg.sender?.firstName ?? "User"} ${msg.sender?.lastName ?? ""}`}
-                      className="avatar-image"
-                    />
-                  ) : (
-                    msg.sender?.firstName?.charAt(0) ?? "?"
-                  )}
+                  <img
+                    src={
+                      msg.senderProfilePicUrl
+                        ? `http://localhost:8080${msg.senderProfilePicUrl}`
+                        : profilePicPlaceholder
+                    }
+                    alt={`${msg.sender?.firstName ?? "User"} ${msg.sender?.lastName ?? ""}`}
+                    className="avatar-image"
+                  />
                 </div>
+
                 <div className="message-content">
                   <h3>
                     {msg.sender
@@ -232,12 +239,21 @@ const Messages = () => {
               type="text"
               placeholder="Write something..."
               value={newMessage}
-              onChange={(e) => setNewMessage(e.target.value)}
+              onChange={(e) => {
+                setNewMessage(e.target.value);
+                if (error) setError(null); // fjern error når brukeren skriver på nytt
+              }}
               onKeyDown={(e) => {
                 if (e.key === 'Enter') handleSendMessage();
               }}
             />
             <button onClick={handleSendMessage}>Send</button>
+
+            {error && (
+              <div className="error-message" style={{ color: 'red', marginTop: '4px' }}>
+                {error}
+              </div>
+            )}
           </div>
         </div>
       )}

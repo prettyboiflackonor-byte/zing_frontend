@@ -60,15 +60,27 @@ function Profile() {
   // Function to handle Banner
   const handleBannerClick = () => bannerInputRef.current?.click();
 
- const handleBannerChange = async (e) => {
+const handleBannerChange = async (e) => {
   const file = e.target.files[0];
+  const MAX_FILE_SIZE_MB = 5; //Legger inn maks størrelse med error handling direkte i frontend slik at Windows også får det
+
+  if (file && file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
+    alert(`File is too big! Max size is ${MAX_FILE_SIZE_MB}MB`);
+    return;
+  }
+
   if (!file) return;
+
   const formData = new FormData();
   formData.append("file", file);
+
   try {
-    await axios.post(`http://localhost:8080/images/uploadBannerImage?profileId=${profileId}`, formData, {
-      headers: { "Content-Type": "multipart/form-data" },
-    });
+    await axios.post(
+      `http://localhost:8080/images/uploadBannerImage?profileId=${profileId}`,
+      formData,
+      { headers: { "Content-Type": "multipart/form-data" } }
+    );
+
     const res = await axios.get(`http://localhost:8080/api/profiles/${profileId}`);
     setProfile(res.data);
   } catch (err) {
@@ -82,11 +94,20 @@ function Profile() {
 };
 
 
+
   // Function to handle Avatar
   const handleAvatarClick = () => avatarInputRef.current?.click();
 
  const handleAvatarChange = async (e) => {
   const file = e.target.files[0];
+
+  const MAX_FILE_SIZE_MB = 5; //Legger inn maks størrelse med error handling direkte i frontend slik at Windows også får det
+
+  if (file && file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
+    alert(`File is too big! Max size is ${MAX_FILE_SIZE_MB}MB`);
+    return;
+  }
+
   if (!file) return;
   const formData = new FormData();
   formData.append("file", file);

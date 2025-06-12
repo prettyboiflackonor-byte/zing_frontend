@@ -24,7 +24,14 @@ public class MessageController {
 
     // POST: Opprett en ny melding
     @PostMapping
-    public ResponseEntity<Message> createMessage(@RequestBody @Valid MessageDTO dto) {
+    public ResponseEntity<?> createMessage(@RequestBody MessageDTO dto) {
+        // Enkel manuell validering av lengde
+        if (dto.getContent() != null && dto.getContent().length() > 255) {
+            return ResponseEntity
+                    .badRequest()
+                    .body("Max 255 characters!");
+        }
+
         User sender = new User();
         sender.setId(dto.getSenderUserId());
 

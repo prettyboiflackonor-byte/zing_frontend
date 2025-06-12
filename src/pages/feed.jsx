@@ -29,10 +29,16 @@ function Feed() {
   const handlePostSubmit = async () => { // Funksjon for å håndtere innsending av nytt post
     if (!caption.trim() && !imageFile) return; // Hvis caption og bilde er tomt, ikke gjør noe
 
+          const MAX_FILE_SIZE = 5; //Setter max størrelse på bildet i frontend sånn at det også funker på windows
+
+          if (imageFile && imageFile.size > MAX_FILE_SIZE * 1024 * 1024) { // Hvis det er et bilde som skal lastes opp og det ikke er for stort
+          alert(`File is too big! Max size is ${MAX_FILE_SIZE}MB`);
+          return; //Ikke gjør noe om bildet er for stort
+        }
+
     try {
       let imageId = null; // Initialiser imageId som null
 
-      if (imageFile) { // Hvis det er et bilde som skal lastes opp
         const formData = new FormData(); // Opprett FormData for bildeopplasting
         formData.append("file", imageFile); // Legg til bildet i FormData
 
@@ -43,26 +49,26 @@ function Feed() {
         });
         // Hvis opplasting er vellykket, hent imageId fra responsen
         imageId = imageUploadRes.data.id;
-      }
+      
 
       // Send POST-forespørsel for å opprette et nytt post
       // Inkluderer caption, dato, userId og imageId (hvis bilde ble lastet opp)
-     const postResponse = await axios.post("http://localhost:8080/posts", {
-     caption: caption.trim(),
-     date: new Date().toISOString(),
-     userId: userId,
-     imageId: imageId,
-});
+      await axios.post("http://localhost:8080/posts", {
+        caption: caption.trim(),
+        date: new Date().toISOString(),
+        userId: userId,
+        imageId: imageId,
+      });
 
-const postId = postResponse.data.id;
-console.log(`User ${userId} uploaded image ${imageId || "none"} and created post ${postId}`);
-
+      
 
       // Nullstill caption og imageFile etter vellykket opplasting
       setCaption("");
       setImageFile(null);
       if (fileInputRef.current) {
         fileInputRef.current.value = null;
+
+        
       }
       
       // Hent oppdaterte poster etter opplastingen
@@ -75,7 +81,12 @@ console.log(`User ${userId} uploaded image ${imageId || "none"} and created post
   if (err.response && err.response.status === 413) {
     alert("File too big, must be under 5MB ");
   } else {
+    if (err.response && err.response.status === 400){
+      alert("Caption must be under 300 characters.");
+    }
+    else{
     alert("Something went wrong during the upload. Please try again later.");
+    }
   }
 }
 

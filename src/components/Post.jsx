@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import '../assets/CSS/post.css';
 import '../pages/profile.jsx';
+import profilePicPlaceholder from '../assets/Images/ProfilePic-placeholder.jpg';
 
 function Post({ posts, fetchPosts }) {
   const [likeCounts, setLikeCounts] = useState({});
@@ -47,6 +48,7 @@ function Post({ posts, fetchPosts }) {
         await axios.delete(`http://localhost:8080/likes/post/${postId}/user/${userId}`);
       } else {
         await axios.post("http://localhost:8080/likes", { postId, userId });
+        console.log("User", {userId}, "Liked post", {postId})
       }
 
       setLikedPosts(prev => ({ ...prev, [postId]: !prev[postId] }));
@@ -70,8 +72,13 @@ function Post({ posts, fetchPosts }) {
         });
         fetchCommentsForPost(postId);
         setNewComments(prev => ({ ...prev, [postId]: "" }));
+        console.log("User", {userId}, "Commented on post", {postId})
       } catch (err) {
-        console.error("Feil ved sending av kommentar:", err);
+        if (err.response && err.response.status === 400) {
+          alert("Comment is too long,must be under 200 characters."); 
+        } else {
+         alert("Something went wrong while uploading the post.");
+        }
       }
     }
 
@@ -81,6 +88,7 @@ function Post({ posts, fetchPosts }) {
   const handleDelete = async (postId) => {
   try {
     await axios.delete(`http://localhost:8080/posts/${postId}/user/${userId}`);
+    console.log("Post", {postId}, "was deleted by user", {userId})
     fetchPosts();
   } catch (err) {
     console.error("Feil ved sletting av post:", err);
@@ -105,7 +113,7 @@ const toggleDropdown = (postId) => {
           <div className="feed-sidebar">
   <div className="sidebar-left">
     <img
-      src={post.profilePicUrl ? `http://localhost:8080${post.profilePicUrl}` : "/ProfilePic-placeholder.jpg"}
+      src={post.profilePicUrl ? `http://localhost:8080${post.profilePicUrl}` : profilePicPlaceholder}
       alt="Profile Pic"
       className="Profilepic"
     />
@@ -128,15 +136,15 @@ const toggleDropdown = (postId) => {
 
           <div className="image-card">
             <div className="caption">{post.caption}</div>
-            <img
-              src={post.imageUrl ? `http://localhost:8080${post.imageUrl}` : ""}
-              alt=""
-              className="post-image"
-            />
+              {post.imageUrl && (  //Hvis det finnes et bilde, vis bilde, hvis ikke, ikke vis noe ........... Dette stopper "" empty string fra Ã¥ bli sendt til databasen
+                <img
+                  src={`http://localhost:8080${post.imageUrl}`}
+                  alt="Post"
+                  className="post-image"
+                />
+              )}
           </div>
-
           <div className="image-separator"></div>
-
         <div className="like-button-container">
           {post.userId !== userId && (
             <button
@@ -154,7 +162,7 @@ const toggleDropdown = (postId) => {
               {(comments[post.id] || []).map((comment, index) => (
                 <div key={index} className="comment-item">
                   <img
-                    src={comment.profilePicUrl ? `http://localhost:8080${comment.profilePicUrl}` : "/ProfilePic-placeholder.jpg"}
+                    src={comment.profilePicUrl ? `http://localhost:8080${comment.profilePicUrl}` : profilePicPlaceholder}
                     alt="Profile-pic"
                     className="Profilepic"
                   />

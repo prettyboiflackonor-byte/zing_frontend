@@ -50,6 +50,16 @@ const Login = () => {
     const rePassword = form.rePassword.value;
     const gender = form.gender.value;
 
+    if (firstName.length > 30){
+      alert("Firstname can't be longer than 30 characters");
+      return;
+    }
+
+    if (lastName.length > 30){
+      alert("Lastname can't be longer than 30 charaters");
+      return;
+    }
+
     if (!firstName || !lastName || !email || !password || !rePassword || !gender) {
       alert("Please fill out all required fields.");
       return;
