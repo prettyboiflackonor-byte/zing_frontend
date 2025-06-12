@@ -64,6 +64,10 @@ public class ProfileService {
     public Profile updateBio(Long id, String newBio) {
         Profile profile = profileRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Profile not found"));
+        if (newBio.length() > 250) {
+            throw new IllegalArgumentException("Bio too long");
+        }
+
         profile.setBio(newBio);
         return profileRepository.save(profile);
     }

@@ -141,6 +141,11 @@ function Profile() {
 
   // Function to change the users name
   const handleSaveName = async () => {
+    // Begrens navnene til maks 30 tegn, 
+  if (firstNameInput.length > 30 || lastNameInput.length > 30) {
+    alert("Too many letters");
+    return;
+  }
     try {
       const updatedProfile = { 
         firstName: firstNameInput, 
@@ -285,19 +290,28 @@ function Profile() {
                       onChange={(e) => setBioInput(e.target.value)}
                     />
                     {/* Button state when editing bio */}
-                    <button
-                      onClick={() => {
-                        axios.put(`http://localhost:8080/api/profiles/${profileId}/bio`, bioInput, {
-                          headers: { "Content-Type": "text/plain" }
-                      }).then(() => {
-                        setIsEditingBio(false);
-                        axios.get(`http://localhost:8080/api/profiles/${profileId}`)
-                          .then(res => setProfile(res.data));
-                      });
-                    }}
-                  >
-                    Save
-                  </button>
+                  <button
+  onClick={() => {
+    axios.put(`http://localhost:8080/api/profiles/${profileId}/bio`, bioInput, {
+      headers: { "Content-Type": "text/plain" }
+    })
+    .then(() => {
+      setIsEditingBio(false);
+      axios.get(`http://localhost:8080/api/profiles/${profileId}`)
+        .then(res => setProfile(res.data));
+    })
+    .catch((err) => {
+      if (err.response && err.response.status === 400) {
+        alert(err.response.data); // viser f.eks. "Bio too long"
+      } else {
+        alert("Something went wrong when saving bio.");
+      }
+    });
+  }}
+>
+  Save
+</button>
+
                 </>
                 )
               ) : (
