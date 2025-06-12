@@ -99,6 +99,6 @@
 
 
 input[type="file"] {
-  width: 200px;     /* passer på at filnavnet ikk er for langt */
+  width: 200px;     /* passer på at filnavnet ikke er for langt */
 }
 

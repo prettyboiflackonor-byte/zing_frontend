@@ -35,7 +35,6 @@ public class PostController {
         return ResponseEntity.noContent().build();
     }
 
-
     // Hent alle innlegg med brukerinfo og profilbilde
     @GetMapping("/details")
     public ResponseEntity<List<PostResponseDTO>> getAllPostDetails() {

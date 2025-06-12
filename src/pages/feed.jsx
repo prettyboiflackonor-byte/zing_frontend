@@ -47,12 +47,16 @@ function Feed() {
 
       // Send POST-forespørsel for å opprette et nytt post
       // Inkluderer caption, dato, userId og imageId (hvis bilde ble lastet opp)
-      await axios.post("http://localhost:8080/posts", {
-        caption: caption.trim(),
-        date: new Date().toISOString(),
-        userId: userId,
-        imageId: imageId,
-      });
+     const postResponse = await axios.post("http://localhost:8080/posts", {
+     caption: caption.trim(),
+     date: new Date().toISOString(),
+     userId: userId,
+     imageId: imageId,
+});
+
+const postId = postResponse.data.id;
+console.log(`User ${userId} uploaded image ${imageId || "none"} and created post ${postId}`);
+
 
       // Nullstill caption og imageFile etter vellykket opplasting
       setCaption("");
