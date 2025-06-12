@@ -26,20 +26,20 @@ function Feed() {
     }
   };
 
-  const handlePostSubmit = async () => {
-  if (!caption.trim() && !imageFile) return;
+  const handlePostSubmit = async () => { 
+  if (!caption.trim() && !imageFile) return; //Hvis det ikke er en caption eller et bilde i det hele tatt
 
-  const MAX_FILE_SIZE = 5;
+  const MAX_FILE_SIZE = 5; //Setter max størrelse sånn at det funker på windows i tillegg endelig
 
-  if (imageFile && imageFile.size > MAX_FILE_SIZE * 1024 * 1024) {
-    alert(`File is too big! Max size is ${MAX_FILE_SIZE}MB`);
-    return;
+  if (imageFile && imageFile.size > MAX_FILE_SIZE * 1024 * 1024) { // Hvis bildet er for stort
+    alert(`File is too big! Max size is ${MAX_FILE_SIZE}MB`); //ALERT
+    return; // og ikke gjør noe mere etter det
   }
 
   try {
-    let imageId = null;
+    let imageId = null; //Nullstille
 
-    if (imageFile) {
+    if (imageFile) {  
       const formData = new FormData();
       formData.append("file", imageFile);
 
@@ -53,16 +53,12 @@ function Feed() {
       imageId = imageUploadRes.data.id;
     }
 
-    const postResponse = await axios.post("http://localhost:8080/posts", {
-    caption: caption.trim(),
-    date: new Date().toISOString(),
-    userId: userId,
-    imageId: imageId,
-});
-
-const postId = postResponse.data.id;
-console.log(`User ${userId} uploaded image ${imageId || "none"} and created post ${postId}`);
-
+    await axios.post("http://localhost:8080/posts", {
+      caption: caption.trim(),
+      date: new Date().toISOString(),
+      userId: userId,
+      imageId: imageId,
+    });
 
     setCaption("");
     setImageFile(null);
@@ -74,9 +70,10 @@ console.log(`User ${userId} uploaded image ${imageId || "none"} and created post
   } catch (err) {
     console.error("Uploading error:", err);
 
-    if (err.response && err.response.status === 413) {
+    if (err.response && err.response.status === 413) { 
       alert("File too big, must be under 5MB ");
     } else if (err.response && err.response.status === 400) {
+          const data = err.response.data;
       alert("Caption must be under 300 characters.");
     } else {
       alert("Something went wrong during the upload. Please try again later.");
