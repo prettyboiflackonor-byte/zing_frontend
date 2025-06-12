@@ -26,71 +26,64 @@ function Feed() {
     }
   };
 
-  const handlePostSubmit = async () => { // Funksjon for å håndtere innsending av nytt post
-    if (!caption.trim() && !imageFile) return; // Hvis caption og bilde er tomt, ikke gjør noe
+  const handlePostSubmit = async () => {
+  if (!caption.trim() && !imageFile) return;
 
-          const MAX_FILE_SIZE = 5; //Setter max størrelse på bildet i frontend sånn at det også funker på windows
+  const MAX_FILE_SIZE = 5;
 
-          if (imageFile && imageFile.size > MAX_FILE_SIZE * 1024 * 1024) { // Hvis det er et bilde som skal lastes opp og det ikke er for stort
-          alert(`File is too big! Max size is ${MAX_FILE_SIZE}MB`);
-          return; //Ikke gjør noe om bildet er for stort
-        }
+  if (imageFile && imageFile.size > MAX_FILE_SIZE * 1024 * 1024) {
+    alert(`File is too big! Max size is ${MAX_FILE_SIZE}MB`);
+    return;
+  }
 
-    try {
-      let imageId = null; // Initialiser imageId som null
+  try {
+    let imageId = null;
 
-        const formData = new FormData(); // Opprett FormData for bildeopplasting
-        formData.append("file", imageFile); // Legg til bildet i FormData
+    if (imageFile) {
+      const formData = new FormData();
+      formData.append("file", imageFile);
 
-        // Send POST-forespørsel for å laste opp bildet
-        // Bruker userId for å knytte bildet til riktig bruker
-        const imageUploadRes = await axios.post(`http://localhost:8080/images/upload?profileId=${userId}`, formData, {
+      const imageUploadRes = await axios.post(
+        `http://localhost:8080/images/upload?profileId=${userId}`,
+        formData,
+        {
           headers: { "Content-Type": "multipart/form-data" },
-        });
-        // Hvis opplasting er vellykket, hent imageId fra responsen
-        imageId = imageUploadRes.data.id;
-      
-
-      // Send POST-forespørsel for å opprette et nytt post
-      // Inkluderer caption, dato, userId og imageId (hvis bilde ble lastet opp)
-      await axios.post("http://localhost:8080/posts", {
-        caption: caption.trim(),
-        date: new Date().toISOString(),
-        userId: userId,
-        imageId: imageId,
-      });
-
-      
-
-      // Nullstill caption og imageFile etter vellykket opplasting
-      setCaption("");
-      setImageFile(null);
-      if (fileInputRef.current) {
-        fileInputRef.current.value = null;
-
-        
-      }
-      
-      // Hent oppdaterte poster etter opplastingen
-      fetchPosts();
-    } catch (err) {
-  // Håndter feil ved opplasting av post
-  // Logg feilen og vis en alert til brukeren
-  console.error("Uploading error:", err);
-
-  if (err.response && err.response.status === 413) {
-    alert("File too big, must be under 5MB ");
-  } else {
-    if (err.response && err.response.status === 400){
-      alert("Caption must be under 300 characters.");
+        }
+      );
+      imageId = imageUploadRes.data.id;
     }
-    else{
-    alert("Something went wrong during the upload. Please try again later.");
+
+    const postResponse = await axios.post("http://localhost:8080/posts", {
+    caption: caption.trim(),
+    date: new Date().toISOString(),
+    userId: userId,
+    imageId: imageId,
+});
+
+const postId = postResponse.data.id;
+console.log(`User ${userId} uploaded image ${imageId || "none"} and created post ${postId}`);
+
+
+    setCaption("");
+    setImageFile(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = null;
+    }
+
+    fetchPosts();
+  } catch (err) {
+    console.error("Uploading error:", err);
+
+    if (err.response && err.response.status === 413) {
+      alert("File too big, must be under 5MB ");
+    } else if (err.response && err.response.status === 400) {
+      alert("Caption must be under 300 characters.");
+    } else {
+      alert("Something went wrong during the upload. Please try again later.");
     }
   }
-}
+};
 
-  };
 
   // Render komponenten i Feed
   // Inkluderer en boks for å lage nye innlegg
