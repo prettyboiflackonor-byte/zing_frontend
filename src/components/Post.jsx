@@ -3,6 +3,7 @@ import axios from 'axios';
 import '../assets/CSS/post.css';
 import '../pages/profile.jsx';
 import profilePicPlaceholder from '../assets/Images/ProfilePic-placeholder.jpg';
+import { BASE_URL } from '../utils/baseUrl.js';
 
 function Post({ posts, fetchPosts }) {
   const [likeCounts, setLikeCounts] = useState({});
@@ -23,7 +24,7 @@ function Post({ posts, fetchPosts }) {
 
   const fetchCommentsForPost = async (postId) => {
     try {
-      const response = await axios.get(`http://localhost:8080/comments/post/${postId}`);
+      const response = await axios.get(`${BASE_URL}/comments/post/${postId}`);
       setComments(prev => ({ ...prev, [postId]: response.data }));
     } catch (error) {
       console.error("Feil ved henting av kommentarer:", error);
@@ -32,7 +33,7 @@ function Post({ posts, fetchPosts }) {
 
   const fetchLikeCount = async (postId) => {
     try {
-      const response = await axios.get(`http://localhost:8080/likes/post/${postId}`);
+      const response = await axios.get(`${BASE_URL}/likes/post/${postId}`);
       setLikeCounts(prev => ({ ...prev, [postId]: response.data.length }));
     } catch (err) {
       console.error("Feil ved henting av likes:", err);
@@ -45,10 +46,10 @@ function Post({ posts, fetchPosts }) {
     const alreadyLiked = likedPosts[postId];
     try {
       if (alreadyLiked) {
-        await axios.delete(`http://localhost:8080/likes/post/${postId}/user/${userId}`);
+        await axios.delete(`${BASE_URL}/likes/post/${postId}/user/${userId}`);
       } else {
-        await axios.post("http://localhost:8080/likes", { postId, userId });
-        console.log("User", {userId}, "Liked post", {postId})
+        await axios.post(`${BASE_URL}/likes`, { postId, userId });
+        console.log("User", { userId }, "Liked post", { postId })
       }
 
       setLikedPosts(prev => ({ ...prev, [postId]: !prev[postId] }));
@@ -65,44 +66,44 @@ function Post({ posts, fetchPosts }) {
   const handleAddComment = async (postId, event) => {
     if (event.key === "Enter" && newComments[postId]?.trim() !== "") {
       try {
-        await axios.post("http://localhost:8080/comments", {
+        await axios.post(`${BASE_URL}/comments`, {
           postId,
           userId,
           comment: newComments[postId].trim()
         });
         fetchCommentsForPost(postId);
         setNewComments(prev => ({ ...prev, [postId]: "" }));
-        console.log("User", {userId}, "Commented on post", {postId})
+        console.log("User", { userId }, "Commented on post", { postId })
       } catch (err) {
         if (err.response && err.response.status === 400) {
-          alert("Comment is too long,must be under 200 characters."); 
+          alert("Comment is too long,must be under 200 characters.");
         } else {
-         alert("Something went wrong while uploading the post.");
+          alert("Something went wrong while uploading the post.");
         }
       }
     }
 
-    
+
   };
 
   const handleDelete = async (postId) => {
-  try {
-    await axios.delete(`http://localhost:8080/posts/${postId}/user/${userId}`);
-    console.log("Post", {postId}, "was deleted by user", {userId})
-    fetchPosts();
-  } catch (err) {
-    console.error("Feil ved sletting av post:", err);
-  }
-};
+    try {
+      await axios.delete(`${BASE_URL}/posts/${postId}/user/${userId}`);
+      console.log("Post", { postId }, "was deleted by user", { userId })
+      fetchPosts();
+    } catch (err) {
+      console.error("Feil ved sletting av post:", err);
+    }
+  };
 
 
-const toggleDropdown = (postId) => {
-  if (activeDropdown === postId) {
-    setActiveDropdown(null);
-  } else {
-    setActiveDropdown(postId);
-  }
-};
+  const toggleDropdown = (postId) => {
+    if (activeDropdown === postId) {
+      setActiveDropdown(null);
+    } else {
+      setActiveDropdown(postId);
+    }
+  };
 
 
 
@@ -111,58 +112,58 @@ const toggleDropdown = (postId) => {
       {posts.map((post) => (
         <div key={post.id} className="post">
           <div className="feed-sidebar">
-  <div className="sidebar-left">
-    <img
-      src={post.profilePicUrl ? `http://localhost:8080${post.profilePicUrl}` : profilePicPlaceholder}
-      alt="Profile Pic"
-      className="Profilepic"
-    />
-    <h3>{post.firstName} {post.lastName}</h3>
-  </div>
-  {post.userId === userId && (
-    <div className="dropdown">
-      <button className="dropdown-button" onClick={() => toggleDropdown(post.id)}>
-        &#8942; 
-      </button>
-      {activeDropdown === post.id && (
-        <div className="dropdown-content">
-          <button className="delete-post" onClick={() => handleDelete(post.id)}>Delete</button>
-        </div>
-      )}
-    </div>
-  )}
-</div>
+            <div className="sidebar-left">
+              <img
+                src={post.profilePicUrl ? `${BASE_URL}${post.profilePicUrl}` : profilePicPlaceholder}
+                alt="Profile Pic"
+                className="Profilepic"
+              />
+              <h3>{post.firstName} {post.lastName}</h3>
+            </div>
+            {post.userId === userId && (
+              <div className="dropdown">
+                <button className="dropdown-button" onClick={() => toggleDropdown(post.id)}>
+                  &#8942;
+                </button>
+                {activeDropdown === post.id && (
+                  <div className="dropdown-content">
+                    <button className="delete-post" onClick={() => handleDelete(post.id)}>Delete</button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
 
 
           <div className="image-card">
             <div className="caption">{post.caption}</div>
-              {post.imageUrl && (  //Hvis det finnes et bilde, vis bilde, hvis ikke, ikke vis noe ........... Dette stopper "" empty string fra Ã¥ bli sendt til databasen
-                <img
-                  src={`http://localhost:8080${post.imageUrl}`}
-                  alt="Post"
-                  className="post-image"
-                />
-              )}
+            {post.imageUrl && (  //Hvis det finnes et bilde, vis bilde, hvis ikke, ikke vis noe ........... Dette stopper "" empty string fra Ã¥ bli sendt til databasen
+              <img
+                src={`${BASE_URL}${post.imageUrl}`}
+                alt="Post"
+                className="post-image"
+              />
+            )}
           </div>
           <div className="image-separator"></div>
-        <div className="like-button-container">
-          {post.userId !== userId && (
-            <button
-              className="like-button"
-              onClick={() => toggleLike(post.id)}
-            >
-              {likedPosts[post.id] ? "Unlike" : "Like"}
-            </button>
-          )}
-          <span className="like-count">{likeCounts[post.id] ?? 0} likes</span>
-        </div>
+          <div className="like-button-container">
+            {post.userId !== userId && (
+              <button
+                className="like-button"
+                onClick={() => toggleLike(post.id)}
+              >
+                {likedPosts[post.id] ? "Unlike" : "Like"}
+              </button>
+            )}
+            <span className="like-count">{likeCounts[post.id] ?? 0} likes</span>
+          </div>
 
           <div className="comment-section">
             <div className="comments">
               {(comments[post.id] || []).map((comment, index) => (
                 <div key={index} className="comment-item">
                   <img
-                    src={comment.profilePicUrl ? `http://localhost:8080${comment.profilePicUrl}` : profilePicPlaceholder}
+                    src={comment.profilePicUrl ? `${BASE_URL}${comment.profilePicUrl}` : profilePicPlaceholder}
                     alt="Profile-pic"
                     className="Profilepic"
                   />

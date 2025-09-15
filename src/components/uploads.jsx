@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import "../assets/CSS/uploads.css";
+import { BASE_URL } from "../utils/baseUrl";
 
 const useUploads = () => {
   const [image, setImage] = useState(null);
@@ -61,7 +62,7 @@ const useUploads = () => {
     }
 
     try {
-      const response = await axios.post("http://localhost:8080/posts", formData);
+      const response = await axios.post(`${BASE_URL}/posts`, formData);
       console.log("Upload successful:", response.data);
 
       setPublished(true);

@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from "react"; // DETTE ER CHAT, SE OG FIKS 
+import React, { useState, useEffect } from "react"; // DETTE ER CHAT, SE OG FIKS
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "./SearchBar.css"; // Lag denne etterpå hvis du vil style
+import { BASE_URL } from "../utils/baseUrl";
 
 function SearchBar() {
   const [query, setQuery] = useState("");
@@ -16,7 +17,7 @@ function SearchBar() {
       }
 
       try {
-        const res = await axios.get(`http://localhost:8080/api/users/search?query=${query}`);
+        const res = await axios.get(`${BASE_URL}/api/users/search?query=${query}`);
         setResults(res.data);
       } catch (err) {
         console.error("Feil under søk:", err);

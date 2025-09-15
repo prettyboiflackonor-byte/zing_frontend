@@ -3,6 +3,7 @@ import axios from "axios";
 import '../assets/CSS/messages.css';
 import '../assets/CSS/conversations.css';
 import profilePicPlaceholder from '../assets/Images/ProfilePic-placeholder.jpg';
+import { BASE_URL } from "../utils/baseUrl";
 
 const Messages = () => {
   const [conversations, setConversations] = useState([]);
@@ -20,7 +21,7 @@ const Messages = () => {
   useEffect(() => {
     const fetchConversations = async () => {
       try {
-        const response = await axios.get('http://localhost:8080/api/conversations', {
+        const response = await axios.get(`${BASE_URL}/api/conversations`, {
           params: { userId: loggedInUser?.id }
         });
         setConversations(response.data);
@@ -39,7 +40,7 @@ const Messages = () => {
     const fetchMessages = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:8080/api/messages/conversation/${selectedConversationId}`
+          `${BASE_URL}/api/messages/conversation/${selectedConversationId}`
         );
         setMessages(Array.isArray(response.data) ? response.data : []);
       } catch (err) {
@@ -57,7 +58,7 @@ const Messages = () => {
       }
 
       try {
-        const response = await axios.get('http://localhost:8080/api/users/search', {
+        const response = await axios.get(`${BASE_URL}/api/users/search`, {
           params: { query: searchTerm }
         });
 
@@ -80,7 +81,7 @@ const Messages = () => {
     if (!newMessage.trim()) return;
 
     try {
-      await axios.post("http://localhost:8080/api/messages", {
+      await axios.post(`${BASE_URL}/api/messages`, {
         conversationId: selectedConversationId,
         content: newMessage,
         senderUserId: loggedInUser?.id,
@@ -89,22 +90,22 @@ const Messages = () => {
 
       setNewMessage("");
 
-      const conversationsResponse = await axios.get('http://localhost:8080/api/conversations', {
+      const conversationsResponse = await axios.get(`${BASE_URL}/api/conversations`, {
         params: { userId: loggedInUser?.id }
       });
       setConversations(conversationsResponse.data);
 
       const response = await axios.get(
-        `http://localhost:8080/api/messages/conversation/${selectedConversationId}`
+        `${BASE_URL}/api/messages/conversation/${selectedConversationId}`
       );
       setMessages(Array.isArray(response.data) ? response.data : []);
     } catch (err) {
-    if (err.response && err.response.data) {
-      setError(err.response.data); // ← viser feilmelding fra backend
-    } else {
-      setError("Noe gikk galt under sending.");
+      if (err.response && err.response.data) {
+        setError(err.response.data); // ← viser feilmelding fra backend
+      } else {
+        setError("Noe gikk galt under sending.");
+      }
     }
-  }
   };
 
   const filteredConversations = conversations.filter(conv =>
@@ -112,8 +113,8 @@ const Messages = () => {
   );
 
   if (loading) {
-  return <div>Loading...</div>;
-}
+    return <div>Loading...</div>;
+  }
 
   return (
     <div id="messages">
@@ -143,7 +144,7 @@ const Messages = () => {
                   }}
                 >
                   <h3>{conv.otherUserName}</h3>
-                  <p>{conv.latestMessage ? conv.latestMessage : "Zing!"}</p> 
+                  <p>{conv.latestMessage ? conv.latestMessage : "Zing!"}</p>
                 </div>
               ))}
 
@@ -156,7 +157,7 @@ const Messages = () => {
                       className="conversation-item"
                       onClick={async () => {
                         try {
-                          const response = await axios.post("http://localhost:8080/api/conversations", {
+                          const response = await axios.post(`${BASE_URL}/api/conversations`, {
                             userId1: loggedInUser.id,
                             userId2: user.id
                           });
@@ -164,11 +165,11 @@ const Messages = () => {
                           const newConv = response.data;
 
                           newConv.otherUserName = `${user.firstName} ${user.lastName}`;
-                          
+
                           setConversations(prev => [...prev, newConv]);
                           setSelectedConversationId(newConv.conversationId);
                           setSelectedConversation(newConv);
-                          setMessages([]); 
+                          setMessages([]);
                           setMessages([]);
                           setSearchTerm("");
                           setSearchResults([]);
@@ -208,7 +209,7 @@ const Messages = () => {
                   <img
                     src={
                       msg.senderProfilePicUrl
-                        ? `http://localhost:8080${msg.senderProfilePicUrl}`
+                        ? `${BASE_URL}${msg.senderProfilePicUrl}`
                         : profilePicPlaceholder
                     }
                     alt={`${msg.sender?.firstName ?? "User"} ${msg.sender?.lastName ?? ""}`}

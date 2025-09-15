@@ -1,0 +1,1 @@
+export const BASE_URL = "https://zing-backend-mq02.onrender.com"

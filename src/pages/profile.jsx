@@ -6,6 +6,7 @@ import Post from "../components/Post";
 import { useParams } from "react-router-dom";
 import profilePicPlaceholder from "../assets/Images/ProfilePic-placeholder.jpg";
 import bannerPlaceholder from "../assets/Images/Banner-placeholder.png";
+import { BASE_URL } from "../utils/baseUrl";
 
 
 function Profile() {
@@ -39,7 +40,7 @@ function Profile() {
   useEffect(() => {
     if (!profileId) return;
 
-    axios.get(`http://localhost:8080/api/profiles/${profileId}`)
+    axios.get(`${BASE_URL}/api/profiles/${profileId}`)
       .then((res) => {
         setProfile(res.data);
         fetchFollowerCount();
@@ -47,12 +48,12 @@ function Profile() {
       .catch((err) => console.error("Error while fetching profile:", err));
 
     if (parseInt(profileId) !== userId) {
-      axios.get(`http://localhost:8080/api/follow/isFollowing?followerId=${userId}&followingId=${profileId}`)
+      axios.get(`${BASE_URL}/api/follow/isFollowing?followerId=${userId}&followingId=${profileId}`)
         .then(res => setIsFollowing(res.data))
         .catch(err => console.error("Error fetching follow-status:", err));
     }
 
-    axios.get(`http://localhost:8080/posts/details/user/${profileId}`)
+    axios.get(`${BASE_URL}/posts/details/user/${profileId}`)
       .then((res) => setPosts(res.data))
       .catch((err) => console.error("Error while fetching posts:", err));
   }, [profileId, userId]);
@@ -60,78 +61,78 @@ function Profile() {
   // Function to handle Banner
   const handleBannerClick = () => bannerInputRef.current?.click();
 
-const handleBannerChange = async (e) => {
-  const file = e.target.files[0];
-  const MAX_FILE_SIZE_MB = 5; //Legger inn maks størrelse med error handling direkte i frontend slik at Windows også får det
+  const handleBannerChange = async (e) => {
+    const file = e.target.files[0];
+    const MAX_FILE_SIZE_MB = 5; //Legger inn maks størrelse med error handling direkte i frontend slik at Windows også får det
 
-  if (file && file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
-    alert(`File is too big! Max size is ${MAX_FILE_SIZE_MB}MB`);
-    return;
-  }
-
-  if (!file) return;
-
-  const formData = new FormData();
-  formData.append("file", file);
-
-  try {
-    await axios.post(
-      `http://localhost:8080/images/uploadBannerImage?profileId=${profileId}`,
-      formData,
-      { headers: { "Content-Type": "multipart/form-data" } }
-    );
-
-    const res = await axios.get(`http://localhost:8080/api/profiles/${profileId}`);
-    setProfile(res.data);
-  } catch (err) {
-    console.error("Feil ved opplasting av banner:", err);
-    if (err.response && err.response.status === 413) {
-      alert("Picture is too big, must be under 5MB!");
-    } else {
-      alert("Something went wrong during the upload. Please try again later.");
+    if (file && file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
+      alert(`File is too big! Max size is ${MAX_FILE_SIZE_MB}MB`);
+      return;
     }
-  }
-};
+
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+      await axios.post(
+        `${BASE_URL}/images/uploadBannerImage?profileId=${profileId}`,
+        formData,
+        { headers: { "Content-Type": "multipart/form-data" } }
+      );
+
+      const res = await axios.get(`${BASE_URL}/api/profiles/${profileId}`);
+      setProfile(res.data);
+    } catch (err) {
+      console.error("Feil ved opplasting av banner:", err);
+      if (err.response && err.response.status === 413) {
+        alert("Picture is too big, must be under 5MB!");
+      } else {
+        alert("Something went wrong during the upload. Please try again later.");
+      }
+    }
+  };
 
 
 
   // Function to handle Avatar
   const handleAvatarClick = () => avatarInputRef.current?.click();
 
- const handleAvatarChange = async (e) => {
-  const file = e.target.files[0];
+  const handleAvatarChange = async (e) => {
+    const file = e.target.files[0];
 
-  const MAX_FILE_SIZE_MB = 5; //Legger inn maks størrelse med error handling direkte i frontend slik at Windows også får det
+    const MAX_FILE_SIZE_MB = 5; //Legger inn maks størrelse med error handling direkte i frontend slik at Windows også får det
 
-  if (file && file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
-    alert(`File is too big! Max size is ${MAX_FILE_SIZE_MB}MB`);
-    return;
-  }
-
-  if (!file) return;
-  const formData = new FormData();
-  formData.append("file", file);
-  try {
-    await axios.post(`http://localhost:8080/images/uploadProfileImage?profileId=${profileId}`, formData, {
-      headers: { "Content-Type": "multipart/form-data" },
-    });
-    const res = await axios.get(`http://localhost:8080/api/profiles/${profileId}`);
-    setProfile(res.data);
-  } catch (err) {
-    console.error("Feil ved opplasting av profilbilde:", err);
-    if (err.response && err.response.status === 413) {
-      alert("Picture is too big, must be under 5MB!");
-    } else {
-      alert("Something went wrong during the upload. Please try again later.");
+    if (file && file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
+      alert(`File is too big! Max size is ${MAX_FILE_SIZE_MB}MB`);
+      return;
     }
-  }
-};
+
+    if (!file) return;
+    const formData = new FormData();
+    formData.append("file", file);
+    try {
+      await axios.post(`${BASE_URL}/images/uploadProfileImage?profileId=${profileId}`, formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+      const res = await axios.get(`${BASE_URL}/api/profiles/${profileId}`);
+      setProfile(res.data);
+    } catch (err) {
+      console.error("Feil ved opplasting av profilbilde:", err);
+      if (err.response && err.response.status === 413) {
+        alert("Picture is too big, must be under 5MB!");
+      } else {
+        alert("Something went wrong during the upload. Please try again later.");
+      }
+    }
+  };
 
 
   // Function to handle Follow
   const handleFollow = async () => {
     try {
-      await axios.post(`http://localhost:8080/api/follow/${profileId}?followerId=${userId}`);
+      await axios.post(`${BASE_URL}/api/follow/${profileId}?followerId=${userId}`);
       setIsFollowing(true);
       fetchFollowerCount();
     } catch (error) {
@@ -142,7 +143,7 @@ const handleBannerChange = async (e) => {
   // Function to handle Unfollow
   const handleUnfollow = async () => {
     try {
-      await axios.delete(`http://localhost:8080/api/follow/${profileId}?followerId=${userId}`);
+      await axios.delete(`${BASE_URL}/api/follow/${profileId}?followerId=${userId}`);
       setIsFollowing(false);
       fetchFollowerCount();
     } catch (error) {
@@ -153,7 +154,7 @@ const handleBannerChange = async (e) => {
   // Function to handle total followercount to the relevant profile
   const fetchFollowerCount = async () => {
     try {
-      const response = await axios.get(`http://localhost:8080/api/follow/count/${profileId}`);
+      const response = await axios.get(`${BASE_URL}/api/follow/count/${profileId}`);
       setFollowerCount(response.data);
     } catch (err) {
       console.error("Kunne ikke hente antall følgere:", err);
@@ -162,21 +163,21 @@ const handleBannerChange = async (e) => {
 
   // Function to change the users name
   const handleSaveName = async () => {
-    // Begrens navnene til maks 30 tegn, 
-  if (firstNameInput.length > 30 || lastNameInput.length > 30) {
-    alert("Too many letters");
-    return;
-  }
+    // Begrens navnene til maks 30 tegn,
+    if (firstNameInput.length > 30 || lastNameInput.length > 30) {
+      alert("Too many letters");
+      return;
+    }
     try {
-      const updatedProfile = { 
-        firstName: firstNameInput, 
-        lastName: lastNameInput 
+      const updatedProfile = {
+        firstName: firstNameInput,
+        lastName: lastNameInput
       };
-      await axios.put(`http://localhost:8080/api/profiles/${profileId}/name`, updatedProfile, {
+      await axios.put(`${BASE_URL}/api/profiles/${profileId}/name`, updatedProfile, {
         headers: { "Content-Type": "application/json" }
       });
       // Updating the profile after saving new vaule:
-      const res = await axios.get(`http://localhost:8080/api/profiles/${profileId}`);
+      const res = await axios.get(`${BASE_URL}/api/profiles/${profileId}`);
       setProfile(res.data);
 
       // Updating localStorage so the navbar shows the correct updated name
@@ -193,10 +194,10 @@ const handleBannerChange = async (e) => {
   };
 
   // Function to fetch posts for the profile and able to delete them
-  const fetchPosts = () => { 
-  axios.get(`http://localhost:8080/posts/details/user/${profileId}`)
-    .then((res) => setPosts(res.data))
-    .catch((err) => console.error("Error while fetching posts:", err));
+  const fetchPosts = () => {
+    axios.get(`${BASE_URL}/posts/details/user/${profileId}`)
+      .then((res) => setPosts(res.data))
+      .catch((err) => console.error("Error while fetching posts:", err));
   };
 
   // This is where the profile renders with images and information with editable sections for the logged-in user
@@ -207,11 +208,11 @@ const handleBannerChange = async (e) => {
         <>
           {/* Profilbanner section, only editable by the owner */}
           <div
-          className={`profile-banner ${String(profileId) === String(userId) ? "editable" : ""}`} 
-          onClick={String(profileId) === String(userId) ? handleBannerClick : undefined}
+            className={`profile-banner ${String(profileId) === String(userId) ? "editable" : ""}`}
+            onClick={String(profileId) === String(userId) ? handleBannerClick : undefined}
           >
             <img
-              src={profile.bannerUrl ? `http://localhost:8080${profile.bannerUrl}` : bannerPlaceholder}
+              src={profile.bannerUrl ? `${BASE_URL}${profile.bannerUrl}` : bannerPlaceholder}
               alt="Profile Banner"
               className="profile-banner-img"
             />
@@ -230,11 +231,11 @@ const handleBannerChange = async (e) => {
             <div className="profile-left">
               {/* Profileimage, only editable by the owner */}
               <div
-              className={`profile-avatar ${String(profileId) === String(userId) ? "editable" : ""}`}
-              onClick={String(profileId) === String(userId) ? handleAvatarClick : undefined}
+                className={`profile-avatar ${String(profileId) === String(userId) ? "editable" : ""}`}
+                onClick={String(profileId) === String(userId) ? handleAvatarClick : undefined}
               >
                 <img
-                  src={profile.profilePicUrl ? `http://localhost:8080${profile.profilePicUrl}` : profilePicPlaceholder}
+                  src={profile.profilePicUrl ? `${BASE_URL}${profile.profilePicUrl}` : profilePicPlaceholder}
                   alt="Profile Avatar"
                   className="profile-avatar-img"
                 />
@@ -299,7 +300,7 @@ const handleBannerChange = async (e) => {
                 )}
               </div>
             </div>
-            
+
             {/* Bio section */}
             <div className="profile-right">
               {isEditingBio ? (
@@ -311,29 +312,29 @@ const handleBannerChange = async (e) => {
                       onChange={(e) => setBioInput(e.target.value)}
                     />
                     {/* Button state when editing bio */}
-                  <button
-  onClick={() => {
-    axios.put(`http://localhost:8080/api/profiles/${profileId}/bio`, bioInput, {
-      headers: { "Content-Type": "text/plain" }
-    })
-    .then(() => {
-      setIsEditingBio(false);
-      axios.get(`http://localhost:8080/api/profiles/${profileId}`)
-        .then(res => setProfile(res.data));
-    })
-    .catch((err) => {
-      if (err.response && err.response.status === 400) {
-        alert(err.response.data); // viser f.eks. "Bio too long"
-      } else {
-        alert("Something went wrong when saving bio.");
-      }
-    });
-  }}
->
-  Save
-</button>
+                    <button
+                      onClick={() => {
+                        axios.put(`${BASE_URL}/api/profiles/${profileId}/bio`, bioInput, {
+                          headers: { "Content-Type": "text/plain" }
+                        })
+                          .then(() => {
+                            setIsEditingBio(false);
+                            axios.get(`${BASE_URL}/api/profiles/${profileId}`)
+                              .then(res => setProfile(res.data));
+                          })
+                          .catch((err) => {
+                            if (err.response && err.response.status === 400) {
+                              alert(err.response.data); // viser f.eks. "Bio too long"
+                            } else {
+                              alert("Something went wrong when saving bio.");
+                            }
+                          });
+                      }}
+                    >
+                      Save
+                    </button>
 
-                </>
+                  </>
                 )
               ) : (
                 <>
@@ -347,18 +348,18 @@ const handleBannerChange = async (e) => {
                         setBioInput(profile.bio);
                       }}
                     >
-                    Edit bio
+                      Edit bio
                     </button>
                   )}
                 </>
               )}
             </div>
           </div>
-          
+
           {/* Posts section */}
           <div className="feed-container">
             {posts.length > 0 ? (
-              <Post posts={posts} fetchPosts={fetchPosts}/>
+              <Post posts={posts} fetchPosts={fetchPosts} />
             ) : (
               <p className="no-posts-message">
                 This user doesn't have any posts yet.

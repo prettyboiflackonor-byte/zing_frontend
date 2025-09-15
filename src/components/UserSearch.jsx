@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from "react"; // HELE ER COPY PASTE AV CHAT, SE IGJENNOM 
+import React, { useState, useEffect } from "react"; // HELE ER COPY PASTE AV CHAT, SE IGJENNOM
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import "../assets/CSS/UserSearch.css"; 
+import "../assets/CSS/UserSearch.css";
+import { BASE_URL } from "../utils/baseUrl";
 
 function UserSearch() {
   const [query, setQuery] = useState("");
@@ -16,7 +17,7 @@ function UserSearch() {
       }
 
       try {
-        const response = await axios.get(`http://localhost:8080/api/users/search?query=${query}`);
+        const response = await axios.get(`${BASE_URL}/api/users/search?query=${query}`);
         setResults(response.data);
       } catch (error) {
         console.error("Search error:", error);
